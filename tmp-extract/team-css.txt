@@ -1,0 +1,96 @@
+style.css:45:/* Custom Hierarchy Split Team Section Layout (Matching Mockup Design) */
+style.css:46:.team-featured-card {
+style.css:54:.team-featured-card:hover {
+style.css:73:.team-social-overlay {
+style.css:94:.featured-img-wrap:hover .team-social-overlay,
+style.css:95:.compact-img-wrap:hover .team-social-overlay,
+style.css:96:.team-featured-card:hover .team-social-overlay,
+style.css:97:.team-compact-card:hover .team-social-overlay {
+style.css:105:.team-featured-card:hover .featured-img-wrap img,
+style.css:106:.team-compact-card:hover .compact-img-wrap img {
+style.css:110:.team-social-btn {
+style.css:124:.team-social-btn:hover {
+style.css:236:.team-compact-card {
+style.css:244:.team-compact-card:hover {
+downloaded_assets/css/main.css:6:   Description: A modern, professional HTML template designed specifically for business consulting firms, corporate services, and professional advisory companies. This comprehensive templ
+downloaded_assets/css/main.css:46:    33. team
+downloaded_assets/css/main.css:56:    43. team-details
+downloaded_assets/css/main.css:6488:    team-1-start
+downloaded_assets/css/main.css:6490:.ag-team-1-area {
+downloaded_assets/css/main.css:6503:  .ag-team-1-area {
+downloaded_assets/css/main.css:6509:.ag-team-1-wrap {
+downloaded_assets/css/main.css:6516:  .ag-team-1-wrap {
+downloaded_assets/css/main.css:6526:  .ag-team-1-wrap {
+downloaded_assets/css/main.css:6531:.ag-team-1-wrap-left {
+downloaded_assets/css/main.css:6538:  .ag-team-1-wrap-left {
+downloaded_assets/css/main.css:6543:.ag-team-1-member {
+downloaded_assets/css/main.css:6549:.ag-team-1-member .img-elm {
+downloaded_assets/css/main.css:6557:.ag-team-1-member .social-link {
+downloaded_assets/css/main.css:6572:.ag-team-1-member .social-link-single {
+downloaded_assets/css/main.css:6584:.ag-team-1-member .social-link-single:hover {
+downloaded_assets/css/main.css:6588:.ag-team-1-member .content-wrap {
+downloaded_assets/css/main.css:6594:.ag-team-1-member .name {
+downloaded_assets/css/main.css:6601:.ag-team-1-member .name:hover {
+downloaded_assets/css/main.css:6605:.ag-team-1-member .bio {
+downloaded_assets/css/main.css:6610:.ag-team-1-member:hover .social-link {
+downloaded_assets/css/main.css:6614:.ag-team-1-sec-title {
+downloaded_assets/css/main.css:6618:.ag-team-1-sec-title .ag-subtitle-1 {
+downloaded_assets/css/main.css:6622:.ag-team-1-sec-title-text {
+downloaded_assets/css/main.css:6633:  .ag-team-1-sec-title-text {
+downloaded_assets/css/main.css:6639:  .ag-team-1-sec-title-text {
+downloaded_assets/css/main.css:6645:  .ag-team-1-sec-title-text {
+downloaded_assets/css/main.css:6651:  .ag-team-1-sec-title-text {
+downloaded_assets/css/main.css:6657:  .ag-team-1-sec-title-text {
+downloaded_assets/css/main.css:6663:  .ag-team-1-sec-title-text {
+downloaded_assets/css/main.css:6669:  .ag-team-1-sec-title-text {
+downloaded_assets/css/main.css:6674:.ag-team-1-sec-title .sec-disc {
+downloaded_assets/css/main.css:6679:.ag-team-1-gallery {
+downloaded_assets/css/main.css:6684:.ag-team-1-gallery-img {
+downloaded_assets/css/main.css:6690:.ag-team-1-gallery-img .single-img {
+downloaded_assets/css/main.css:6697:.ag-team-1-gallery-img .single-img img {
+downloaded_assets/css/main.css:6701:.ag-team-1-gallery-btn {
+downloaded_assets/css/main.css:6715:.ag-team-1-gallery-btn .ag-sd-btn-1 {
+downloaded_assets/css/main.css:6719:.ag-team-1-gallery-btn .ag-sd-btn-1 span::after {
+downloaded_assets/css/main.css:6723:.ag-team-1-gallery:hover .ag-team-1-gallery-btn {
+downloaded_assets/css/main.css:6728:    team-1-end
+downloaded_assets/css/main.css:6731:    team-3-start
+downloaded_assets/css/main.css:6733:.ag-team-3-wrap {
+downloaded_assets/css/main.css:6742:  .ag-team-3-wrap {
+downloaded_assets/css/main.css:6748:.ag-team-3-right {
+downloaded_assets/css/main.css:6757:  .ag-team-3-right {
+downloaded_assets/css/main.css:6762:.ag-team-3-left {
+downloaded_assets/css/main.css:6771:  .ag-team-3-left {
+downloaded_assets/css/main.css:6776:.ag-team-3-sec-title {
+downloaded_assets/css/main.css:6780:.ag-team-3-member {
+downloaded_assets/css/main.css:6787:  .ag-team-3-member {
+downloaded_assets/css/main.css:6792:.ag-team-3-member-single {
+downloaded_assets/css/main.css:6797:.ag-team-3-member-single .img-x-content {
+downloaded_assets/css/main.css:6811:.ag-team-3-member-single .img-x-content .img-elm {
+downloaded_assets/css/main.css:6822:.ag-team-3-member-single .img-x-content .disc {
+downloaded_assets/css/main.css:6829:.ag-team-3-member-single .view-btn {
+downloaded_assets/css/main.css:6843:.ag-team-3-member-single .view-btn i {
+downloaded_assets/css/main.css:6847:.ag-team-3-member-single .view-btn i:nth-child(2) {
+downloaded_assets/css/main.css:6852:.ag-team-3-member-single .view-btn:hover {
+downloaded_assets/css/main.css:6857:.ag-team-3-member-single .name {
+downloaded_assets/css/main.css:6863:.ag-team-3-member-single .name:hover {
+downloaded_assets/css/main.css:6867:.ag-team-3-member-single .bio {
+downloaded_assets/css/main.css:6872:.ag-team-3-member-single .member-social {
+downloaded_assets/css/main.css:6877:.ag-team-3-member-single .member-social-single {
+downloaded_assets/css/main.css:6889:.ag-team-3-member-single .member-social-single:hover {
+downloaded_assets/css/main.css:6894:.ag-team-3-member-single:is(.active) .img-elm {
+downloaded_assets/css/main.css:6901:.ag-team-3-member-single:is(.active) .disc {
+downloaded_assets/css/main.css:6906:.ag-team-3-member-single:is(.active) .view-btn {
+downloaded_assets/css/main.css:6911:.ag-team-3-member-single:is(.active) .view-btn i:nth-child(1) {
+downloaded_assets/css/main.css:6915:.ag-team-3-member-single:is(.active) .view-btn i:nth-child(2) {
+downloaded_assets/css/main.css:6919:.ag-team-3-content {
+downloaded_assets/css/main.css:6925:.ag-team-3-content .title {
+downloaded_assets/css/main.css:6930:.ag-team-3-content .disc {
+downloaded_assets/css/main.css:6936:.ag-team-3-content .ag-pr-btn-2 {
+downloaded_assets/css/main.css:6940:.ag-team-3-content .ag-pr-btn-2:hover {
+downloaded_assets/css/main.css:6945:    team-3-end
+downloaded_assets/css/main.css:11060:.ag-home-1.has-dark .ag-team-1-member .name:hover {
+downloaded_assets/css/main.css:11602:.ag-home-3:is(.has-dark) .ag-team-3-member-single {
+downloaded_assets/css/main.css:11606:.ag-home-3:is(.has-dark) .ag-team-3-member-single .name {
+downloaded_assets/css/main.css:11610:.ag-home-3:is(.has-dark) .ag-team-3-member-single .name:hover {
+downloaded_assets/css/main.css:11614:.ag-home-3:is(.has-dark) .ag-team-3-member-single .member-social-single:hover {
+downloaded_assets/css/main.css:11619:.ag-home-3:is(.has-dark) .ag-team-3-member-single .img-x-content {
