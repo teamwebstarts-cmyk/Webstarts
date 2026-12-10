@@ -1,0 +1,109 @@
+name: align-team
+on:
+  push:
+    branches: [fix/team-three-cards]
+    paths:
+      - '.github/workflows/align-team.yml'
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild row 2 as a featured card
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          let html = fs.readFileSync('index.html', 'utf8');
+
+          const marker = '<!-- Row 2: Core Engineering Team -->';
+          const s = html.indexOf(marker);
+          if (s === -1) throw new Error('Row 2 marker not found');
+
+          const re = /<\/?div\b[^>]*>/g;
+          re.lastIndex = html.indexOf('<div', s);
+          let depth = 0, m, end = -1;
+          while ((m = re.exec(html))) {
+            depth += m[0][1] === '/' ? -1 : 1;
+            if (depth === 0) { end = re.lastIndex; break; }
+          }
+          if (end === -1) throw new Error('Unbalanced row 2');
+
+          const row = `<!-- Row 2: Technical Lead (same featured style, centred) -->
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-lg-6 col-md-12">
+                                <div class="team-featured-card h-100 wow fadeInUp2" data-wow-delay=".3s">
+                                    <div class="row align-items-center g-4">
+                                        <div class="col-sm-5 col-12">
+                                            <div class="featured-img-wrap">
+                                                <img decoding="async" src="downloaded_images/TechnicalHead_nirbhay.jpeg"
+                                                    alt="Nirbhay Hiwse"
+                                                    style="object-fit: cover; object-position: center top;">
+                                                <div class="team-social-overlay">
+                                                    <a href="https://www.linkedin.com/in/nirbhayhiwse/" target="_blank"
+                                                        rel="noopener noreferrer" class="team-social-btn linkedin-btn"
+                                                        aria-label="Nirbhay Hiwse LinkedIn">
+                                                        <i class="fab fa-linkedin-in"></i>
+                                                    </a>
+                                                    <a href="https://github.com/Nir-Bhay" target="_blank"
+                                                        rel="noopener noreferrer" class="team-social-btn github-btn"
+                                                        aria-label="Nirbhay Hiwse GitHub">
+                                                        <i class="fab fa-github"></i>
+                                                    </a>
+                                                    <a href="https://www.instagram.com/nirbhay_hiwse/" target="_blank"
+                                                        rel="noopener noreferrer" class="team-social-btn insta-btn"
+                                                        aria-label="Nirbhay Hiwse Instagram">
+                                                        <i class="fab fa-instagram"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-7 col-12">
+                                            <div class="featured-card-content">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <span class="role-icon-badge"><i class="fas fa-code"></i></span>
+                                                    <a href="#contact" class="action-circle-btn" aria-label="Connect"><i
+                                                            class="ph ph-arrow-up-right"></i></a>
+                                                </div>
+                                                <h3 class="member-name">Nirbhay Hiwse</h3>
+                                                <p class="member-role">Technical Lead &amp; Software Engineer</p>
+                                                <p class="member-quote">"Leading software engineering across scalable web
+                                                    applications, mobile apps, and intelligent AI automation
+                                                    workflows."</p>
+                                                <a href="#contact" class="btn-orange-sm">Get In Touch</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+
+          html = html.slice(0, s) + row + html.slice(end);
+
+          // Validate
+          const sec = html.slice(html.indexOf('id="team"'), html.indexOf('</section>', html.indexOf('id="team"')));
+          const cards = (sec.match(/class="team-(featured|compact)-card/g) || []).length;
+          if (cards !== 3) throw new Error('Expected 3 cards, found ' + cards);
+          if (/Surendra|Neha/.test(html)) throw new Error('Removed members still present');
+          const opens = (sec.match(/<div\b/g) || []).length;
+          const closes = (sec.match(/<\/div>/g) || []).length;
+          if (opens !== closes) throw new Error('Unbalanced divs in team section: ' + opens + ' vs ' + closes);
+          const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+          JSON.parse(ld[1]);
+          fs.writeFileSync('index.html', html);
+
+          // Tidy llms.txt spacing
+          let t = fs.readFileSync('llms.txt', 'utf8');
+          t = t.replace(/(Full-Stack Architecture\.)\n(## Direct Discovery)/, '$1\n\n$2');
+          fs.writeFileSync('llms.txt', t);
+          console.log('OK cards=' + cards + ' divs=' + opens);
+          NODE
+      - name: Clean up and commit
+        run: |
+          rm -f .github/workflows/align-team.yml
+          git config user.name 'github-actions'
+          git config user.email 'actions@github.com'
+          git add -A
+          git commit -m 'fix: align Nirbhay card with featured team card style' || true
+          git push
