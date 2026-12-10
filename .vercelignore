@@ -11,3 +11,20 @@ docs/
 seo-audit/
 deploy.bat
 .agents/
+
+# Orphan Elementor CSS fragments — not linked from any HTML page.
+# Verified 2026-12-10 against all 5 HTML pages. Only post-5.css and
+# post-8.css are referenced in index.html <head> and are kept.
+downloaded_assets/css/post-10.css
+downloaded_assets/css/post-12.css
+downloaded_assets/css/post-57.css
+downloaded_assets/css/post-84.css
+downloaded_assets/css/post-168.css
+downloaded_assets/css/post-349.css
+downloaded_assets/css/post-878.css
+downloaded_assets/css/post-895.css
+downloaded_assets/css/post-924.css
+
+# Byte-identical duplicate of adipeli_mockup.png (both 1,859,149 bytes).
+# The space-named file has no reference in any HTML/CSS/JS.
+downloaded_images/adipeli_mockup .png
