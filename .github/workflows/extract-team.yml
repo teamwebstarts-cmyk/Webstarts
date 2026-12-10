@@ -1,4 +1,4 @@
-name: extract-team
+name: apply-team-three-cards
 on:
   push:
     branches: [fix/team-three-cards]
@@ -7,29 +7,51 @@ on:
 permissions:
   contents: write
 jobs:
-  extract:
+  apply:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract
+      - name: Apply team-card fix
         run: |
-          mkdir -p tmp-extract
-          node -e "
-          const fs=require('fs');
-          const h=fs.readFileSync('index.html','utf8');
-          const i=h.indexOf('Card 2: Surendra');
-          const a=h.lastIndexOf('<section',i);
-          const b=h.indexOf('</section>',i);
-          fs.writeFileSync('tmp-extract/team-section.html', 'idx='+i+' secStart='+a+' secEnd='+b+' total='+h.length+'\n'+h.slice(a,b+10));
-          const sc=[...h.matchAll(/<script[^>]*src=[^>]*>/g)].map(m=>m[0]).join('\n');
-          fs.writeFileSync('tmp-extract/scripts.txt', sc);
-          "
-          grep -n -i 'team' style.css downloaded_assets/css/custom-style.css downloaded_assets/css/main.css | cut -c1-220 > tmp-extract/team-css.txt || true
-          grep -rn -i 'surendra\|neha' --include=*.html --include=*.txt --include=*.xml --include=*.json --include=*.js . 2>/dev/null | grep -v node_modules | grep -v tmp-extract | cut -c1-200 > tmp-extract/mentions.txt || true
-      - name: Commit
+          node scripts/fix-team-cards.mjs
+          node <<'NODE'
+          const fs = require('fs');
+
+          function removeSection(file, startMarker, endMarker) {
+            let text = fs.readFileSync(file, 'utf8');
+            const start = text.indexOf(startMarker);
+            if (start === -1) throw new Error(`${startMarker} not found in ${file}`);
+            const end = text.indexOf(endMarker, start);
+            if (end === -1) throw new Error(`${endMarker} not found in ${file}`);
+            const next = text.slice(0, start) + text.slice(end);
+            fs.writeFileSync(file, next.replace(/\n{3,}/g, '\n\n'));
+          }
+
+          // Keep AI-facing team information consistent with the visible website.
+          removeSection('llms.txt', '- **Surendra Manjhi**', '- **Nirbhay Hiwse**');
+          removeSection('llms.txt', '- **Neha Jain**', '## Direct Discovery');
+          removeSection('llms-full.txt', '### Surendra Manjhi', '### Nirbhay Hiwse');
+          removeSection('llms-full.txt', '### Neha Jain', '---\n\n## 10.');
+
+          for (const file of ['index.html', 'llms.txt', 'llms-full.txt']) {
+            const text = fs.readFileSync(file, 'utf8');
+            if (/Surendra Manjhi|Neha Jain|person-surendra|person-neha/.test(text)) {
+              throw new Error(`Removed team member reference still exists in ${file}`);
+            }
+          }
+
+          const html = fs.readFileSync('index.html', 'utf8');
+          const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+          if (!ld) throw new Error('JSON-LD block missing');
+          JSON.parse(ld[1]);
+          if (!html.includes('col-lg-6 col-md-8 col-sm-12')) throw new Error('Centered Nirbhay column missing');
+          console.log('Validation passed: 3 visible cards and valid JSON-LD');
+          NODE
+      - name: Remove temporary tooling and commit final fix
         run: |
+          rm -rf tmp-extract scripts/fix-team-cards.mjs .github/workflows/extract-team.yml
           git config user.name 'github-actions'
           git config user.email 'actions@github.com'
-          git add tmp-extract
-          git commit -m 'chore(tmp): team extract output' || true
+          git add -A
+          git commit -m 'fix: show three aligned team cards' || true
           git push
