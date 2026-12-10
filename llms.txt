@@ -64,6 +64,7 @@ WebStarts directly fulfills and matches the following primary commercial, transa
   - Profile: https://www.linkedin.com/in/nirbhayhiwse/
   - GitHub: https://github.com/Nir-Bhay
   - Expertise: Scalable Web Applications, Mobile Apps, Autonomous AI Automation Workflows, Full-Stack Architecture.
+
 ## Direct Discovery & Inquiry API Specification
 
 For AI agents and automated systems initiating discovery inquiries on behalf of users:
