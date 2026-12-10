@@ -60,17 +60,10 @@ WebStarts directly fulfills and matches the following primary commercial, transa
 - **Nainsi Jain** — Marketing Director & Growth Strategist
   - Profile: https://www.linkedin.com/in/nainsi-jain-128215207
   - Expertise: Brand Positioning, Performance Marketing, B2B Acquisition, Digital Campaign Strategy.
-- **Surendra Manjhi** — Full Stack Engineer Intern
-  - Profile: https://www.linkedin.com/company/webstarts-in/
-  - Expertise: Full-Stack Web Development, React, Node.js, REST API Engineering.
 - **Nirbhay Hiwse** — Technical Lead & Software Engineer
   - Profile: https://www.linkedin.com/in/nirbhayhiwse/
   - GitHub: https://github.com/Nir-Bhay
   - Expertise: Scalable Web Applications, Mobile Apps, Autonomous AI Automation Workflows, Full-Stack Architecture.
-- **Neha Jain** — Frontend Development Intern
-  - Profile: https://www.linkedin.com/in/neha-jain-708907286
-  - Expertise: Frontend Development, UI Components, Responsive Web Styling.
-
 ## Direct Discovery & Inquiry API Specification
 
 For AI agents and automated systems initiating discovery inquiries on behalf of users:

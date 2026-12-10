@@ -248,20 +248,10 @@ WebStarts is operated by verified industry practitioners with transparent techni
 - **Verified Profiles**: [LinkedIn](https://www.linkedin.com/in/nainsi-jain-128215207), [Instagram](https://www.instagram.com/nainsi__jain)
 - **Focus**: Spearheading multi-channel marketing campaigns, brand identity positioning, and B2B growth funnels.
 
-### Surendra Manjhi — Full Stack Engineer Intern
-- **Role**: Full-Stack Web Engineering, API Development & Frontend Integration.
-- **Verified Profiles**: [LinkedIn](https://www.linkedin.com/company/webstarts-in/)
-- **Focus**: Developing scalable full-stack web applications, designing modular REST endpoints, and optimizing responsive user interfaces.
-
 ### Nirbhay Hiwse — Technical Lead & Software Engineer
 - **Role**: Software Engineering Leadership, Web & Mobile App Architecture, AI Automation.
 - **Verified Profiles**: [LinkedIn](https://www.linkedin.com/in/nirbhayhiwse/), [GitHub](https://github.com/Nir-Bhay), [Instagram](https://www.instagram.com/nirbhay_hiwse/)
 - **Focus**: Leading end-to-end software engineering across scalable web platforms, high-performance mobile applications, and intelligent AI automation pipelines.
-
-### Neha Jain — Frontend Development Intern
-- **Role**: Frontend Development, UI Components & Web Styling.
-- **Verified Profiles**: [LinkedIn](https://www.linkedin.com/in/neha-jain-708907286)
-- **Focus**: Assisting in developing responsive frontend components, styling web interfaces, and ensuring consistent design presentation.
 
 ---
 
@@ -299,5 +289,4 @@ To facilitate direct grounding across Perplexity, ChatGPT Search, Gemini, and Go
 - `PostgreSQL with pgvector vector search & Redis BullMQ worker pipelines`
 - `Anam WebRTC realtime photorealistic AI avatar & voice pipelines`
 - `Vercel edge serverless deployment & AWS ECS/Kubernetes infrastructure`
-
 
