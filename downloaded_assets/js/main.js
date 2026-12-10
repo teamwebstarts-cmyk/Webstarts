@@ -36,8 +36,8 @@ if (document.readyState === 'loading') {
     hidePreloader();
 }
 
-// Safety Fallback: Max 1.5s me preloader force-hide ho jayega
-setTimeout(hidePreloader, 1500);
+// Safety fallback: never let the preloader cover usable content for more than 600 ms.
+setTimeout(hidePreloader, 600);
 
 
 
@@ -315,7 +315,7 @@ function afterPageLoad() {
 
 // header-1-menu
 document.addEventListener('DOMContentLoaded', function () {
-	if($(".ag-header-1-menu").length) {
+	if($([31m".ag-header-1-menu"[0m).length) {
 		const btn = document.querySelector('.ag-offcanvas-btn-1');
 		const menu = document.querySelector('.ag-header-1-menu');
 		btn.addEventListener('click', function () {
@@ -661,7 +661,7 @@ if (window.matchMedia("(min-width: 1200px)").matches) {
 
 
 // award-2-cursor-follow
-if($(".ag-award-2-item").length) {
+if($([31m".ag-award-2-item"[0m).length) {
 	const featureItems = document.querySelectorAll(".ag-award-2-item");
 
 	featureItems.forEach((featureItem) => {
@@ -689,7 +689,7 @@ if($(".ag-award-2-item").length) {
 }
 
 // header-3-sticky
-if($(".ag-header-3-area").length) {
+if($([31m".ag-header-3-area"[0m).length) {
 	const $header = $('.ag-header-3-area');
 	const headerTop = $header.offset().top;
 	
@@ -703,7 +703,7 @@ if($(".ag-header-3-area").length) {
 }
 
 // team-3-toggle-btn
-if($(".ag-team-3-member-single").length) {
+if($([31m".ag-team-3-member-single"[0m).length) {
 	$('.view-btn').on('click', function () {
 		$(this).closest('.ag-team-3-member-single').toggleClass('active');
 	});
