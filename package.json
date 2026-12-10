@@ -11,8 +11,13 @@
     "audit:projects": "node scripts/audit-projects.mjs",
     "audit:css": "node scripts/audit-css-urls.mjs",
     "audit:js": "node scripts/audit-js.mjs",
+    "audit:usage": "node scripts/audit-reference-usage.mjs",
+    "optimise:images": "node scripts/optimise-images.mjs",
+    "optimise:images:dry-run": "node scripts/optimise-images.mjs --dry-run",
     "deploy": "vercel --prod",
     "deploy:preview": "vercel"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
   }
 }
-
