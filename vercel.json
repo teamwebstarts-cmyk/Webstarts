@@ -33,6 +33,15 @@
       ]
     },
     {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fonts.googleapis.com>; rel=preconnect; crossorigin, <https://api.fontshare.com>; rel=preconnect; crossorigin"
+        }
+      ]
+    },
+    {
       "source": "/(llms.txt|llms-full.txt|.well-known/security.txt|security.txt)",
       "headers": [
         {
