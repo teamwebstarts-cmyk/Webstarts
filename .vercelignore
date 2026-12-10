@@ -1,0 +1,13 @@
+# Internal documentation, tooling and dev-only files.
+# None of these paths are linked from any deployed HTML page, sitemap,
+# manifest or robots.txt — confirmed 2026-12-10.
+# Files stay in git; this only stops Vercel uploading them.
+
+GATES.md
+IMAGE_PROMPTS_GUIDE.md
+SKILLS_SECTION_REVIEW.md
+skills-lock.json
+docs/
+seo-audit/
+deploy.bat
+.agents/
