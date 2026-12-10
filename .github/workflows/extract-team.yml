@@ -1,0 +1,35 @@
+name: extract-team
+on:
+  push:
+    branches: [fix/team-three-cards]
+    paths:
+      - '.github/workflows/extract-team.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract
+        run: |
+          mkdir -p tmp-extract
+          node -e "
+          const fs=require('fs');
+          const h=fs.readFileSync('index.html','utf8');
+          const i=h.indexOf('Card 2: Surendra');
+          const a=h.lastIndexOf('<section',i);
+          const b=h.indexOf('</section>',i);
+          fs.writeFileSync('tmp-extract/team-section.html', 'idx='+i+' secStart='+a+' secEnd='+b+' total='+h.length+'\n'+h.slice(a,b+10));
+          const sc=[...h.matchAll(/<script[^>]*src=[^>]*>/g)].map(m=>m[0]).join('\n');
+          fs.writeFileSync('tmp-extract/scripts.txt', sc);
+          "
+          grep -n -i 'team' style.css downloaded_assets/css/custom-style.css downloaded_assets/css/main.css | cut -c1-220 > tmp-extract/team-css.txt || true
+          grep -rn -i 'surendra\|neha' --include=*.html --include=*.txt --include=*.xml --include=*.json --include=*.js . 2>/dev/null | grep -v node_modules | grep -v tmp-extract | cut -c1-200 > tmp-extract/mentions.txt || true
+      - name: Commit
+        run: |
+          git config user.name 'github-actions'
+          git config user.email 'actions@github.com'
+          git add tmp-extract
+          git commit -m 'chore(tmp): team extract output' || true
+          git push
