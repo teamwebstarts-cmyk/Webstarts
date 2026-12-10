@@ -1,0 +1,11 @@
+# Internal documentation and tooling — never referenced by any deployed HTML page.
+# Confirmed via full-repo link/code search on 2026-12-10 before adding this file.
+# Kept in git history; simply not uploaded to the production deployment.
+
+GATES.md
+IMAGE_PROMPTS_GUIDE.md
+SKILLS_SECTION_REVIEW.md
+docs/
+seo-audit/
+deploy.bat
+.agents/
