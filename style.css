@@ -923,3 +923,47 @@ html, body {
   font-family: "Font Awesome 5 Free" !important;
   font-weight: 900 !important;
 }
+
+/* ==========================================================================
+   VERTICAL TEAM CARDS (Nirbhay, Shivam, Shrija only)
+   Scoped to .ws-vertical-card so Aarti and Nainsi stay untouched.
+   ========================================================================== */
+.ws-vertical-card .featured-img-wrap {
+  height: 320px;
+}
+
+.ws-vertical-card .featured-img-wrap img {
+  object-fit: cover;
+}
+
+/* Name on the left, role icon on the right, aligned on one line */
+.ws-vertical-card .member-name {
+  margin-bottom: 0;
+}
+
+.ws-vertical-card .role-icon-badge {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+}
+
+.ws-vertical-card .member-role {
+  margin-top: 4px;
+}
+
+.ws-vertical-card .member-quote {
+  margin-bottom: 0;
+}
+
+/* Keep the taller cards visually balanced on small screens */
+@media (max-width: 991px) {
+  .ws-vertical-card .featured-img-wrap {
+    height: 280px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ws-vertical-card .featured-img-wrap {
+    height: 240px;
+  }
+}
