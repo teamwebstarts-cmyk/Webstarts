@@ -247,6 +247,22 @@
             <p class="ws-portfolio-intro">A selection of digital products, platforms and experiences we've designed and built.</p>
         </div>
 
+        <!-- PORTFOLIO TABS -->
+        <div class="ws-portfolio-tabs" role="tablist" aria-label="Portfolio sections">
+            <button type="button" class="ws-tab-btn is-active" id="ws-tab-software" role="tab"
+                aria-selected="true" aria-controls="panel-software" data-tab="software">
+                <i class="fas fa-layer-group" aria-hidden="true"></i> Software &amp; Products
+            </button>
+            <button type="button" class="ws-tab-btn" id="ws-tab-marketing" role="tab"
+                aria-selected="false" aria-controls="panel-marketing" data-tab="marketing">
+                <i class="fas fa-bullhorn" aria-hidden="true"></i> Marketing &amp; Growth
+            </button>
+        </div>
+
+        <!-- PANEL: SOFTWARE & PRODUCTS -->
+        <div class="ws-tab-panel is-active" id="panel-software" role="tabpanel"
+            aria-labelledby="ws-tab-software" data-panel="software">
+
         <!-- FILTER BAR (3 dropdowns + Reset button) -->
         <div class="ws-filter-bar">
             <span class="ws-filter-icon" aria-hidden="true"><i class="ph ph-funnel"></i></span>
@@ -584,6 +600,382 @@
             </div>
 
         </div>
+        </div>
+        <!-- /PANEL: SOFTWARE & PRODUCTS -->
+
+        <!-- PANEL: MARKETING & GROWTH -->
+        <div class="ws-tab-panel" id="panel-marketing" role="tabpanel"
+            aria-labelledby="ws-tab-marketing" data-panel="marketing">
+
+            <!-- shared Threads brand mark -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                <symbol id="ws-threads-mark" viewBox="0 0 24 24">
+                    <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"></path>
+                </symbol>
+                <symbol id="ws-maps-mark" viewBox="0 0 24 24">
+                    <path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"></path>
+                </symbol>
+            </svg>
+
+            <!-- MARKETING FILTER BAR (Services / Industries / Platforms) -->
+            <div class="ws-filter-bar">
+                <span class="ws-filter-icon" aria-hidden="true"><i class="ph ph-funnel"></i></span>
+                <select class="ws-filter-select" id="mf-service" aria-label="Filter marketing work by Service">
+                    <option value="all">All Services</option>
+                    <option value="social-media">Social Media</option>
+                    <option value="paid-ads">Paid Ads</option>
+                    <option value="content-creation">Content Creation</option>
+                    <option value="lead-generation">Lead Generation</option>
+                    <option value="local-seo">Local SEO</option>
+                    <option value="campaign-mgmt">Campaign Management</option>
+                    <option value="reputation-mgmt">Reputation Management</option>
+                </select>
+                <select class="ws-filter-select" id="mf-industry" aria-label="Filter marketing work by Industry">
+                    <option value="all">All Industries</option>
+                    <option value="wellness-fitness">Wellness &amp; Fitness</option>
+                    <option value="finance-advisory">Finance &amp; Advisory</option>
+                    <option value="fashion-retail">Fashion &amp; Retail</option>
+                    <option value="food-beverage">Food &amp; Beverage</option>
+                    <option value="automotive-ev">Automotive &amp; EV</option>
+                    <option value="sports-education">Sports &amp; Education</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="healthcare">Healthcare</option>
+                </select>
+                <select class="ws-filter-select" id="mf-platform" aria-label="Filter marketing work by Platform">
+                    <option value="all">All Platforms</option>
+                    <option value="instagram">Instagram</option>
+                    <option value="threads">Threads</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="google-maps">Google Maps</option>
+                </select>
+                <button type="button" class="ws-filter-reset" id="mf-reset" aria-label="Reset Marketing Filters" title="Reset Filters" style="display: none;">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+
+            <!-- GRID — real marketing & growth clients (genuine Instagram assets) -->
+            <div class="ws-portfolio-grid" id="mf-grid">
+
+                <!-- Lotus Yoga -->
+                <article class="ws-mcard" data-services="social-media content-creation paid-ads" data-industry="wellness-fitness" data-platforms="instagram threads">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Wellness &amp; Fitness</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/lotus-yoga-logo.jpg" alt="Lotus Yoga logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Lotus Yoga</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/lotus-yoga-creative-1.jpg" alt="Lotus Yoga wellness and fitness sessions creative" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Lotus Yoga</h3>
+                        <p class="ws-mcard-desc">Social presence and campaign creatives for Varsha Patil's yoga, Zumba and sound-healing studio — online and offline sessions.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Content Creation</span><span>Paid Ads</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/lotusyoga_vshu/" target="_blank" rel="noopener noreferrer" aria-label="Lotus Yoga on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.threads.com/@lotusyoga_vshu" target="_blank" rel="noopener noreferrer" aria-label="Lotus Yoga on Threads"><svg class="ws-threads-svg" aria-hidden="true"><use href="#ws-threads-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://www.instagram.com/lotusyoga_vshu/" target="_blank" rel="noopener noreferrer"><span>@lotusyoga_vshu</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BookMyRecords Analytics -->
+                <article class="ws-mcard" data-services="lead-generation content-creation local-seo" data-industry="finance-advisory" data-platforms="instagram">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Finance &amp; Advisory</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/bmra-logo.jpg" alt="BookMyRecords Analytics logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">BookMyRecords Analytics</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/bmra-banner.jpg" alt="BookMyRecords Analytics Business Health Checkup campaign creative" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">BookMyRecords Analytics</h3>
+                        <p class="ws-mcard-desc">Campaign creative and lead funnels for a CFO and tax advisory firm — promoting its free AI Business Health Checkup.</p>
+                        <div class="ws-mcard-tags"><span>Lead Generation</span><span>Content Creation</span><span>Local SEO</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/bmr_analytics/" target="_blank" rel="noopener noreferrer" aria-label="BookMyRecords Analytics on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://www.instagram.com/bmr_analytics/" target="_blank" rel="noopener noreferrer"><span>@bmr_analytics</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Zara Heels -->
+                <article class="ws-mcard" data-services="social-media paid-ads local-seo" data-industry="fashion-retail" data-platforms="instagram">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Fashion &amp; Retail</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/zara-heels-logo.jpg" alt="Zara Heels logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Zara Heels</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/zara-heels-banner.jpg" alt="Zara Heels footwear store display" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Zara Heels</h3>
+                        <p class="ws-mcard-desc">Trendy footwear for girls, kids and ladies — social media, offer creatives and local marketing for store walk-ins.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Paid Ads</span><span>Local SEO</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/zara_heels_/" target="_blank" rel="noopener noreferrer" aria-label="Zara Heels on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://www.instagram.com/zara_heels_/" target="_blank" rel="noopener noreferrer"><span>@zara_heels_</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Munimji Ki Dukaan -->
+                <article class="ws-mcard" data-services="social-media content-creation local-seo" data-industry="food-beverage" data-platforms="instagram threads google-maps">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Food &amp; Beverage</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/munimji-ki-dukan-logo.jpg" alt="Munimji Ki Dukaan logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Munimji Ki Dukaan</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/munimji-ki-dukan-banner.jpg" alt="Munimji Ki Dukaan outlet branding" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Munimji Ki Dukaan</h3>
+                        <p class="ws-mcard-desc">Mandsaur's Indian sweets and namkeen outlet — reels, festive offer campaigns and local awareness for outlet footfall.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Content Creation</span><span>Local SEO</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/munimji_ki_dukaan/" target="_blank" rel="noopener noreferrer" aria-label="Munimji Ki Dukaan on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.threads.com/@munimji_ki_dukaan" target="_blank" rel="noopener noreferrer" aria-label="Munimji Ki Dukaan on Threads"><svg class="ws-threads-svg" aria-hidden="true"><use href="#ws-threads-mark"></use></svg></a>
+                                <a href="https://maps.app.goo.gl/wUmPRv5nQfNAaYiZ8" target="_blank" rel="noopener noreferrer" aria-label="Munimji Ki Dukaan on Google Maps"><svg class="ws-maps-svg" aria-hidden="true"><use href="#ws-maps-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://maps.app.goo.gl/wUmPRv5nQfNAaYiZ8" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Meraki Innovations -->
+                <article class="ws-mcard" data-services="social-media lead-generation local-seo" data-industry="automotive-ev" data-platforms="instagram threads google-maps">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Automotive &amp; EV</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/meraki-batteries-logo.jpg" alt="Meraki Innovations logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Meraki Innovations</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/meraki-batteries-banner.jpg" alt="Meraki Innovations EV showroom" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Meraki Innovations</h3>
+                        <p class="ws-mcard-desc">Ujjain's first EV showroom — social presence, creative campaigns and local search visibility for electric scooter enquiries.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Lead Generation</span><span>Local SEO</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/meraki.batteries/" target="_blank" rel="noopener noreferrer" aria-label="Meraki Innovations on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.threads.com/@meraki.batteries" target="_blank" rel="noopener noreferrer" aria-label="Meraki Innovations on Threads"><svg class="ws-threads-svg" aria-hidden="true"><use href="#ws-threads-mark"></use></svg></a>
+                                <a href="https://share.google/bbWaE64ndmbWg39nD" target="_blank" rel="noopener noreferrer" aria-label="Meraki Innovations on Google"><svg class="ws-maps-svg" aria-hidden="true"><use href="#ws-maps-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://share.google/bbWaE64ndmbWg39nD" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Unique Cricket Academy -->
+                <article class="ws-mcard" data-services="social-media content-creation campaign-mgmt" data-industry="sports-education" data-platforms="instagram youtube">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Sports &amp; Education</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/unique-cricket-logo.jpg" alt="Unique Cricket Academy logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Unique Cricket Academy</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/unique-cricket-banner.jpg" alt="Unique Cricket Academy champions team" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Unique Cricket Academy</h3>
+                        <p class="ws-mcard-desc">Cricket academy at Nutan Cricket Stadium, Mandsaur — social and video content for admissions and match-day coverage.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Content Creation</span><span>Campaign Management</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/unique_cricket_academy_mds/" target="_blank" rel="noopener noreferrer" aria-label="Unique Cricket Academy on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.youtube.com/@UniquecricketAcademyMandsaur" target="_blank" rel="noopener noreferrer" aria-label="Unique Cricket Academy on YouTube"><i class="fab fa-youtube ws-social-youtube" aria-hidden="true"></i></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://www.youtube.com/@UniquecricketAcademyMandsaur" target="_blank" rel="noopener noreferrer"><span>YouTube Channel</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Bhandari Papad Udhyog -->
+                <article class="ws-mcard" data-services="social-media content-creation local-seo" data-industry="food-beverage" data-platforms="instagram google-maps">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Food &amp; Beverage</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/bhandari-namkeen-logo.jpg" alt="Bhandari Papad Udhyog logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Bhandari Papad</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/bhandari-namkeen-banner.jpg" alt="Bhandari Papad achaar and namkeen jars" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Bhandari Papad Udhyog</h3>
+                        <p class="ws-mcard-desc">Mandsaur's papad, achaar and namkeen makers — homemade product creatives and local promotion across social and Google.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Content Creation</span><span>Local SEO</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/bhandari_papad_/" target="_blank" rel="noopener noreferrer" aria-label="Bhandari Papad on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://maps.app.goo.gl/jxjjERGpXBBoaz95A" target="_blank" rel="noopener noreferrer" aria-label="Bhandari Papad on Google Maps"><svg class="ws-maps-svg" aria-hidden="true"><use href="#ws-maps-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://maps.app.goo.gl/jxjjERGpXBBoaz95A" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TAS Amusement -->
+                <article class="ws-mcard" data-services="social-media paid-ads content-creation" data-industry="entertainment" data-platforms="instagram threads google-maps">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Entertainment</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/tas-arcade-logo.jpg" alt="TAS Amusement logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">TAS Amusement</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/tas-arcade-banner.jpg" alt="TAS Amusement arcade ball pit" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">TAS Amusement</h3>
+                        <p class="ws-mcard-desc">Mandsaur's first arcade gaming zone — social campaigns and event content to drive family outings and birthday-party footfall.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Paid Ads</span><span>Content Creation</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/tasamusement/" target="_blank" rel="noopener noreferrer" aria-label="TAS Amusement on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.threads.com/@tasamusement" target="_blank" rel="noopener noreferrer" aria-label="TAS Amusement on Threads"><svg class="ws-threads-svg" aria-hidden="true"><use href="#ws-threads-mark"></use></svg></a>
+                                <a href="https://maps.app.goo.gl/bKQMuL627G946uap6" target="_blank" rel="noopener noreferrer" aria-label="TAS Amusement on Google Maps"><svg class="ws-maps-svg" aria-hidden="true"><use href="#ws-maps-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://maps.app.goo.gl/bKQMuL627G946uap6" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Vinayak E-Bikes -->
+                <article class="ws-mcard" data-services="lead-generation local-seo paid-ads" data-industry="automotive-ev" data-platforms="instagram google-maps">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Automotive &amp; EV</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/vinayak-e-bikes-logo.jpg" alt="Yakuza Electric Vehicles logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Vinayak E-Bikes</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/vinayak-e-bikes-banner.jpg" alt="Yakuza Electric Vehicles showroom branding" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Vinayak E-Bikes</h3>
+                        <p class="ws-mcard-desc">Yakuza showroom for electric scooters and bikes in Mandsaur — local campaigns and social content for test-ride enquiries.</p>
+                        <div class="ws-mcard-tags"><span>Lead Generation</span><span>Local SEO</span><span>Paid Ads</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/vinayak_e_bikes/" target="_blank" rel="noopener noreferrer" aria-label="Vinayak E-Bikes on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://maps.app.goo.gl/w1gMnSv2hN48WhQe8" target="_blank" rel="noopener noreferrer" aria-label="Vinayak E-Bikes on Google Maps"><svg class="ws-maps-svg" aria-hidden="true"><use href="#ws-maps-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://maps.app.goo.gl/w1gMnSv2hN48WhQe8" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Arvind Dresses -->
+                <article class="ws-mcard" data-services="social-media paid-ads content-creation" data-industry="fashion-retail" data-platforms="instagram google-maps">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Fashion &amp; Retail</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/arvind-dresses-logo.jpg" alt="Arvind Dresses logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Arvind Dresses</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/arvind-dresses-banner.jpg" alt="Arvind Dresses winter collection creative" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Arvind Dresses</h3>
+                        <p class="ws-mcard-desc">Mandsaur fashion destination for the family — seasonal collection launches, festive campaigns and local awareness.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Paid Ads</span><span>Content Creation</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/arvinddressesmds/" target="_blank" rel="noopener noreferrer" aria-label="Arvind Dresses on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://maps.app.goo.gl/FceaGZ7D5L9L36e66" target="_blank" rel="noopener noreferrer" aria-label="Arvind Dresses on Google Maps"><svg class="ws-maps-svg" aria-hidden="true"><use href="#ws-maps-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://maps.app.goo.gl/FceaGZ7D5L9L36e66" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- OLO Brand Surplus -->
+                <article class="ws-mcard" data-services="social-media content-creation local-seo" data-industry="fashion-retail" data-platforms="instagram threads google-maps">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Fashion &amp; Retail</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/olo-showroom-logo.jpg" alt="OLO Brand Surplus logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">OLO Brand Surplus</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/olo-showroom-creative-1.jpg" alt="OLO Brand Surplus embroidered ethnic wear" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">OLO Brand Surplus</h3>
+                        <p class="ws-mcard-desc">Rental outfits for brides and grooms plus ethnic fashion — reels, offer creatives and local campaigns for store walk-ins.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Content Creation</span><span>Local SEO</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/olo_brand_surplus_76/" target="_blank" rel="noopener noreferrer" aria-label="OLO Brand Surplus on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.threads.com/@olo_brand_surplus_76" target="_blank" rel="noopener noreferrer" aria-label="OLO Brand Surplus on Threads"><svg class="ws-threads-svg" aria-hidden="true"><use href="#ws-threads-mark"></use></svg></a>
+                                <a href="https://maps.app.goo.gl/FyexHrg3Nfu4PCYs7" target="_blank" rel="noopener noreferrer" aria-label="OLO Brand Surplus on Google Maps"><svg class="ws-maps-svg" aria-hidden="true"><use href="#ws-maps-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://maps.app.goo.gl/FyexHrg3Nfu4PCYs7" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Aaradhya Ayurved -->
+                <article class="ws-mcard" data-services="lead-generation content-creation paid-ads" data-industry="healthcare" data-platforms="instagram threads youtube">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Healthcare</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/aaradhya-hospital-logo.jpg" alt="Dr. Arpit Ranawat portrait" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Aaradhya Ayurved</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/aaradhya-hospital-banner.jpg" alt="Aaradhya Ayurved consultation campaign creative" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Aaradhya Ayurved</h3>
+                        <p class="ws-mcard-desc">Ayurvedic spine and joint care with Dr. Arpit Ranawat — campaigns for consultation bookings and Ayurvedic workshops.</p>
+                        <div class="ws-mcard-tags"><span>Lead Generation</span><span>Content Creation</span><span>Paid Ads</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/drarpitranawat/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Arpit Ranawat on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.threads.com/@drarpitranawat" target="_blank" rel="noopener noreferrer" aria-label="Dr. Arpit Ranawat on Threads"><svg class="ws-threads-svg" aria-hidden="true"><use href="#ws-threads-mark"></use></svg></a>
+                                <a href="https://youtube.com/@aradhyaayurved" target="_blank" rel="noopener noreferrer" aria-label="Aaradhya Ayurved on YouTube"><i class="fab fa-youtube ws-social-youtube" aria-hidden="true"></i></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://youtube.com/@aradhyaayurved" target="_blank" rel="noopener noreferrer"><span>YouTube Channel</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Gopi Misthan 1968 -->
+                <article class="ws-mcard" data-services="social-media content-creation reputation-mgmt" data-industry="food-beverage" data-platforms="instagram">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Food &amp; Beverage</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/gopi-misthan-logo.jpg" alt="Gopi Misthan 1968 logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Gopi Misthan 1968</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/gopi-misthan-creative-2.jpg" alt="Gopi Misthan Badam Pista Halwa creative" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Gopi Misthan 1968</h3>
+                        <p class="ws-mcard-desc">Estd 1968 Indian sweets, cakes, hampers and wedding boxes — festive campaigns, food creatives and local reputation.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Content Creation</span><span>Reputation Management</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/gopi_misthan_1968/" target="_blank" rel="noopener noreferrer" aria-label="Gopi Misthan 1968 on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://www.instagram.com/gopi_misthan_1968/" target="_blank" rel="noopener noreferrer"><span>@gopi_misthan_1968</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sangam Motors -->
+                <article class="ws-mcard" data-services="social-media paid-ads local-seo" data-industry="automotive-ev" data-platforms="instagram threads">
+                    <div class="ws-mcard-media">
+                        <span class="ws-mcard-tag">Automotive &amp; EV</span>
+                        <div class="ws-mcard-logo"><img src="../downloaded_images/marketing/sangam-motors-logo.jpg" alt="Sangam Motors logo" loading="lazy"></div>
+                        <span class="ws-mcard-wordmark">Sangam Motors</span>
+                        <img class="ws-mcard-cover" src="../downloaded_images/marketing/sangam-motors-creative-1.jpg" alt="Sangam Motors EV scooter showroom at night" loading="lazy">
+                    </div>
+                    <div class="ws-mcard-body">
+                        <h3 class="ws-mcard-title">Sangam Motors</h3>
+                        <p class="ws-mcard-desc">Pipliya Mandi's EV scooter hub — social media, local ads and offer campaigns for showroom visits and test rides.</p>
+                        <div class="ws-mcard-tags"><span>Social Media</span><span>Paid Ads</span><span>Local SEO</span></div>
+                        <div class="ws-mcard-foot">
+                            <div class="ws-mcard-socials">
+                                <a href="https://www.instagram.com/sangam_motors_pipliya/" target="_blank" rel="noopener noreferrer" aria-label="Sangam Motors on Instagram"><i class="fab fa-instagram ws-social-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.threads.com/@sangam_motors_pipliya" target="_blank" rel="noopener noreferrer" aria-label="Sangam Motors on Threads"><svg class="ws-threads-svg" aria-hidden="true"><use href="#ws-threads-mark"></use></svg></a>
+                            </div>
+                            <a class="ws-mcard-link" href="https://www.threads.com/@sangam_motors_pipliya" target="_blank" rel="noopener noreferrer"><span>Threads Profile</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="ws-no-results" id="mf-noresults" style="display:none;">
+                    <div class="ws-empty-icon" aria-hidden="true"><i class="ph ph-magnifying-glass"></i></div>
+                    <p class="ws-empty-text">No marketing case studies match your selected filters.</p>
+                    <button type="button" class="ws-clear-btn" id="mf-clear"><i class="ph ph-arrows-counter-clockwise"></i> Clear Filters</button>
+                </div>
+
+            </div>
+        </div>
+        <!-- /PANEL: MARKETING & GROWTH -->
+
     </div>
 </section>
 </div>
@@ -818,6 +1210,97 @@ window.setTimeout(function () {
     }
 
     applyFilter();
+})();
+</script>
+<script>
+(function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.ws-tab-btn'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.ws-tab-panel'));
+
+    function activateTab(tabName) {
+        tabs.forEach(function (tab) {
+            var isActive = tab.getAttribute('data-tab') === tabName;
+            tab.classList.toggle('is-active', isActive);
+            tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        panels.forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.getAttribute('data-panel') === tabName);
+        });
+    }
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            activateTab(tab.getAttribute('data-tab'));
+        });
+        tab.addEventListener('keydown', function (event) {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            var currentIndex = tabs.indexOf(tab);
+            var nextIndex = event.key === 'ArrowRight'
+                ? (currentIndex + 1) % tabs.length
+                : (currentIndex - 1 + tabs.length) % tabs.length;
+            tabs[nextIndex].focus();
+            activateTab(tabs[nextIndex].getAttribute('data-tab'));
+        });
+    });
+
+    var serviceFilter = document.getElementById('mf-service');
+    var industryFilter = document.getElementById('mf-industry');
+    var platformFilter = document.getElementById('mf-platform');
+    var marketingCards = Array.prototype.slice.call(document.querySelectorAll('#mf-grid .ws-mcard'));
+    var marketingNoResults = document.getElementById('mf-noresults');
+    var clearMarketingFiltersButton = document.getElementById('mf-clear');
+    var resetMarketingFiltersButton = document.getElementById('mf-reset');
+
+    function applyMarketingFilter() {
+        if (!serviceFilter || !industryFilter || !platformFilter || !marketingCards.length) return;
+        var selectedService = serviceFilter.value.toLowerCase();
+        var selectedIndustry = industryFilter.value.toLowerCase();
+        var selectedPlatform = platformFilter.value.toLowerCase();
+        var isFiltered = selectedService !== 'all' || selectedIndustry !== 'all' || selectedPlatform !== 'all';
+        var visibleCount = 0;
+
+        if (resetMarketingFiltersButton) {
+            resetMarketingFiltersButton.style.display = isFiltered ? 'inline-flex' : 'none';
+        }
+
+        marketingCards.forEach(function (card) {
+            var cardServices = (card.dataset.services || '').toLowerCase().split(/\s+/);
+            var cardIndustry = (card.dataset.industry || '').toLowerCase();
+            var cardPlatforms = (card.dataset.platforms || '').toLowerCase().split(/\s+/);
+
+            var matchesService = selectedService === 'all' || cardServices.indexOf(selectedService) !== -1;
+            var matchesIndustry = selectedIndustry === 'all' || cardIndustry === selectedIndustry;
+            var matchesPlatform = selectedPlatform === 'all' || cardPlatforms.indexOf(selectedPlatform) !== -1;
+
+            var shouldShow = matchesService && matchesIndustry && matchesPlatform;
+            card.classList.toggle('is-hidden', !shouldShow);
+            if (shouldShow) visibleCount++;
+        });
+
+        if (marketingNoResults) {
+            marketingNoResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    }
+
+    function resetMarketingFilters() {
+        if (!serviceFilter || !industryFilter || !platformFilter) return;
+        serviceFilter.value = 'all';
+        industryFilter.value = 'all';
+        platformFilter.value = 'all';
+        applyMarketingFilter();
+    }
+
+    if (serviceFilter) serviceFilter.addEventListener('change', applyMarketingFilter);
+    if (industryFilter) industryFilter.addEventListener('change', applyMarketingFilter);
+    if (platformFilter) platformFilter.addEventListener('change', applyMarketingFilter);
+    if (resetMarketingFiltersButton) resetMarketingFiltersButton.addEventListener('click', resetMarketingFilters);
+    if (clearMarketingFiltersButton) clearMarketingFiltersButton.addEventListener('click', resetMarketingFilters);
+
+    // Deep-link support: ?tab=marketing opens the Marketing & Growth tab.
+    var requestedTab = new URLSearchParams(window.location.search).get('tab');
+    if (requestedTab === 'marketing' || requestedTab === 'software') {
+        activateTab(requestedTab);
+    }
 })();
 </script>
 </body>

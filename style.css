@@ -967,3 +967,179 @@ html, body {
     height: 240px;
   }
 }
+
+/* ==========================================================================
+   SEO FAQ SECTION
+   Scoped to the #faq section. Builds on existing .ag-faqs-2 and .ag-accordion
+   styles without touching other sections.
+   ========================================================================== */
+#faq {
+  scroll-margin-top: 110px;
+}
+
+.ag-faq-intro {
+  max-width: 640px;
+  margin: 18px auto 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ag-clr-p-1, #676767);
+}
+
+.ag-accordion-group + .ag-accordion-group {
+  margin-top: 36px;
+}
+
+.ag-faq-category {
+  margin: 0 0 14px;
+  font-family: var(--ag-font-2, "Tomorrow", sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ag-clr-pr-1, #E94625);
+}
+
+.ag-faq-question {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.ag-accordion-item {
+  border: 1px solid #EAEAEA;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ag-accordion-item.active {
+  border-color: rgba(233, 70, 37, 0.35);
+  box-shadow: 0 8px 24px rgba(36, 36, 38, 0.06);
+}
+
+.ag-accordion-item .item-title {
+  cursor: pointer;
+  color: var(--ag-clr-h-1, #242426);
+}
+
+.ag-accordion-item .item-title:hover {
+  color: var(--ag-clr-pr-1, #E94625);
+}
+
+.ag-accordion-item .item-title:focus-visible {
+  outline: 2px solid var(--ag-clr-pr-1, #E94625);
+  outline-offset: -2px;
+  border-radius: 20px;
+}
+
+.ag-accordion-item .item-title .number {
+  flex: 0 0 auto;
+  font-family: var(--ag-font-2, "Tomorrow", sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ag-clr-pr-1, #E94625);
+}
+
+.ag-faq-question-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ag-accordion-item .item-title .icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(36, 36, 38, 0.06);
+  color: var(--ag-clr-h-1, #242426);
+}
+
+.ag-accordion-item .item-title .icon::before,
+.ag-accordion-item .item-title .icon::after {
+  content: "";
+  position: absolute;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ag-accordion-item .item-title .icon::before {
+  width: 12px;
+  height: 2px;
+}
+
+.ag-accordion-item .item-title .icon::after {
+  width: 2px;
+  height: 12px;
+}
+
+.ag-accordion-item .item-title:is(:not(.collapsed)) .icon {
+  background: var(--ag-clr-pr-1, #E94625);
+  color: #fff;
+}
+
+.ag-accordion-item .item-title:is(:not(.collapsed)) .icon::after {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.ag-accordion-item .item-disc {
+  color: var(--ag-clr-p-1, #676767);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.ag-accordion-item .item-disc a {
+  color: var(--ag-clr-pr-1, #E94625);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ag-accordion-item .item-disc a:hover {
+  color: var(--ag-clr-h-1, #242426);
+}
+
+@media (max-width: 991px) {
+  .ag-accordion-group + .ag-accordion-group {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ag-faq-intro {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .ag-accordion-item .item-title {
+    gap: 12px;
+    padding: 18px;
+    font-size: 17px;
+  }
+
+  .ag-accordion-item .item-title .number {
+    font-size: 13px;
+  }
+
+  .ag-accordion-item .item-disc {
+    padding: 18px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ag-accordion-item .item-title {
+    gap: 10px;
+    padding: 16px 14px;
+    font-size: 16px;
+  }
+
+  .ag-accordion-item .item-disc {
+    padding: 16px 14px;
+  }
+}
