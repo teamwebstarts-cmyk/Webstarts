@@ -82,8 +82,6 @@ body {
   font-family: var(--ag-font-1);
   font-size: 18px;
   font-weight: 400;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased;
   line-height: 28px;
   color: #000;
   overflow-x: hidden;
