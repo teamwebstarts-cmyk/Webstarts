@@ -954,8 +954,17 @@ html, body {
 
 /* Skip layout/render for offscreen sections (huge-DOM perf) */
 .cv-auto{content-visibility:auto;contain-intrinsic-size:auto 720px;}
-/* Contact section is taller than the default placeholder; avoid scrollbar jump before first reveal */
-.ag-contact-1-area.cv-auto{contain-intrinsic-size:auto 1012px;}
+.ag-marquee-line-1.cv-auto{contain-intrinsic-size:auto 30px;}
+.ag-about-1-area.cv-auto{contain-intrinsic-size:auto 904px;}
+.ag-services-1-area.cv-auto{contain-intrinsic-size:auto 830px;}
+.ag-choose-1-area.cv-auto{contain-intrinsic-size:auto 744px;}
+.ag-projects-1-area.cv-auto{contain-intrinsic-size:auto 890px;}
+.ag-team-1-area.cv-auto{contain-intrinsic-size:auto 920px;}
+.tech-ecosystem.cv-auto{contain-intrinsic-size:auto 860px;}
+.ag-contact-1-area.cv-auto{contain-intrinsic-size:auto 1212px;}
+.ag-faqs-2-area.cv-auto{contain-intrinsic-size:auto 920px;}
+.ag-footer-1-area.cv-auto{contain-intrinsic-size:auto 820px;}
 @media (max-width: 767px){
-  .ag-contact-1-area.cv-auto{contain-intrinsic-size:auto 1918px;}
+  .ag-about-1-area.cv-auto{contain-intrinsic-size:auto 1892px;}
+  .ag-contact-1-area.cv-auto{contain-intrinsic-size:auto 2118px;}
 }

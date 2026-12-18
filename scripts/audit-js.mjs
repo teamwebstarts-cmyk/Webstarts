@@ -59,8 +59,8 @@ for (const htmlFile of htmlFiles) {
   while ((match = scriptTagRegex.exec(html)) !== null) {
     scriptIndex++;
     const code = match[1].trim();
-    // Skip JSON-LD or empty scripts
-    if (!code || match[0].includes('application/ld+json') || match[0].includes('application/json')) {
+    // Skip JSON-LD, JSON, speculation rules, or empty scripts
+    if (!code || match[0].includes('application/ld+json') || match[0].includes('application/json') || match[0].includes('speculationrules')) {
       continue;
     }
     try {

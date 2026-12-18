@@ -95,6 +95,16 @@ for (const file of htmlFiles) {
     return `${q}${next}${q}`;
   });
 
+  // unquoted url(...) inside inline <style> blocks
+  html = html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, open, body, close) => {
+    const nextBody = body.replace(/url\(\s*([^"')][^)]*)\s*\)/g, (um, target) => {
+      const v = versionUrl(target.trim(), dir);
+      if (v !== target.trim()) htmlRefs++;
+      return `url(${v})`;
+    });
+    return `${open}${nextBody}${close}`;
+  });
+
   if (html !== before) fs.writeFileSync(file, html, 'utf8');
 }
 console.log(`HTML asset references versioned: ${htmlRefs} across ${htmlFiles.length} files`);

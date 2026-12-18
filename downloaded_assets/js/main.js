@@ -315,18 +315,7 @@ function afterPageLoad() {
 }
 
 
-// header-1-menu
-document.addEventListener('DOMContentLoaded', function () {
-	if($(".ag-header-1-menu").length) {
-		const btn = document.querySelector('.ag-offcanvas-btn-1');
-		const menu = document.querySelector('.ag-header-1-menu');
-		btn.addEventListener('click', function () {
-			btn.classList.toggle('active');
-			menu.classList.toggle('active');
-		});
-	}
-
-});
+// header-1-menu handled immediately by inline offcanvas fallback + main-common.js
 
 
 // about-1-card-animation
