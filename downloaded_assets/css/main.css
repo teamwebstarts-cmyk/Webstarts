@@ -69,8 +69,8 @@ CSS INDEX
 
 :root {
   scroll-behavior: inherit;
-  --ag-font-1: "Sora", "Sora Fallback", sans-serif;
-  --ag-font-2: "Tomorrow", "Tomorrow Fallback", sans-serif;
+  --ag-font-1: "Sora", sans-serif;
+  --ag-font-2: "Tomorrow", sans-serif;
   --ag-clr-pr-1: #E94625;
   --ag-clr-h-1: #242426;
   --ag-clr-p-1: #676767;
@@ -82,6 +82,8 @@ body {
   font-family: var(--ag-font-1);
   font-size: 18px;
   font-weight: 400;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
   line-height: 28px;
   color: #000;
   overflow-x: hidden;

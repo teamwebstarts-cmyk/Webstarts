@@ -3,8 +3,8 @@
  * HTML navigations use stale-while-revalidate so repeat loads are instant
  * while fresh deploys propagate in the background.
  */
-const CACHE_NAME = 'ws-static-v1';
-const HTML_CACHE = 'ws-html-v1';
+const CACHE_NAME = 'ws-static-v2';
+const HTML_CACHE = 'ws-html-v2';
 const VERSIONED_PREFIXES = ['/downloaded_assets/', '/downloaded_images/', '/css/', '/fonts/'];
 
 self.addEventListener('install', () => {
