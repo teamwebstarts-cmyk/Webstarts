@@ -954,3 +954,8 @@ html, body {
 
 /* Skip layout/render for offscreen sections (huge-DOM perf) */
 .cv-auto{content-visibility:auto;contain-intrinsic-size:auto 720px;}
+/* Contact section is taller than the default placeholder; avoid scrollbar jump before first reveal */
+.ag-contact-1-area.cv-auto{contain-intrinsic-size:auto 1012px;}
+@media (max-width: 767px){
+  .ag-contact-1-area.cv-auto{contain-intrinsic-size:auto 1918px;}
+}

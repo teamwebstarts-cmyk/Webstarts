@@ -54,6 +54,7 @@
     max-width: 290px !important;
     margin-bottom: 20px !important;
     color: #555555 !important;
+    opacity: 1 !important;
 }
 
 /* Center-align FAQ section content */
@@ -372,13 +373,13 @@ i.fa-plus,
 
 /* Contact Section - Solid Orange Compact Card (Idea 3) */
 .ag-contact-1-book-card {
-    background: #E94625 !important;
+    background: #C43A1E !important;
     border-radius: 24px !important;
     padding: 32px 28px !important;
     width: 100% !important;
     max-width: 320px !important;
     display: block !important;
-    box-shadow: 0 15px 35px rgba(233, 70, 37, 0.25) !important;
+    box-shadow: 0 15px 35px rgba(196, 58, 30, 0.25) !important;
 }
 
 .ag-contact-1-book-card .content-wrap {
@@ -397,7 +398,7 @@ i.fa-plus,
 }
 
 .ag-contact-1-book-card .disc {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: #ffffff !important;
     font-size: 15px !important;
     margin-bottom: 24px !important;
 }
@@ -645,4 +646,25 @@ body {
         font-size: 26px !important;
         line-height: 1.2 !important;
     }
+}
+
+
+/* Contact section: solid dark fallback so white text stays readable before JS paints the bg image */
+.ag-contact-1-area {
+    background-color: #2b0b07 !important;
+}
+
+
+/* Marquee divider line: cover keeps the double-line look and avoids distorted aspect-ratio flag */
+.ag-marquee-line-1 img {
+    object-fit: cover;
+}
+
+/* Closed mobile menu: skip style/layout of its contents until it is opened */
+.wa-offcanvas-area {
+    content-visibility: hidden;
+}
+
+.wa-offcanvas-area.active {
+    content-visibility: visible;
 }

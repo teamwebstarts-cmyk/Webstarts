@@ -2122,7 +2122,6 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
     opacity: 0;
     perspective: 2000px;
     transform: rotateX(20deg) translateY(20px);
-    filter: blur(5px);
   }
 
   100% {
@@ -2143,7 +2142,6 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
     opacity: 0;
     perspective: 2000px;
     transform: translateX(-40px);
-    filter: blur(5px);
   }
 
   100% {
@@ -2164,7 +2162,6 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
     opacity: 0;
     perspective: 2000px;
     transform: translateX(40px);
-    filter: blur(5px);
   }
 
   100% {
@@ -3320,14 +3317,13 @@ only screen and (min-width: 768px) and (max-width: 991px),
 .ag-hero-1-bg-shape::after {
   content: "";
   position: absolute;
-  width: 400px;
-  height: 400px;
-  background: #E94625;
-  filter: blur(210px);
-  top: -40%;
-  left: -8%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(233, 70, 37, 0.9) 0%, rgba(233, 70, 37, 0.5) 32%, rgba(233, 70, 37, 0) 68%);
+  top: calc(-40% - 200px);
+  left: calc(-8% - 200px);
   pointer-events: none;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
   animation: ag-hero-1-glow 8.5s ease-in-out infinite;
 }
 
@@ -3337,13 +3333,11 @@ only screen and (min-width: 768px) and (max-width: 991px),
   100% {
     opacity: 0.5;
     transform: scale(1) translate(0, 0);
-    filter: blur(210px);
   }
 
   50% {
     opacity: 0.95;
     transform: scale(1.2) translate(3%, 2%);
-    filter: blur(250px);
   }
 }
 

@@ -85,7 +85,7 @@
         <div class="ag-header-1-wrap">
             <div class="ag-header-1-main">
                 <div class="ag-header-1-logo">
-                    <a href="../../index.html"><img class="logo_site-size" src="../../downloaded_images/optimised/webstarts-logo.webp" alt="WebStarts logo" width="600" height="200" decoding="async" loading="eager"></a>
+                    <a href="../../index.html"><img class="logo_site-size" src="../../downloaded_images/optimised/webstarts-logo-header.webp" alt="WebStarts logo" width="320" height="107" decoding="async" loading="eager"></a>
                 </div>
                 <button type="button" aria-label="Toggle Navigation Menu" class="ag-offcanvas-btn-1 offcanvas_toggle">
                     <i class="ph ph-list"></i><i class="ph ph-x"></i>
@@ -332,8 +332,19 @@
             i++;
         })();
     }
-    ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(function (ev) {
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+    // First-tap fallback: open/close the mobile menu even before main-common.js finishes loading.
+    document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest(".offcanvas_toggle")) {
+            document.querySelectorAll(".wa-overly, .offcanvas_box_active").forEach(function (el) { el.classList.add("active"); });
+        } else if (t.closest(".wa-overly, .offcanvas_box_close") || t.closest(".offcanvas_box_active a")) {
+            document.querySelectorAll(".offcanvas_box_active").forEach(function (el) { el.classList.remove("active"); });
+            document.querySelectorAll(".wa-overly").forEach(function (el) { el.classList.remove("active"); });
+        }
     });
 })();
 </script>
