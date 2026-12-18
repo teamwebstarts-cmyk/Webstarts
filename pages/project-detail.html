@@ -128,7 +128,7 @@
 			</div>
 		</section>
 
-		<div class="body-bg-1 bg-default">
+		<main class="body-bg-1 bg-default">
 <section class="ws-detail-area pt-90 pb-100">
     <div class="container ag-container-2">
         <a href="project.html" class="ws-back-link"><i class="ph ph-arrow-left"></i> Back to Portfolio</a>
@@ -146,13 +146,13 @@
                     <div class="ws-meta-item"><span class="ws-meta-k">Stack</span><span class="ws-meta-v" id="ws-eng">—</span></div>
                 </div>
 
-                <h3 class="ws-detail-h3">Overview</h3>
+                <h2 class="ws-detail-h2">Overview</h3>
                 <p class="ws-detail-p" id="ws-overview">—</p>
 
-                <h3 class="ws-detail-h3">What We Built</h3>
+                <h2 class="ws-detail-h2">What We Built</h3>
                 <ul class="ws-feature-list" id="ws-features"></ul>
 
-                <h3 class="ws-detail-h3">Tech Stack</h3>
+                <h2 class="ws-detail-h2">Tech Stack</h3>
                 <div class="ws-detail-tags" id="ws-tech"></div>
 
                 <div class="ws-detail-cta-row">
@@ -178,7 +178,7 @@
         </div>
     </div>
 </section>
-</div>
+</main>
 
 <footer class="ag-footer-1-area">
     <div class="container ag-container-1">
@@ -692,6 +692,15 @@ var WS_PROJECTS = {
     window.addEventListener('hashchange', loadFromHash);
 })();
 
+</script>
+<script id="ws-hash-redirect">
+/* Legacy hash URLs (/pages/project-detail#key) redirect to the static case-study page. */
+(function () {
+    var key = (location.hash || '').replace('#', '');
+    var order = ["samyojweb","raceservice","aura","aiworker","adipeli","adipeliadmin","adipellimain","samyoj","exora","pharmaaudit","shopipharm","anywaycarpet","milestone","webstarts","bookmyrecords","ahpmanager","carpetmahal","besthospitals","lotusyoga"];
+    if (!key || order.indexOf(key) === -1) key = order[0];
+    location.replace('case-studies/' + key + '.html');
+})();
 </script>
 </body>
 </html>

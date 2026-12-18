@@ -311,7 +311,7 @@
 }
 .ws-detail-content { position: sticky; top: 100px; }
 .ws-detail-tag {
-    display: inline-block; background: rgba(253,63,0,.1); color: #fd3f00;
+    display: inline-block; background: rgba(253,63,0,.1); color: #b32e00;
     font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
     padding: 6px 14px; border-radius: 20px; margin-bottom: 16px;
 }
@@ -326,9 +326,9 @@
     box-shadow: 0 4px 20px rgba(17,24,39,.05);
 }
 .ws-meta-item { display: flex; flex-direction: column; gap: 3px; }
-.ws-meta-k { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #9aa1ad; font-weight: 600; }
+.ws-meta-k { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #6b7280; font-weight: 600; }
 .ws-meta-v { font-size: 15px; color: #1a1a2e; font-weight: 600; }
-.ws-detail-h3 {
+.ws-detail-h2 {
     font-family: "Sora", sans-serif;
     font-size: 20px; font-weight: 700; color: #1a1a2e; margin: 26px 0 12px;
 }
@@ -347,7 +347,7 @@
 }
 .ws-detail-cta {
     display: inline-flex; align-items: center; gap: 8px;
-    margin-top: 30px; background: #fd3f00; color: #fff;
+    margin-top: 30px; background: #c73100; color: #fff;
     font-weight: 700; font-size: 15px; padding: 14px 28px; border-radius: 10px;
     text-decoration: none; transition: transform .2s, box-shadow .2s;
     font-family: "Sora", sans-serif;
@@ -359,7 +359,7 @@
 .ws-detail-cta {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 13px 26px; border-radius: 10px;
-    background: #fd3f00; color: #fff; font-weight: 600; font-size: 15px;
+    background: #c73100; color: #fff; font-weight: 600; font-size: 15px;
     text-decoration: none; transition: transform .2s, box-shadow .2s;
 }
 .ws-detail-cta i { font-size: 18px; }
@@ -385,7 +385,7 @@
     margin-top: 60px; padding-top: 34px; border-top: 1px solid #e7e9ee;
     display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
 }
-.ws-next-label { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: #9aa1ad; font-weight: 600; }
+.ws-next-label { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: #6b7280; font-weight: 600; }
 .ws-next-link {
     display: inline-flex; align-items: center; gap: 14px;
     font-family: "Sora", sans-serif; font-size: 26px; font-weight: 700;
