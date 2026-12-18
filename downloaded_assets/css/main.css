@@ -3085,7 +3085,10 @@ only screen and (min-width: 768px) and (max-width: 991px),
 
 .ag-hero-1-bottom {
   background-color: #000;
+  -webkit-mask-image: url(../../downloaded_images/h1-bg-mask.png);
+  mask-image: url(../../downloaded_images/h1-bg-mask.png);
   mask-size: 100% 100%;
+  mask-repeat: no-repeat;
   padding-top: 225px;
   padding-bottom: 150px;
   margin-left: 20px;
@@ -3101,6 +3104,7 @@ only screen and (min-width: 768px) and (max-width: 991px),
     margin-left: 10px;
     margin-right: 10px;
     margin-top: 87px;
+    -webkit-mask-image: none !important;
     mask-image: none !important;
   }
 }
@@ -10529,7 +10533,10 @@ only screen and (min-width: 768px) and (max-width: 991px),
 .ag-breadcrumb-area {
   background-color: #010101;
   margin: 12px;
+  -webkit-mask-image: url(../../downloaded_images/breadcrumb.png);
+  mask-image: url(../../downloaded_images/breadcrumb.png);
   mask-size: 100% 100%;
+  mask-repeat: no-repeat;
   padding-top: 210px;
   padding-bottom: 170px;
 }
@@ -10541,6 +10548,7 @@ only screen and (min-width: 992px) and (max-width: 1199px),
 only screen and (min-width: 768px) and (max-width: 991px),
 (max-width: 767px) {
   .ag-breadcrumb-area {
+    -webkit-mask-image: unset !important;
     mask-image: unset !important;
     border-radius: 20px;
   }

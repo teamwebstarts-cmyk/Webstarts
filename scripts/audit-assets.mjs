@@ -30,7 +30,7 @@ for (const file of files) {
   let match;
   while ((match = imgRegex.exec(content)) !== null) {
     checkedAssets++;
-    let target = match[1];
+    let target = match[1].split('?')[0].split('#')[0];
     if (target.startsWith('http') || target.startsWith('data:')) continue;
     let resolved = path.resolve(dir, target);
     if (!fs.existsSync(resolved)) {
@@ -41,7 +41,7 @@ for (const file of files) {
   // Check stylesheet and script references
   while ((match = hrefRegex.exec(content)) !== null) {
     checkedAssets++;
-    let target = match[1];
+    let target = match[1].split('?')[0].split('#')[0];
     if (target.startsWith('http') || target.startsWith('//') || target.startsWith('#')) continue;
     let resolved = target.startsWith('/') ? path.join(process.cwd(), target.slice(1)) : path.resolve(dir, target);
     if (!fs.existsSync(resolved)) {

@@ -10,7 +10,7 @@ let match;
 
 while ((match = imgRegex.exec(content)) !== null) {
   checked++;
-  const imgPath = match[1];
+  const imgPath = match[1].split('?')[0].split('#')[0];
   const resolved = path.resolve('pages', imgPath);
   if (!fs.existsSync(resolved)) {
     missing.push({ path: imgPath, resolved });

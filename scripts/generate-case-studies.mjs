@@ -201,7 +201,7 @@ const HEADER = (p, key) => `<!doctype html>
     </div>
 </header>
 
-		<section class="ag-breadcrumb-area wa-p-relative wa-fix" data-mask-image="../../downloaded_images/breadcrumb.png">
+		<section class="ag-breadcrumb-area wa-p-relative wa-fix">
 			<div class="ag-breadcrumb-bg-img wa-fix wa-img-cover"><img src="../../downloaded_images/optimised/breadcrumb-img.webp" alt="WebStarts Banner Background" aria-hidden="true" width="1600" height="422" decoding="async" loading="eager"></div>
 			<div class="container ag-container-1">
 				<div class="ag-breadcrumb-wrap">
