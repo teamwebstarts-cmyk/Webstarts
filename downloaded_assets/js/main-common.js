@@ -340,12 +340,14 @@ if($(".counter").length) {
     });
 }
 
-// odomater-activation
-$('.odometer').appear(function () {
-    var $this = $(this); 
-    var countNumber = $this.attr("data-count");
-    $this.html(countNumber);
-});
+// odomater-activation (guarded: odometer + appear only load on pages that need them)
+if ($('.odometer').length && $.fn.appear) {
+    $('.odometer').appear(function () {
+        var $this = $(this);
+        var countNumber = $this.attr("data-count");
+        $this.html(countNumber);
+    });
+}
 
 
 // current-year-function

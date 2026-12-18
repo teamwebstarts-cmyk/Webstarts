@@ -50,7 +50,16 @@ function checkG4() {
     throw new Error('robots.txt missing AI search bot permissions');
   }
   if (content.includes('.html')) throw new Error('robots.txt contains legacy .html extension in sitemap');
-  console.log('G4_PASS: robots.txt verified');
+  if (!fs.existsSync('sitemap.xml')) throw new Error('Missing sitemap.xml');
+  const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+  if (!sitemap.includes('<lastmod>')) throw new Error('sitemap.xml missing <lastmod> dates');
+  if (sitemap.includes('/llms.txt') || sitemap.includes('/llms-full.txt')) {
+    throw new Error('sitemap.xml should not list llms.txt / llms-full.txt as indexable pages');
+  }
+  for (const loc of ['https://webstarts.in/', 'https://webstarts.in/pages/project', 'https://webstarts.in/pages/project-detail']) {
+    if (!sitemap.includes(`<loc>${loc}</loc>`)) throw new Error(`sitemap.xml missing canonical URL: ${loc}`);
+  }
+  console.log('G4_PASS: robots.txt and sitemap.xml verified');
 }
 
 function checkG5() {
@@ -144,8 +153,14 @@ function checkG13() {
   if (!index.includes('https://webstarts.in/#person-aarti') || !index.includes('https://webstarts.in/#person-anurag')) {
     throw new Error('index.html schema missing founder Person entities');
   }
-  if (!index.includes('https://webstarts.in/#person-nainsi') || !index.includes('https://webstarts.in/#person-surendra')) {
+  if (!index.includes('https://webstarts.in/#person-nainsi') || !index.includes('https://webstarts.in/#person-nirbhay')) {
     throw new Error('index.html schema missing core employee Person entities');
+  }
+  if (!index.includes('https://webstarts.in/#person-shivam') || !index.includes('https://webstarts.in/#person-shrija')) {
+    throw new Error('index.html schema missing team Person entities (Shivam Dave, Shrija Tripathi)');
+  }
+  if (!fs.existsSync('downloaded_images/og-webstarts-1200x630.jpg')) {
+    throw new Error('Missing 1200x630 OG image');
   }
   const llms = fs.readFileSync('llms.txt', 'utf8');
   if (!llms.includes('Leadership & Engineering Team') || !llms.includes('Aarti Jethaniya') || !llms.includes('Anurag Mourya')) {

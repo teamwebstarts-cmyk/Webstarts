@@ -9,7 +9,7 @@
     text-align: center;
     line-height: 1.6;
     font-weight: 400;
-    font-family: "Inter", sans-serif;
+    font-family: "Sora", sans-serif;
 }
 
 /* Filter bar */
@@ -90,7 +90,7 @@
     font-weight: 500;
     color: #64748b;
     margin-bottom: 40px;
-    font-family: "Inter", sans-serif;
+    font-family: "Sora", sans-serif;
 }
 .ws-filter-count span {
     font-weight: 700;
@@ -254,7 +254,7 @@
     font-weight: 600;
     color: #334155;
     margin: 0 0 20px;
-    font-family: "Inter", sans-serif;
+    font-family: "Sora", sans-serif;
 }
 .ws-clear-btn {
     display: inline-flex;
@@ -270,7 +270,7 @@
     cursor: pointer;
     transition: all 0.2s ease;
     box-shadow: 0 4px 14px rgba(253, 63, 0, 0.25);
-    font-family: "Inter", sans-serif;
+    font-family: "Sora", sans-serif;
 }
 .ws-clear-btn:hover {
     background: #e03700;
@@ -316,10 +316,10 @@
     padding: 6px 14px; border-radius: 20px; margin-bottom: 16px;
 }
 .ws-detail-h1 {
-    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-family: "Sora", sans-serif;
     font-size: 38px; font-weight: 700; color: #1a1a2e; line-height: 1.15; margin: 0 0 10px;
 }
-.ws-detail-sub { font-size: 17px; color: #6b7280; margin: 0 0 24px; font-family: "Inter", sans-serif; }
+.ws-detail-sub { font-size: 17px; color: #6b7280; margin: 0 0 24px; font-family: "Sora", sans-serif; }
 .ws-detail-meta {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
     background: #fff; border-radius: 14px; padding: 20px 22px; margin-bottom: 28px;
@@ -329,14 +329,14 @@
 .ws-meta-k { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #9aa1ad; font-weight: 600; }
 .ws-meta-v { font-size: 15px; color: #1a1a2e; font-weight: 600; }
 .ws-detail-h3 {
-    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-family: "Sora", sans-serif;
     font-size: 20px; font-weight: 700; color: #1a1a2e; margin: 26px 0 12px;
 }
-.ws-detail-p { font-size: 15px; line-height: 1.7; color: #4b5563; margin: 0; font-family: "Inter", sans-serif; }
+.ws-detail-p { font-size: 15px; line-height: 1.7; color: #4b5563; margin: 0; font-family: "Sora", sans-serif; }
 .ws-feature-list { list-style: none; padding: 0; margin: 0; }
 .ws-feature-list li {
     display: flex; align-items: center; gap: 10px;
-    font-size: 15px; color: #4b5563; padding: 7px 0; font-family: "Inter", sans-serif;
+    font-size: 15px; color: #4b5563; padding: 7px 0; font-family: "Sora", sans-serif;
 }
 .ws-feature-list li i { color: #fd3f00; font-size: 18px; }
 .ws-detail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -350,7 +350,7 @@
     margin-top: 30px; background: #fd3f00; color: #fff;
     font-weight: 700; font-size: 15px; padding: 14px 28px; border-radius: 10px;
     text-decoration: none; transition: transform .2s, box-shadow .2s;
-    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-family: "Sora", sans-serif;
 }
 .ws-detail-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(253,63,0,.3); }
 .ws-detail-cta .arrow { transition: transform .2s; }
@@ -377,7 +377,7 @@
 }
 .ws-stat { display: flex; flex-direction: column; gap: 2px; text-align: center; }
 .ws-stat + .ws-stat { border-left: 1px solid #eef0f3; }
-.ws-stat-v { font-family: "Space Grotesk","Inter",sans-serif; font-size: 17px; font-weight: 700; color: #1a1a2e; }
+.ws-stat-v { font-family: "Sora", sans-serif; font-size: 17px; font-weight: 700; color: #1a1a2e; }
 .ws-stat-k { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #9aa1ad; font-weight: 600; }
 
 /* NEXT PROJECT nav */
@@ -388,7 +388,7 @@
 .ws-next-label { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: #9aa1ad; font-weight: 600; }
 .ws-next-link {
     display: inline-flex; align-items: center; gap: 14px;
-    font-family: "Space Grotesk","Inter",sans-serif; font-size: 26px; font-weight: 700;
+    font-family: "Sora", sans-serif; font-size: 26px; font-weight: 700;
     color: #1a1a2e; text-decoration: none; transition: color .2s, gap .2s;
 }
 .ws-next-link i { font-size: 24px; color: #fd3f00; transition: transform .2s; }

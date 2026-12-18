@@ -16,22 +16,6 @@
 .e-heading-base a, .e-paragraph-base a { all: unset; cursor: pointer; }form[data-element_type="e-form"].form-state-success [data-element_type="e-form-success-message"],form[data-element_type="e-form"].form-state-error [data-element_type="e-form-error-message"]{ display: block; }
 
 
-				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
-				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
-					background-image: none !important;
-				}
-				@media screen and (max-height: 1024px) {
-					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
-					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
-						background-image: none !important;
-					}
-				}
-				@media screen and (max-height: 640px) {
-					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
-					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
-						background-image: none !important;
-					}
-				}
 html, body {
   scroll-behavior: auto !important;
 }
@@ -203,7 +187,7 @@ html, body {
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 4px;
-  font-family: var(--aigora-heading-font, 'Clash Grotesk', sans-serif);
+  font-family: var(--ag-font-1, 'Sora', sans-serif);
 }
 .member-role {
   font-size: 14px;
@@ -308,7 +292,7 @@ html, body {
   padding: 60px 24px 80px;
   background: #ffffff;
   isolation: isolate;
-  font-family: var(--ag-font-1, 'Inter', sans-serif);
+  font-family: var(--ag-font-1, 'Sora', sans-serif);
 }
 
 .tech-ecosystem:before,

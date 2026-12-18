@@ -766,23 +766,25 @@ if (window.matchMedia("(min-width: 1200px)").matches) {
 }
 
 
-// testimonial-3-slider
-var ag_t3_slider = new Swiper(".ag_t3_slider", {
-	loop: true,
-	speed: 800,
-	spaceBetween: 12,
-	slidesPerView: "auto",
-	autoplay: { delay: 5000 },
+// testimonial-3-slider (optional: only runs when Swiper is loaded and slider exists)
+if (typeof Swiper !== "undefined" && document.querySelector(".ag_t3_slider")) {
+	var ag_t3_slider = new Swiper(".ag_t3_slider", {
+		loop: true,
+		speed: 800,
+		spaceBetween: 12,
+		slidesPerView: "auto",
+		autoplay: { delay: 5000 },
 
-	navigation: {
-		nextEl: ".ag_t3_slider_next",
-		prevEl: ".ag_t3_slider_prev",
-	},
-	pagination: {
-		el: ".ag_t3_slider_pagination",
-		clickable: true,
-	},
-});
+		navigation: {
+			nextEl: ".ag_t3_slider_next",
+			prevEl: ".ag_t3_slider_prev",
+		},
+		pagination: {
+			el: ".ag_t3_slider_pagination",
+			clickable: true,
+		},
+	});
+}
 
 // Contact Form AJAX Submission with Thank You Modal
 const contactForm = document.querySelector('.contact-form-box');
