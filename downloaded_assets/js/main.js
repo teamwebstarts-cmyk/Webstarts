@@ -15,6 +15,8 @@
 
 
 function hidePreloader() {
+    if (window.__wsPreloaderDone) return;
+    window.__wsPreloaderDone = true;
     if (document.querySelectorAll(".ag-preloader-1").length) {
         const loader = document.querySelector(".ag-preloader-1");
         if (loader && !loader.classList.contains("loaded")) {

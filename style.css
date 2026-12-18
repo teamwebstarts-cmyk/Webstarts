@@ -202,7 +202,7 @@ html, body {
 }
 .btn-orange-sm {
   display: inline-block;
-  background: #E94625;
+  background: #C93B1D;
   color: #ffffff;
   padding: 8px 20px;
   border-radius: 20px;
@@ -212,7 +212,7 @@ html, body {
   transition: background 0.3s ease;
 }
 .btn-orange-sm:hover {
-  background: #ff5634;
+  background: #B23318;
   color: #ffffff;
 }
 

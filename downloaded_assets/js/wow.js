@@ -380,7 +380,7 @@
 		  });
 		}
 		this.vendorSet(box.style, {
-		  animationName: hidden ? 'none' : this.cachedAnimationName(box)
+		  animationName: hidden ? 'none' : (this.cachedAnimationName(box) || this.animationName(box))
 		});
 		return box;
 	  };
@@ -426,7 +426,16 @@
 		} catch (_error) {
 		  animationName = getComputedStyle(box).getPropertyValue('animation-name');
 		}
-		if (animationName === 'none') {
+		if (!animationName || animationName === 'none') {
+		  var cls = (box.className || '').split(/\s+/);
+		  for (var i = 0; i < cls.length; i++) {
+			if (/^(fadeIn|slideIn|zoomIn|pulse|flash|swing|jello)/.test(cls[i])) {
+			  animationName = cls[i];
+			  break;
+			}
+		  }
+		}
+		if (!animationName || animationName === 'none') {
 		  return '';
 		} else {
 		  return animationName;

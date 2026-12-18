@@ -668,3 +668,27 @@ body {
 .wa-offcanvas-area.active {
     content-visibility: visible;
 }
+
+/* Hero video poster: CSS bg so mobile loads a tiny grayscale variant and skips the blend layer */
+.ag-hero-1-bottom-bg-video {
+    background-image: url(../../downloaded_images/optimised/h1-video-poster.webp);
+    background-size: cover;
+    background-position: 15% 69%;
+    background-repeat: no-repeat;
+}
+
+@media (max-width: 991px) {
+    .ag-hero-1-bottom-bg-video {
+        mix-blend-mode: normal;
+        background-image: url(../../downloaded_images/optimised/h1-video-poster-mobile.webp);
+    }
+
+    .ag-hero-1-bottom-bg-video video {
+        display: none;
+    }
+}
+
+.ag-footer-1-widget ul.footer-contact-info a {
+    color: #1F1F1F !important;
+    opacity: 1;
+}
