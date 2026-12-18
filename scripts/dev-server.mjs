@@ -1,6 +1,7 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 
 const PORT = 5000;
 const MIME_TYPES = {
@@ -54,7 +55,21 @@ const server = http.createServer((req, res) => {
       res.end('500 Internal Server Error');
       return;
     }
-    res.writeHead(200, { 'Content-Type': contentType });
+    const headers = { 'Content-Type': contentType };
+    // gzip text-like responses so local Lighthouse reflects production CDN behaviour
+    const acceptsGzip = /gzip/.test(req.headers['accept-encoding'] || '');
+    const compressible = ['.html', '.css', '.js', '.mjs', '.json', '.svg', '.xml', '.txt', '.webmanifest'].includes(ext);
+    if (acceptsGzip && compressible && data.length > 1024) {
+      headers['Content-Encoding'] = 'gzip';
+      headers['Vary'] = 'Accept-Encoding';
+      zlib.gzip(data, (e, buf) => {
+        if (e) { res.writeHead(500); res.end('500'); return; }
+        res.writeHead(200, headers);
+        res.end(buf);
+      });
+      return;
+    }
+    res.writeHead(200, headers);
     res.end(data);
   });
 });

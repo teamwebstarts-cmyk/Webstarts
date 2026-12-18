@@ -951,3 +951,6 @@ html, body {
     height: 240px;
   }
 }
+
+/* Skip layout/render for offscreen sections (huge-DOM perf) */
+.cv-auto{content-visibility:auto;contain-intrinsic-size:auto 720px;}

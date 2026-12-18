@@ -70,7 +70,6 @@
     <link rel="preload" href="../../downloaded_assets/fonts/webfonts/tomorrow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../downloaded_assets/fonts/webfonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" id="webstarts-bundle-css" href="../../downloaded_assets/css/bundle-subpage.min.css" media="all" />
-	<script id="jquery-core-js" src="../../downloaded_assets/js/jquery.min.js" defer></script>
 	<meta name="generator" content="WebStarts Static Site" />
 	<link rel="canonical" href="https://webstarts.in/pages/case-studies/aura" />
 </head>
@@ -213,13 +212,13 @@
                         <div class="ag-footer-1-social">
                             <a target="_blank" rel="noopener noreferrer"
                                 href="https://api.whatsapp.com/send/?phone=918305369467&text&type=phone_number&app_absent=0"
-                                aria-label="WhatsApp" class="ag-footer-1-social-link"><i aria-hidden="true" class="fab fa-whatsapp"></i></a>
+                                aria-label="WhatsApp" class="ag-footer-1-social-link"><i aria-hidden="true" class="ph ph-whatsapp-logo"></i></a>
                             <a target="_blank" rel="noopener noreferrer"
                                 href="https://www.linkedin.com/company/webstarts-in/"
-                                aria-label="LinkedIn" class="ag-footer-1-social-link"><i aria-hidden="true" class="fab fa-linkedin-in"></i></a>
+                                aria-label="LinkedIn" class="ag-footer-1-social-link"><i aria-hidden="true" class="ph ph-linkedin-logo-in"></i></a>
                             <a target="_blank" rel="noopener noreferrer"
                                 href="https://www.instagram.com/webstarts.in?igsh=aWxsdXFmcTZvczMy"
-                                aria-label="Instagram" class="ag-footer-1-social-link"><i aria-hidden="true" class="fab fa-instagram"></i></a>
+                                aria-label="Instagram" class="ag-footer-1-social-link"><i aria-hidden="true" class="ph ph-instagram-logo"></i></a>
                         </div>
                     </div>
                 </div>
@@ -312,16 +311,32 @@
 </footer>
 </div>
 
-<script id="bootstrap-bundle-js" src="../../downloaded_assets/js/bootstrap.bundle.min.js" defer></script>
-<script id="SplitText-js" src="../../downloaded_assets/js/SplitText.min.js" defer></script>
-<script id="MotionPathPlugin-js" src="../../downloaded_assets/js/MotionPathPlugin.min.js" defer></script>
-<script id="gsap-js" src="../../downloaded_assets/js/gsap.min.js" defer></script>
-<script id="CustomEase-js" src="../../downloaded_assets/js/CustomEase.min.js" defer></script>
-<script id="lenis-js" src="../../downloaded_assets/js/lenis.min.js" defer></script>
-<script id="ScrollTrigger-js" src="../../downloaded_assets/js/ScrollTrigger.min.js" defer></script>
-<script id="wow-js" src="../../downloaded_assets/js/wow.js" defer></script>
-<script id="main-common-js" src="../../downloaded_assets/js/main-common.js" defer></script>
-<script id="script-js" src="../../downloaded_assets/js/main.js" defer></script>
+<script id="ws-idle-js">
+/* All runtime JS loads on first user interaction (scroll/click/key) so first paint stays fast. */
+(function () {
+    var seq = [["jquery-core-js","../../downloaded_assets/js/jquery.min.js"],["bootstrap-bundle-js","../../downloaded_assets/js/bootstrap.bundle.min.js"],["SplitText-js","../../downloaded_assets/js/SplitText.min.js"],["MotionPathPlugin-js","../../downloaded_assets/js/MotionPathPlugin.min.js"],["gsap-js","../../downloaded_assets/js/gsap.min.js"],["CustomEase-js","../../downloaded_assets/js/CustomEase.min.js"],["lenis-js","../../downloaded_assets/js/lenis.min.js"],["wow-js","../../downloaded_assets/js/wow.js"],["ScrollTrigger-js","../../downloaded_assets/js/ScrollTrigger.min.js"],["main-common-js","../../downloaded_assets/js/main-common.js"],["script-js","../../downloaded_assets/js/main.js"]];
+    var started = false;
+    function loadAll() {
+        if (started) return;
+        started = true;
+        var i = 0;
+        (function next() {
+            if (i >= seq.length) return;
+            var el = document.createElement("script");
+            el.id = seq[i][0];
+            el.src = seq[i][1];
+            el.async = false;
+            el.onload = next;
+            el.onerror = next;
+            (document.body || document.head).appendChild(el);
+            i++;
+        })();
+    }
+    ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(function (ev) {
+        window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
 </body>
 
 </html>
