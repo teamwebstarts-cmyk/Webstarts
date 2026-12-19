@@ -1193,8 +1193,8 @@ only screen and (min-width: 1400px) and (max-width: 1599px) {
 }
 
 .ag-sec-title-1 {
-  font-family: var(--ag-font-1);
-  font-weight: 600;
+  font-family: var(--ag-font-2);
+  font-weight: 700;
   line-height: 120%;
   font-size: 48px;
   letter-spacing: -0.03em;
@@ -6659,7 +6659,7 @@ only screen and (min-width: 768px) and (max-width: 991px),
 .ag-team-1-sec-title-text {
   font-family: var(--ag-font-2);
   color: #fff;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 90px;
   text-transform: uppercase;
   letter-spacing: -0.04em;

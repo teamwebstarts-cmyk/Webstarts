@@ -36,7 +36,7 @@ console.log('projects:', WS_ORDER.length);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const asset = (p) => p.replace(/^(\.\.\/)+/, '../../'); // ../downloaded_images/... -> ../../downloaded_images/...
 const absUrl = (p) => 'https://webstarts.in/' + asset(p).replace(/^(\.\.\/)+/, '');
-const eol = '\r\n';
+const eol = '\n';
 
 // dims for width/height on hero + thumbs
 let dims = {};
@@ -157,8 +157,7 @@ const HEADER = (p, key) => `<!doctype html>
 }
 </script>
 
-    <link rel="preload" href="../../downloaded_assets/fonts/webfonts/tomorrow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../downloaded_assets/fonts/webfonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Tomorrow:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" id="webstarts-bundle-css" href="../../downloaded_assets/css/bundle-subpage.min.css" media="all" />
 	<script id="jquery-core-js" src="../../downloaded_assets/js/jquery.min.js" defer></script>
 	<meta name="generator" content="WebStarts Static Site" />
@@ -415,7 +414,7 @@ for (const key of WS_ORDER) {
   const p = WS_PROJECTS[key];
   const html = HEADER(p, key) + BODY(p, key) + FOOTER;
   const file = path.join(outDir, key + '.html');
-  fs.writeFileSync(file, html.replace(/\n/g, eol), 'utf8');
+  fs.writeFileSync(file, html.replace(/\r?\n/g, eol).replace(/^[ \t]+$/gm, ''), 'utf8');
   written++;
 }
 console.log('written:', written, 'pages ->', path.relative(ROOT, outDir));
@@ -492,4 +491,5 @@ console.log('written:', written, 'pages ->', path.relative(ROOT, outDir));
     console.log('sitemap.xml: case-studies already present');
   }
 }
+await import('./version-assets.mjs');
 console.log('PHASE2_GENERATE_DONE');

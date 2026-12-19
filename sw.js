@@ -3,8 +3,8 @@
  * HTML navigations use stale-while-revalidate so repeat loads are instant
  * while fresh deploys propagate in the background.
  */
-const CACHE_NAME = 'ws-static-v2';
-const HTML_CACHE = 'ws-html-v2';
+const CACHE_NAME = 'ws-static-v3';
+const HTML_CACHE = 'ws-html-v3';
 const VERSIONED_PREFIXES = ['/downloaded_assets/', '/downloaded_images/', '/css/', '/fonts/'];
 
 self.addEventListener('install', () => {
@@ -35,41 +35,24 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: stale-while-revalidate
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      caches.open(HTML_CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          const networkFetch = fetch(req)
-            .then((res) => {
-              if (res && res.status === 200 && res.type === 'basic') {
-                cache.put(req, res.clone()).catch(() => {});
-              }
-              return res;
-            })
-            .catch(() => cached);
-          return cached || networkFetch;
-        })
-      )
-    );
-    return;
-  }
+  const navigation = req.mode === 'navigate';
+  const versioned = VERSIONED_PREFIXES.some(p => url.pathname.startsWith(p))
+    && url.searchParams.has('v');
+  if (!navigation && !versioned) return;
 
-  // Content-hashed static assets: cache-first (immutable)
-  const isAsset = VERSIONED_PREFIXES.some((p) => url.pathname.startsWith(p));
-  if (isAsset && url.searchParams.has('v')) {
-    event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
-        cache.match(req).then((cached) => {
-          if (cached) return cached;
-          return fetch(req).then((res) => {
-            if (res && res.status === 200 && res.type === 'basic') {
-              cache.put(req, res.clone()).catch(() => {});
-            }
-            return res;
-          });
-        })
-      )
-    );
-  }
+  const cache = caches.open(navigation ? HTML_CACHE : CACHE_NAME);
+  const cached = cache.then(store => store.match(req)).catch(() => undefined);
+  const network = cached.then(hit => {
+    if (hit && !navigation) return;
+    return fetch(req).then(response => ({
+      response,
+      copy: response.status === 200 && response.type === 'basic' ? response.clone() : null
+    }));
+  });
+
+  // Keep the refresh and write alive even after serving a cached response.
+  event.waitUntil(network.then(async result => {
+    if (result?.copy) await (await cache).put(req, result.copy);
+  }).catch(() => {}));
+  event.respondWith(cached.then(hit => hit || network.then(result => result.response)));
 });

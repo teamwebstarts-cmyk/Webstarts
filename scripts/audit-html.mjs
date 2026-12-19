@@ -6,7 +6,10 @@ const htmlFiles = [
   'pages/project.html',
   'pages/project-detail.html',
   'pages/privacy-policy.html',
-  'pages/terms-of-service.html'
+  'pages/terms-of-service.html',
+  ...fs.readdirSync('pages/case-studies')
+    .filter(name => name.endsWith('.html'))
+    .map(name => path.join('pages/case-studies', name))
 ];
 
 let issues = [];
@@ -74,6 +77,7 @@ for (const file of htmlFiles) {
 console.log(`Audited ${htmlFiles.length} HTML files.`);
 console.log(`Total issues found: ${issues.length}`);
 if (issues.length > 0) {
+  process.exitCode = 1;
   console.log('Issues:', JSON.stringify(issues, null, 2));
 } else {
   console.log('HTML_STRUCTURE_AUDIT_PASS: Pristine HTML structure across all pages!');

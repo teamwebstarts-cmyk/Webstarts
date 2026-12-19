@@ -86,50 +86,7 @@ function afterPreloader() {
 		
 
 
-        /* 
-			section-title-1
-		*/	
-		if ($(".wa_title_ani_1").length) {
-			var wa_title_ani_1 = $(".wa_title_ani_1");
-			if (wa_title_ani_1.length == 0) return;
-
-			gsap.registerPlugin(SplitText);
-
-			wa_title_ani_1.each(function (index, el) {
-				el.split = new SplitText(el, {
-					type: "lines,words",
-					linesClass: "split-line",
-				});
-
-				let delayValue = $(el).attr("data-split-delay") || "0s";
-				delayValue = parseFloat(delayValue) || 0; 
-
-				if ($(el).hasClass("wa_title_ani_1")) {
-					gsap.set(el.split.words, {
-						x: 30,
-                        filter: "blur(5px)",
-                        opacity: 0,
-					});
-				}
-
-				el.anim = gsap.to(el.split.words, {
-					scrollTrigger: {
-						trigger: el,
-						start: "top 86%",
-						toggleActions: 'play none none reverse',
-					},
-					x: 0,
-                    filter: "blur(0px)",
-					opacity: 1,
-					duration: 1.5,
-
-					ease: "ease1",
-					stagger: 0.08,
-					delay: delayValue, 
-				});
-			});
-		}
-
+        // Keep primary headings as native text without per-word blur or transforms.
 		document.querySelectorAll(".wa_title_ani_2").forEach((atEl) => {
 			const atSplit = new SplitText(atEl, {
 				type: "words,chars",
@@ -610,8 +567,7 @@ if (window.matchMedia("(min-width: 1200px)").matches) {
 		}
 	});
 	
-	project1tl.to(".ag-projects-2-sec-title", { 
-		filter: "blur(5px)",
+	project1tl.to(".ag-projects-2-sec-title", {
 		opacity: .5,
 		scale: .8
 	})

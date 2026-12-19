@@ -20,6 +20,11 @@ html, body {
   scroll-behavior: auto !important;
 }
 
+.ag-services-1-sec-title .ag-sec-title-1 span {
+  opacity: 1;
+  color: #414141;
+}
+
 /* About Section Heading Accent Highlight */
 .ag-about-1-sec-title .ag-sec-title-1 span {
   color: #E94625 !important;
@@ -344,7 +349,8 @@ html, body {
   font-size: clamp(48px, 5.5vw, 76px);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  font-weight: 900;
+  font-family: var(--ag-font-2);
+  font-weight: 700;
   color: var(--ws-ink);
   text-transform: uppercase;
 }
