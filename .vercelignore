@@ -11,3 +11,10 @@ docs/
 seo-audit/
 deploy.bat
 .agents/
+
+# Development screenshots, research exports and temporary assets.
+_shots/
+_tmp_assets/
+_bing_test.html
+_t.jpg
+SEO/

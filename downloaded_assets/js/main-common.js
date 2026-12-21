@@ -209,7 +209,7 @@ document.querySelectorAll(".wa_placeholder").forEach(waPlaceholderInput => {
 
 // bootstrap-tooltip-activation
 $(function () {
-	$('[data-toggle="tooltip"]').tooltip()
+	if ($.fn.tooltip) $('[data-toggle="tooltip"]').tooltip()
 })
 
 // back-to-top-button-function

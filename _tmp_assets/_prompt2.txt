@@ -1,0 +1,274 @@
+# IMPORTANT: ACTUALLY IMPLEMENT THE MARKETING & GROWTH PORTFOLIO — DO NOT STOP AT ANALYSIS
+
+You previously did not complete my requested implementation.
+
+This time I want you to ACTUALLY MAKE THE CHANGES IN MY EXISTING WEBSITE SOURCE CODE.
+
+Do not just analyze the screenshot.
+Do not just create a plan.
+Do not just explain what needs to be done.
+Do not only generate sample HTML.
+Do not stop after inspecting the files.
+
+You must edit the actual existing project files, implement the feature, run the website and verify the result.
+
+## PROJECT
+
+`C:\Users\shrij\Downloads\webstarts-site`
+
+Use the attached screenshot as the exact visual reference.
+
+## TASK 1 — MODIFY THE EXISTING PORTFOLIO PAGE
+
+Find the actual Portfolio page currently used by the website.
+
+Add two functional switchable tabs:
+
+1. Software & Products
+2. Marketing & Growth
+
+When Software & Products is selected:
+- Display the existing software portfolio exactly as before.
+- Preserve every existing project, image, card, link and functionality.
+
+When Marketing & Growth is selected:
+- Display the new 15-project marketing portfolio.
+
+Both tabs must work on the same Portfolio page without a full page reload.
+
+Do not create a separate unrelated portfolio page.
+
+## TASK 2 — MATCH MY SCREENSHOT
+
+Reproduce the attached reference design:
+
+- Existing WebStarts navigation.
+- Existing Portfolio banner.
+- Heading: Real Products & Projects.
+- Existing subtitle.
+- Two horizontal switchable category tabs.
+- Orange active tab and underline.
+- Filter icon button.
+- Three dropdown filters:
+  - All Services
+  - All Industries
+  - All Platforms
+- Three-column desktop card grid.
+- White rounded cards.
+- Wide project banner images.
+- Category badges.
+- Brand logos and names.
+- Short descriptions.
+- Service tags.
+- Platform icons.
+- External website/profile links.
+- Subtle card shadows and spacing.
+
+Do not redesign the rest of the website.
+
+## TASK 3 — ADD ALL 15 PROJECTS
+
+Create individual cards for these exact projects:
+
+1. Lotus Yoga
+https://www.instagram.com/lotusyoga_vshu/
+
+2. BMRA
+https://www.instagram.com/bmr_analytics/
+
+3. Zara Heels
+https://www.instagram.com/zara_heels_/
+
+4. Munimji Ki Dukan
+https://www.instagram.com/munimji_ki_dukaan/
+
+5. Meraki Batteries
+https://www.instagram.com/meraki.batteries/
+
+6. Unique Cricket
+https://www.instagram.com/unique_cricket_academy_mds/
+
+7. Gayatri Stones
+https://www.instagram.com/gayatristones25/
+
+8. Bhandari Namkeen
+https://www.instagram.com/bhandari_papad_/
+
+9. TAS Arcade
+https://www.instagram.com/tasamusement/
+
+10. Vinayak E-Bikes
+https://www.instagram.com/vinayak_e_bikes/
+
+11. Arvind Dresses
+https://www.instagram.com/arvinddressesmds/
+
+12. OLO Showroom
+https://www.instagram.com/olo_brand_surplus_76/
+
+13. Aaradhya Hospital
+https://www.instagram.com/drarpitranawat/
+
+14. Gopi Misthan
+https://www.instagram.com/gopi_misthan_1968/
+
+15. Sangam Motors
+https://www.instagram.com/sangam_motors_pipliya/
+
+All 15 must be present in the Marketing & Growth section.
+
+Do not skip any.
+
+## TASK 4 — COLLECT ACTUAL PROJECT IMAGES
+
+For each Instagram profile:
+
+- Inspect the publicly accessible profile.
+- Identify the actual business identity.
+- Find its logo/profile image.
+- Find relevant promotional creatives or product images.
+- Use genuine project-specific images for the cards.
+- Save usable image assets locally in:
+
+`downloaded_images/marketing/`
+
+Use descriptive filenames, for example:
+
+`lotus-yoga-logo.jpg`
+`lotus-yoga-banner.jpg`
+`bmra-logo.jpg`
+`bmra-banner.jpg`
+
+Repeat for all 15 projects.
+
+IMPORTANT:
+Instagram may restrict automated access. Do not bypass login, authentication or platform restrictions.
+
+If Instagram is inaccessible:
+- Try other publicly accessible official sources for the same business.
+- Check existing local project assets.
+- Use only verified assets.
+- Do not invent logos or use unrelated stock images.
+- Report the specific project whose image is unavailable.
+
+Do not leave all cards with the same image.
+
+Do not use generic placeholder images.
+
+Do not use Instagram interface screenshots as project images.
+
+## TASK 5 — PROJECT INFORMATION
+
+For every card, include:
+
+- Actual project name.
+- Correct industry/category.
+- Accurate short description.
+- Relevant marketing service tags.
+- Relevant platform icons.
+- Correct Instagram profile link.
+
+Do not invent campaign performance, statistics, results or services.
+
+Use verified information only.
+
+If information is unavailable, keep the description factual and conservative.
+
+## TASK 6 — FUNCTIONAL FILTERS
+
+Implement working filters:
+
+- Services
+- Industries
+- Platforms
+
+Selecting a filter must update the displayed cards.
+
+Allow multiple filters to work together.
+
+Include All/reset options.
+
+The filters must not be decorative.
+
+## TASK 7 — RESPONSIVE CARD GRID
+
+Desktop: 3 columns.
+
+Tablet: 2 columns.
+
+Mobile: 1 column.
+
+Use consistent banner dimensions, card spacing and image cropping.
+
+Make sure the layout matches the reference screenshot.
+
+## TASK 8 — ACTUALLY EDIT THE FILES
+
+Inspect the existing Portfolio HTML, CSS and JavaScript.
+
+Find the correct files and modify them directly.
+
+Reuse existing styles and components where practical.
+
+Create additional CSS/JS/data files only if necessary.
+
+Ensure the new CSS does not unintentionally affect other website sections.
+
+Do not duplicate the existing Portfolio page.
+
+Do not replace the entire website.
+
+Do not modify unrelated pages.
+
+## TASK 9 — TEST THE IMPLEMENTATION
+
+Run the website locally.
+
+Open the actual Portfolio page in the browser.
+
+Verify:
+
+- Software & Products tab works.
+- Marketing & Growth tab works.
+- All 15 marketing cards appear.
+- Each project has its correct image where an asset is available.
+- Images load without broken icons.
+- Service filters work.
+- Industry filters work.
+- Platform filters work.
+- Instagram links open the correct profiles.
+- Desktop, tablet and mobile layouts work.
+- Existing Software & Products content remains intact.
+- No new JavaScript or CSS errors are introduced.
+
+Do not claim browser testing unless you actually performed it.
+
+## TASK 10 — FINAL RESULT
+
+I want the completed working implementation, not just instructions.
+
+After coding:
+1. List the actual files modified.
+2. Confirm all 15 cards are implemented.
+3. Show which images were successfully collected.
+4. List any inaccessible Instagram profiles.
+5. Confirm tab and filter functionality.
+6. Confirm the local browser test results.
+
+Take screenshots of the completed Portfolio page if browser screenshot functionality is available.
+
+Do not commit or push to GitHub yet.
+
+Wait for my review.
+
+## NON-NEGOTIABLE
+
+ACTUALLY IMPLEMENT THE FEATURE.
+
+Do not stop after analysis.
+Do not return only a plan.
+Do not ask me to manually create the cards.
+Do not replace existing Software & Products content.
+Do not make unrelated design changes.
+
+Work directly in the existing WebStarts project until the new Marketing & Growth portfolio is implemented and tested.

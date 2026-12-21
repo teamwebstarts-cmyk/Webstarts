@@ -1,0 +1,648 @@
+# WEBSTARTS — COMPLETE MARKETING & GROWTH PORTFOLIO IMPLEMENTATION
+
+Act as a Senior Frontend Developer, UI/UX Designer and Website Engineer.
+
+I want to upgrade the existing WebStarts Portfolio page by introducing a new, fully functional **Marketing & Growth** portfolio section alongside the existing **Software & Products** section.
+
+I have attached a reference screenshot. Analyze it carefully and reproduce its UI as closely as possible.
+
+I have also provided 15 actual Digital Marketing project Instagram URLs. You must inspect these profiles, collect available project-specific images and information, and display them as individual portfolio cards.
+
+This is an extension of the existing website, NOT a new website.
+
+## 1. PROJECT LOCATION
+
+Work only inside:
+
+`C:\Users\shrij\Downloads\webstarts-site`
+
+Inspect the existing codebase before making any changes.
+
+Do not create another repository or a separate website.
+
+## 2. MAIN OBJECTIVE
+
+The existing Portfolio page should have two switchable categories:
+
+1. Software & Products
+2. Marketing & Growth
+
+Both categories must be available on the same Portfolio page.
+
+### Software & Products
+- Preserve the existing section completely.
+- Keep all existing software/product cards.
+- Keep existing project images, descriptions, detail pages and links.
+- Preserve all existing functionality.
+- Do not redesign or remove anything from this section.
+
+### Marketing & Growth
+- Add a new section containing all 15 Digital Marketing projects listed below.
+- Use the attached screenshot as the primary UI reference.
+- Each project must have its own card.
+- Use actual brand-specific images and logos wherever accessible.
+- Add working service, industry and platform filters.
+
+Switching between the two categories must happen without a full page reload.
+
+## 3. REFERENCE SCREENSHOT — RECREATE THE SAME UI
+
+Analyze the attached screenshot in detail.
+
+Reproduce the following structure:
+
+### A. Existing website header
+
+Preserve the existing WebStarts header and navigation.
+
+Do not create another header or change the current navigation design.
+
+### B. Portfolio banner
+
+Preserve the existing Portfolio banner and breadcrumb.
+
+### C. Main heading
+
+Display:
+
+**Real Products & Projects**
+
+Subtitle:
+
+"A selection of digital products, platforms and experiences we've designed and built."
+
+Use typography, alignment and spacing similar to the screenshot.
+
+### D. Switchable category tabs
+
+Create two large horizontal tabs:
+
+**Software & Products**
+- Use a layers/stack icon.
+- Display the existing software portfolio when selected.
+
+**Marketing & Growth**
+- Use a megaphone icon.
+- Display the new marketing portfolio when selected.
+
+Styling:
+- White tab background.
+- Rounded corners.
+- Orange accent for the active tab.
+- Orange underline for the selected category.
+- Light orange active background.
+- Smooth and subtle transition.
+
+The active tab must be visually obvious.
+
+The selected tab should control which portfolio content is displayed.
+
+## 4. MARKETING & GROWTH — ALL 15 PROJECTS
+
+Create 15 individual marketing project cards using these exact Instagram profile URLs.
+
+These are real project/client accounts. Use the actual profile information and publicly accessible media as the source of truth.
+
+### Project 1 — Lotus Yoga
+
+Instagram:
+
+https://www.instagram.com/lotusyoga_vshu/
+
+### Project 2 — BMRA
+
+Instagram:
+
+https://www.instagram.com/bmr_analytics/
+
+### Project 3 — Zara Heels
+
+Instagram:
+
+https://www.instagram.com/zara_heels_/
+
+### Project 4 — Munimji Ki Dukan
+
+Instagram:
+
+https://www.instagram.com/munimji_ki_dukaan/
+
+### Project 5 — Meraki Batteries
+
+Instagram:
+
+https://www.instagram.com/meraki.batteries/
+
+### Project 6 — Unique Cricket
+
+Instagram:
+
+https://www.instagram.com/unique_cricket_academy_mds/
+
+### Project 7 — Gayatri Stones
+
+Instagram:
+
+https://www.instagram.com/gayatristones25/
+
+### Project 8 — Bhandari Namkeen
+
+Instagram:
+
+https://www.instagram.com/bhandari_papad_/
+
+### Project 9 — TAS Arcade
+
+Instagram:
+
+https://www.instagram.com/tasamusement/
+
+### Project 10 — Vinayak E-Bikes
+
+Instagram:
+
+https://www.instagram.com/vinayak_e_bikes/
+
+### Project 11 — Arvind Dresses
+
+Instagram:
+
+https://www.instagram.com/arvinddressesmds/
+
+### Project 12 — OLO Showroom
+
+Instagram:
+
+https://www.instagram.com/olo_brand_surplus_76/
+
+### Project 13 — Aaradhya Hospital
+
+Instagram:
+
+https://www.instagram.com/drarpitranawat/
+
+### Project 14 — Gopi Misthan
+
+Instagram:
+
+https://www.instagram.com/gopi_misthan_1968/
+
+### Project 15 — Sangam Motors
+
+Instagram:
+
+https://www.instagram.com/sangam_motors_pipliya/
+
+**IMPORTANT:** All 15 projects must be included. Do not skip any profile.
+
+## 5. RESEARCH EACH INSTAGRAM PROFILE
+
+Open and inspect every provided Instagram URL.
+
+For each profile, try to identify:
+
+1. Actual brand/business name.
+2. Profile logo or profile picture.
+3. Business industry.
+4. Products or services offered by the business.
+5. Available post images and promotional creatives.
+6. Brand colours and visual identity.
+7. Relevant marketing platforms.
+8. Any publicly available information about the business.
+
+Use the actual profile content to understand each project.
+
+If Instagram allows access to public post images, identify suitable images for the portfolio.
+
+If a profile is private, inaccessible, blocked or has restricted media:
+- Do not bypass authentication or platform restrictions.
+- Do not invent its content.
+- Use only other verified assets already available in the project.
+- Report which profile could not be inspected.
+
+Do not claim that a particular marketing service was provided unless it is supported by available project information or existing website records.
+
+Do not fabricate:
+- Campaign results.
+- Engagement statistics.
+- Revenue growth.
+- Ad performance.
+- Client testimonials.
+- Marketing achievements.
+- Services not supported by the available information.
+
+## 6. PROJECT IMAGE COLLECTION — VERY IMPORTANT
+
+I specifically want actual project-specific images, not random stock images.
+
+For every project, identify:
+
+### A. Brand logo
+Use the actual profile picture or official logo where accessible.
+
+### B. Main project banner image
+Choose a relevant promotional post, product image, campaign creative or business image from that project's publicly accessible content.
+
+### C. Additional images
+If suitable images are available, collect additional images for future project detail pages or galleries.
+
+### Image selection priorities
+
+1. Actual Instagram business promotional creatives.
+2. Actual product/service photographs.
+3. Official business logo.
+4. Existing project-specific local assets.
+
+Avoid unrelated generic images.
+
+### Local image assets
+
+Store collected images in an organized directory, for example:
+
+`downloaded_images/marketing/`
+
+Use descriptive filenames, such as:
+
+- lotus-yoga-logo.png
+- lotus-yoga-banner.jpg
+- bmra-logo.png
+- bmra-banner.jpg
+- zara-heels-logo.png
+- zara-heels-banner.jpg
+
+Follow the same naming convention for all 15 projects.
+
+Check:
+- Image existence.
+- Image format.
+- Image resolution.
+- Image dimensions.
+- Correct project association.
+- Correct capitalization.
+- Git tracking.
+
+Optimize images for website performance without visibly reducing quality.
+
+Do not hotlink unreliable Instagram media URLs if a usable local copy is available and permitted.
+
+Do not use screenshots of Instagram's interface as portfolio banners.
+
+Do not use an unrelated image merely to fill an empty card.
+
+If no suitable image is accessible for a project, report it and leave a clearly identified missing asset for review rather than fabricating one.
+
+## 7. MARKETING PROJECT CARD DESIGN
+
+Recreate the cards shown in the reference screenshot.
+
+### Desktop layout
+- Three cards per row.
+- Consistent card widths.
+- Consistent spacing.
+- Aligned card content.
+
+### Tablet layout
+- Two cards per row.
+
+### Mobile layout
+- One card per row.
+
+### Each card must include:
+
+**1. Banner image**
+- Wide landscape image.
+- Rounded upper corners.
+- Consistent image height.
+- `object-fit: cover`.
+- No distortion.
+- Correct image for the project.
+
+**2. Industry badge**
+
+Examples, only when verified:
+- Healthcare
+- Education
+- Fashion
+- E-commerce
+- Finance
+- Automotive
+- Food & Beverage
+- Manufacturing
+- Retail
+- Wellness & Fitness
+- Sports
+- Real Estate
+- Entertainment
+
+**3. Brand identity**
+- Actual business logo.
+- Brand name.
+- Clear and readable presentation.
+
+**4. Project title**
+
+Use the exact project name.
+
+**5. Short description**
+
+Write a concise, professional description based on verified information.
+
+Keep it to approximately 1–2 lines where practical.
+
+**6. Marketing service tags**
+
+Examples:
+- Social Media
+- Paid Ads
+- Content Creation
+- Branding
+- Lead Generation
+- Campaign Management
+- Local SEO
+- Marketing Automation
+
+Only display services supported by available project information.
+
+**7. Platform icons**
+
+Use recognizable icons where applicable:
+- Instagram
+- Facebook / Meta
+- Google Ads
+- Google Business Profile
+- YouTube
+- LinkedIn
+- Pinterest
+- Other verified platforms.
+
+Use appropriate official or existing icon assets.
+
+Do not display every platform icon on every card.
+
+**8. External website/profile link**
+
+At the bottom of the card, show the project's actual Instagram URL or verified official website URL.
+
+Use an external-link icon similar to the screenshot.
+
+Open external links in a new tab with safe link attributes.
+
+Do not invent website domains.
+
+## 8. CARD STYLING — MATCH THE REFERENCE
+
+Match the screenshot's visual language:
+
+- White cards.
+- Rounded corners.
+- Subtle shadows.
+- Clean typography.
+- Light background.
+- Orange accent colour.
+- Compact service tags.
+- Black/dark category badges.
+- Balanced spacing.
+- Properly fitted banner images.
+- Clear brand logos and names.
+
+Cards should have consistent heights and aligned bottom sections wherever possible.
+
+Avoid unnecessary animations and excessive decoration.
+
+Do not make the cards look like generic templates.
+
+## 9. MARKETING FILTERS
+
+When Marketing & Growth is active, display the filter bar shown in the reference screenshot.
+
+Include:
+
+1. All Services
+2. All Industries
+3. All Platforms
+
+Also include the orange filter icon button.
+
+### Service filters
+
+Use relevant verified services, including where applicable:
+
+- Social Media
+- Paid Ads
+- Content Creation
+- Branding
+- Lead Generation
+- Campaign Management
+- Local SEO
+- Marketing Automation
+
+### Industry filters
+
+Use the verified industries of the 15 projects.
+
+### Platform filters
+
+Use verified platforms.
+
+### Functionality
+
+Filters must actually work.
+
+For example:
+- Selecting Healthcare should display only matching healthcare projects.
+- Selecting Instagram should display projects associated with Instagram.
+- Selecting Social Media should display matching projects.
+
+Multiple filters should work together.
+
+Provide an All option to clear each filter.
+
+Show an appropriate empty state if no projects match.
+
+Do not create decorative or non-functional filter controls.
+
+## 10. DATA STRUCTURE AND COMPONENTS
+
+Implement this using reusable components and structured project data.
+
+Create a maintainable data structure containing:
+
+- id
+- name
+- category
+- logo
+- bannerImage
+- description
+- industry
+- services
+- platforms
+- instagramUrl
+- websiteUrl, if verified
+- additionalImages, if available
+
+Keep marketing project data separate from the existing Software & Products data.
+
+Use reusable components for:
+- Portfolio tabs.
+- Filter controls.
+- Project cards.
+- Project image sections.
+
+Adding a new marketing project later should require only adding a new project data entry and its assets.
+
+Do not unnecessarily duplicate CSS or JavaScript.
+
+## 11. PROJECT CARD CLICK BEHAVIOUR
+
+For every marketing project card:
+
+- Use the actual Instagram profile URL or verified business website as the external destination.
+- Ensure the external link works.
+- Do not invent WebStarts internal detail page URLs.
+- If a project detail page already exists, inspect and reuse it only when it genuinely corresponds to that project.
+
+Do not redirect all cards to one common page.
+
+## 12. PRESERVE EXISTING WEBSITE
+
+This is a strict requirement.
+
+Before making changes, inspect the existing Portfolio implementation.
+
+Reuse existing:
+- Header.
+- Navigation.
+- Portfolio banner.
+- Fonts.
+- Colours.
+- CSS conventions.
+- Responsive breakpoints.
+- Existing components.
+- Existing Software & Products implementation.
+
+Do not:
+- Redesign the homepage.
+- Change unrelated sections.
+- Change the header.
+- Remove existing portfolio projects.
+- Change existing software project detail pages.
+- Rewrite unrelated content.
+- Change existing functionality.
+- Introduce unnecessary dependencies.
+- Modify CRM functionality.
+
+Only implement the requested Marketing & Growth section and its supporting functionality and assets.
+
+## 13. SEO AND ACCESSIBILITY
+
+Keep the Portfolio page SEO-friendly.
+
+- Preserve existing page title and metadata unless a necessary correction is identified.
+- Use semantic HTML.
+- Use descriptive image alt text.
+- Use accessible buttons and tab controls.
+- Ensure keyboard navigation works.
+- Maintain sufficient colour contrast.
+- Avoid duplicate IDs.
+- Avoid unnecessary page reloads when switching tabs.
+
+Do not add fake SEO keywords or keyword stuffing.
+
+## 14. PERFORMANCE
+
+- Optimize banner images.
+- Use appropriate image dimensions.
+- Lazy-load images below the fold.
+- Set image width and height or aspect ratio to reduce layout shift.
+- Avoid loading all full-resolution gallery images on initial page load.
+- Keep the implementation lightweight.
+- Avoid unnecessary libraries.
+
+## 15. COMPLETE BROWSER TESTING
+
+Run the existing website locally.
+
+Actually inspect the Portfolio page in the browser.
+
+### Test A — Software & Products
+- Existing tab appears.
+- Existing projects remain.
+- Existing project cards work.
+- Existing project images load.
+- Existing links remain functional.
+
+### Test B — Marketing & Growth
+- Marketing tab switches correctly.
+- All 15 projects are included.
+- Every card has the correct project name.
+- Images belong to the correct project.
+- Brand logos are visible.
+- Descriptions are accurate.
+- Service tags are appropriate.
+- Platform icons are correct.
+- Instagram profile links open correctly.
+
+### Test C — Filters
+- Service filter works.
+- Industry filter works.
+- Platform filter works.
+- Combined filters work.
+- Reset works.
+- Empty states work.
+
+### Test D — Responsive
+Check:
+- Desktop.
+- Tablet.
+- Mobile.
+
+### Test E — Technical
+Check:
+- Broken image requests.
+- Missing assets.
+- Console errors.
+- Broken links.
+- CSS and JavaScript loading.
+- Layout overflow.
+- Performance issues.
+
+Do not claim that something works unless you have actually tested it.
+
+## 16. FINAL CHANGE CONTROL
+
+Only modify the files necessary for this feature.
+
+Do not commit or push automatically.
+
+First finish the implementation and testing.
+
+Then provide a report containing:
+
+1. Files created.
+2. Files modified.
+3. Number of marketing project cards implemented.
+4. All 15 Instagram URLs inspected or their access status.
+5. Images collected for each project.
+6. Logos collected for each project.
+7. Missing images or inaccessible profiles.
+8. Service and industry classification.
+9. Tab functionality test results.
+10. Filter functionality test results.
+11. Desktop, tablet and mobile test results.
+12. Confirmation that Software & Products remains unchanged.
+
+Wait for my review before committing or pushing.
+
+## FINAL NON-NEGOTIABLE REQUIREMENTS
+
+- All 15 marketing projects must be represented.
+- Use the actual provided Instagram URLs.
+- Use genuine project-specific images wherever accessible.
+- Match the attached reference UI as closely as possible.
+- Software & Products must remain intact.
+- Marketing & Growth must be switchable on the same page.
+- Filters must work.
+- All cards must be responsive.
+- Do not invent client information or marketing results.
+- Do not make unrelated website changes.
+- Do not commit or push without my review.
