@@ -66,10 +66,10 @@
   ]
 }
 </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Tomorrow:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" id="webstarts-bundle-css" href="../../downloaded_assets/css/bundle-subpage.min.css?v=3be89ebf4d" media="all" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Tomorrow:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" id="webstarts-bundle-css" href="../../downloaded_assets/css/bundle-subpage.min.css?v=9664a8df76" media="all" />
 	<meta name="generator" content="WebStarts Static Site" />
 	<link rel="canonical" href="https://webstarts.in/pages/case-studies/samyojweb" />
-</head>
+<script defer src="../../downloaded_assets/js/navigation.js?v=1246e03316"></script></head>
 <body class="ws-detail-page">
 
 	<div id="page" class="site site_wrapper">
@@ -308,7 +308,7 @@
 <script id="ws-idle-js">
 /* All runtime JS loads on first user interaction (scroll/click/key) so first paint stays fast. */
 (function () {
-    var seq = [["jquery-core-js","../../downloaded_assets/js/jquery.min.js?v=8691c19f32"],["bootstrap-bundle-js","../../downloaded_assets/js/bootstrap.bundle.min.js?v=eb37e4d8bf"],["SplitText-js","../../downloaded_assets/js/SplitText.min.js?v=902ffcadf2"],["MotionPathPlugin-js","../../downloaded_assets/js/MotionPathPlugin.min.js?v=f5fca7c870"],["gsap-js","../../downloaded_assets/js/gsap.min.js?v=9d6dd3499d"],["CustomEase-js","../../downloaded_assets/js/CustomEase.min.js?v=300d225dcb"],["lenis-js","../../downloaded_assets/js/lenis.min.js?v=911476cb60"],["wow-js","../../downloaded_assets/js/wow.js?v=ee9b12531b"],["ScrollTrigger-js","../../downloaded_assets/js/ScrollTrigger.min.js?v=c1f5b4a203"],["main-common-js","../../downloaded_assets/js/main-common.js?v=c59ed14464"],["script-js","../../downloaded_assets/js/main.js?v=a8a94ca884"]];
+    var seq = [["jquery-core-js","../../downloaded_assets/js/jquery.min.js?v=8691c19f32"],["bootstrap-bundle-js","../../downloaded_assets/js/bootstrap.bundle.min.js?v=eb37e4d8bf"],["SplitText-js","../../downloaded_assets/js/SplitText.min.js?v=902ffcadf2"],["MotionPathPlugin-js","../../downloaded_assets/js/MotionPathPlugin.min.js?v=f5fca7c870"],["gsap-js","../../downloaded_assets/js/gsap.min.js?v=9d6dd3499d"],["CustomEase-js","../../downloaded_assets/js/CustomEase.min.js?v=300d225dcb"],["lenis-js","../../downloaded_assets/js/lenis.min.js?v=911476cb60"],["wow-js","../../downloaded_assets/js/wow.js?v=ee9b12531b"],["ScrollTrigger-js","../../downloaded_assets/js/ScrollTrigger.min.js?v=c1f5b4a203"],["main-common-js","../../downloaded_assets/js/main-common.js?v=1f6dbd62eb"],["script-js","../../downloaded_assets/js/main.js?v=fb313200b4"]];
     var started = false;
     function loadAll() {
         if (started) return;
@@ -328,17 +328,6 @@
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
-    });
-    // First-tap fallback: open/close the mobile menu even before main-common.js finishes loading.
-    document.addEventListener("click", function (e) {
-        var t = e.target;
-        if (!t || !t.closest) return;
-        if (t.closest(".offcanvas_toggle")) {
-            document.querySelectorAll(".wa-overly, .offcanvas_box_active").forEach(function (el) { el.classList.add("active"); });
-        } else if (t.closest(".wa-overly, .offcanvas_box_close") || t.closest(".offcanvas_box_active a")) {
-            document.querySelectorAll(".offcanvas_box_active").forEach(function (el) { el.classList.remove("active"); });
-            document.querySelectorAll(".wa-overly").forEach(function (el) { el.classList.remove("active"); });
-        }
     });
 })();
 </script>

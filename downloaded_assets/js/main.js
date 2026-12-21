@@ -272,7 +272,6 @@ function afterPageLoad() {
 }
 
 
-// header-1-menu handled immediately by inline offcanvas fallback + main-common.js
 
 
 // about-1-card-animation

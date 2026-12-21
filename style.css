@@ -1016,3 +1016,69 @@ html, body {
   .ag-about-1-area.cv-auto{contain-intrinsic-size:auto 1892px;}
   .ag-contact-1-area.cv-auto{contain-intrinsic-size:auto 2118px;}
 }
+
+/* Keep the menu centered independently of the logo and contact link. */
+html { scroll-padding-top: 100px; }
+.ag-header-1-wrap { position: relative; }
+.ag-header-1-wrap .ag-header-1-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  max-width: 100%;
+  box-shadow: 0 8px 24px #0001;
+}
+@media (min-width: 576px) {
+  .ag-header-1-main .ag-offcanvas-btn-1 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 1199px) {
+  .ag-header-1-wrap .ag-header-1-menu.active {
+    display: block;
+    width: min(100%, 420px);
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+  .ag-header-1-menu .navbar-nav {
+    flex-direction: column;
+    gap: 0;
+  }
+  .ag-header-1-menu .navbar-nav li a {
+    width: 100%;
+    padding: 12px 0;
+  }
+}
+
+.ag-services-1-tabs-item .title,
+.ag-accordion-item .item-title {
+  font-family: var(--ag-font-2);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ag-accordion-item .item-disc,
+.ag-services-1-tabs-item .disc,
+.ag-services-1-tabs-item .list-elm li {
+  font-family: system-ui, "Segoe UI", sans-serif;
+  font-weight: 500;
+  letter-spacing: normal;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+.ag-accordion-item .item-disc {
+  color: #34363b;
+  line-height: 1.65;
+}
+.ag-services-1-tabs-item .disc {
+  font-size: 16px;
+  color: #fff;
+}
+.ag-services-1-tabs-item .list-elm li {
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 575px) {
+  .ag-services-1-tabs-item .content-wrap { padding: 18px 16px; }
+  .ag-accordion-item .item-title { font-size: 18px; gap: 10px; }
+  .ag-accordion-item .item-title, .ag-accordion-item .item-disc { padding: 18px 16px; }
+}

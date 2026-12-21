@@ -2536,15 +2536,15 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
 
 .ag-main-navigation .navbar-nav li:is(.dropdown)>a::before {
   display: block;
-  content: "\f107";
-  font-family: "Font Awesome 5 Free", "Font Awesome 6 Free", sans-serif;
-  font-weight: 900;
+  content: "";
   position: absolute;
-  font-size: 13px;
-  right: 0;
-  top: 49%;
-  transform: translateY(-50%);
-  color: var(--ag-clr-pr-1);
+  width: 7px;
+  height: 7px;
+  right: 2px;
+  top: 50%;
+  border-right: 2px solid var(--ag-clr-pr-1);
+  border-bottom: 2px solid var(--ag-clr-pr-1);
+  transform: translateY(-70%) rotate(45deg);
 }
 
 .ag-main-navigation .navbar-nav li:hover>a {
@@ -2842,16 +2842,12 @@ only screen and (min-width: 768px) and (max-width: 991px),
   top: 0;
   left: 0;
   right: 0;
-  transition: 400ms ease-in-out;
   z-index: 8;
+  pointer-events: none;
 }
 
-.wa_sticky_header:is(.wa_sticky) {
-  transform: translateY(-190%);
-}
-
-.wa_sticky_header:is(.wa_sticky):is(.wa_sticky_show) {
-  transform: translateY(0%);
+.ag-header-1-main, .ag-header-1-menu {
+  pointer-events: auto;
 }
 
 .wa_sticky_header:is(.ag-header-1-area) {
@@ -4441,8 +4437,7 @@ only screen and (min-width: 768px) and (max-width: 991px) {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(180deg, rgba(16, 24, 40, 0) 0%, rgba(16, 24, 40, 0.92) 50%, rgba(16, 24, 40, 0.98) 108%);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, #101828df, #101828 85%);
   border-radius: 0px 0px 28px 28px;
   padding: 30px 28px 28px;
   z-index: 1;

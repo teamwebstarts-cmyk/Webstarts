@@ -162,7 +162,7 @@ const HEADER = (p, key) => `<!doctype html>
 	<script id="jquery-core-js" src="../../downloaded_assets/js/jquery.min.js" defer></script>
 	<meta name="generator" content="WebStarts Static Site" />
 	<link rel="canonical" href="https://webstarts.in/pages/case-studies/${key}" />
-</head>
+<script defer src="../../downloaded_assets/js/navigation.js"></script></head>
 <body class="ws-detail-page">
 
 	<div id="page" class="site site_wrapper">
