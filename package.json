@@ -4,7 +4,7 @@
   "description": "WebStarts — Elite Software, Mobile App & Web Engineering Agency",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
-    "test": "node scripts/verify-blueprint.mjs && node scripts/audit-assets.mjs && node scripts/audit-html.mjs && node scripts/audit-projects.mjs && node scripts/audit-css-urls.mjs && node scripts/audit-js.mjs",
+    "test": "node scripts/verify-blueprint.mjs && node scripts/audit-assets.mjs && node scripts/audit-html.mjs && node scripts/audit-projects.mjs && node scripts/audit-css-urls.mjs && node scripts/audit-js.mjs && node scripts/audit-pwa.mjs",
     "audit:gates": "node scripts/verify-blueprint.mjs",
     "audit:assets": "node scripts/audit-assets.mjs",
     "audit:html": "node scripts/audit-html.mjs",
@@ -17,7 +17,8 @@
     "optimise:images": "node scripts/optimise-images.mjs",
     "optimise:images:dry-run": "node scripts/optimise-images.mjs --dry-run",
     "deploy": "vercel --prod",
-    "deploy:preview": "vercel"
+    "deploy:preview": "vercel",
+    "pwa:icons": "node scripts/generate-pwa-icons.mjs && node scripts/version-assets.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
