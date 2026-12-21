@@ -581,6 +581,7 @@
 .ws-mcard[data-industry="sports-education"] .ws-mcard-media { background: linear-gradient(135deg, #e9f5ee 0%, #f7fcf9 100%); }
 .ws-mcard[data-industry="entertainment"] .ws-mcard-media { background: linear-gradient(135deg, #f0ecfe 0%, #faf8ff 100%); }
 .ws-mcard[data-industry="healthcare"] .ws-mcard-media { background: linear-gradient(135deg, #e9f6f4 0%, #f7fcfb 100%); }
+.ws-mcard[data-industry="building-materials"] .ws-mcard-media { background: linear-gradient(135deg, #eef2f5 0%, #f8fafc 100%); }
 
 .ws-mcard-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
 .ws-mcard-title { font-size: 18px; font-weight: 700; color: #1a1a2e; margin: 0 0 7px; line-height: 1.3; }
