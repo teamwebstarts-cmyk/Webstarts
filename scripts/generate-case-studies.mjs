@@ -292,13 +292,13 @@ const FOOTER = `
                         <div class="ag-footer-1-social">
                             <a target="_blank" rel="noopener noreferrer"
                                 href="https://api.whatsapp.com/send/?phone=918305369467&text&type=phone_number&app_absent=0"
-                                aria-label="WhatsApp" class="ag-footer-1-social-link"><i aria-hidden="true" class="fab fa-whatsapp"></i></a>
+                                aria-label="WhatsApp" class="ag-footer-1-social-link"><i aria-hidden="true" class="ph ph-whatsapp-logo"></i></a>
                             <a target="_blank" rel="noopener noreferrer"
                                 href="https://www.linkedin.com/company/webstarts-in/"
-                                aria-label="LinkedIn" class="ag-footer-1-social-link"><i aria-hidden="true" class="fab fa-linkedin-in"></i></a>
+                                aria-label="LinkedIn" class="ag-footer-1-social-link"><i aria-hidden="true" class="ph ph-linkedin-logo"></i></a>
                             <a target="_blank" rel="noopener noreferrer"
                                 href="https://www.instagram.com/webstarts.in?igsh=aWxsdXFmcTZvczMy"
-                                aria-label="Instagram" class="ag-footer-1-social-link"><i aria-hidden="true" class="fab fa-instagram"></i></a>
+                                aria-label="Instagram" class="ag-footer-1-social-link"><i aria-hidden="true" class="ph ph-instagram-logo"></i></a>
                         </div>
                     </div>
                 </div>

@@ -105,7 +105,7 @@ html, body {
   position: absolute;
   bottom: 12px;
   left: 50%;
-  transform: translateX(-50%) translateY(12px);
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -116,20 +116,12 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.25);
   padding: 6px 14px;
   border-radius: 30px;
-  opacity: 0;
-  visibility: hidden;
+  opacity: 1;
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 5;
 }
 
-.featured-img-wrap:hover .team-social-overlay,
-.compact-img-wrap:hover .team-social-overlay,
-.team-featured-card:hover .team-social-overlay,
-.team-compact-card:hover .team-social-overlay {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
+.team-social-btn:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 
 .featured-img-wrap:hover img,
 .compact-img-wrap:hover img,
