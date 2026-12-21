@@ -20,6 +20,48 @@ html, body {
   scroll-behavior: auto !important;
 }
 
+/* Match the hero typeface while keeping longer descriptions lighter. */
+.ag-about-1-card .title,
+.ag-services-1-tabs-btn .nav-link,
+.ag-choose-1-area .title {
+  font-family: var(--ag-font-2);
+  font-weight: 700;
+}
+
+.ag-services-1-tabs-btn .nav-link:not(.active) {
+  color: #414141;
+}
+
+@media (max-width: 767px) {
+  .ag-services-1-tabs-btn .nav-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .ag-services-1-tabs-btn .text {
+    white-space: normal;
+  }
+}
+
+.ag-about-1-area .ag-p-1:not(.count),
+.ag-services-1-area .ag-p-1,
+.ag-choose-1-area .disc,
+.ag-choose-1-features-list li {
+  font-family: var(--ag-font-2);
+  font-weight: 500;
+}
+
+.ag-about-1-card .disc,
+.ag-about-1-sec-title .sec-disc,
+.ag-services-1-sec-title .sec-disc {
+  color: #414141;
+}
+
+.ag-choose-1-area .disc {
+  color: #ededf0;
+  opacity: 1;
+}
+
 .ag-services-1-sec-title .ag-sec-title-1 span {
   opacity: 1;
   color: #414141;
