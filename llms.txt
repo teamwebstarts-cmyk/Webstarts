@@ -6,6 +6,7 @@
 
 - [Full Encyclopedic AI Knowledge Base](https://webstarts.in/llms-full.txt): Complete technical architecture, 14 verified case studies, tech stack directory, compliance details, and API schemas.
 - [Portfolio & Case Studies Showcase](https://webstarts.in/pages/project): Multi-dimensional filterable portfolio across SaaS, Mobile Apps, AI/Automation, and Web Engineering.
+- [WebStarts Blog](https://webstarts.in/blog): Practical guides on web development, custom software, AI automation, mobile apps, e-commerce, SaaS and UI/UX design.
 - [Clean XML Sitemap](https://webstarts.in/sitemap.xml): Machine-readable index of all canonical endpoints and legal pages.
 - [Privacy Policy & DPDP Compliance](https://webstarts.in/pages/privacy-policy): Digital Personal Data Protection (DPDP) Act 2023 compliance, data handling, and Grievance Officer contacts.
 - [Terms of Service](https://webstarts.in/pages/terms-of-service): Commercial terms, IP ownership, confidentiality, and service level agreements (SLAs).

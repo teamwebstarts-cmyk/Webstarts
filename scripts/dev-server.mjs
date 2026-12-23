@@ -30,8 +30,10 @@ const server = http.createServer((req, res) => {
 
   let filePath = path.join(process.cwd(), reqPath);
 
-  // If path has no extension and file does not exist, try appending .html
-  if (!fs.existsSync(filePath) && fs.existsSync(filePath + '.html')) {
+  // If path has no extension and "<path>.html" exists, prefer the file.
+  // This mirrors Vercel's cleanUrls so /blog, /pages/project and
+  // /blog/<slug> all resolve locally without an .html extension.
+  if (path.extname(reqPath) === '' && fs.existsSync(filePath + '.html')) {
     filePath = filePath + '.html';
   }
 

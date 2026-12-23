@@ -83,25 +83,41 @@ waStickyHeader();
 
 
 // 	offcanvas-function
+/*
+    The navigation is driven by one shared state instead of four separate
+    handlers. Previously the drawer and backdrop were toggled here while the
+    hamburger button and the desktop nav pill were toggled in main.js, so
+    closing with the X, the backdrop, Escape or a drawer link left the button
+    stuck in its "open" state and the next click closed the drawer instead of
+    opening it.
+*/
+function setOffcanvasState(isOpen) {
+    $('.ag-offcanvas-btn-1').toggleClass('active', isOpen);
+    $('.ag-header-1-menu').toggleClass('active', isOpen);
+    $('.offcanvas_box_active').toggleClass('active', isOpen);
+    $('.wa-overly').toggleClass('active', isOpen);
+}
+
+function isOffcanvasOpen() {
+    return $('.ag-offcanvas-btn-1').hasClass('active');
+}
+
 $('.offcanvas_toggle').on('click', function() {
-    $('.wa-overly, .offcanvas_box_active').addClass('active');
+    setOffcanvasState(!isOffcanvasOpen());
 });
 
 $('.wa-overly, .offcanvas_box_close').on('click', function() {
-    $('.offcanvas_box_active').removeClass('active');
-    $('.wa-overly').removeClass('active');
+    setOffcanvasState(false);
 });
 
 $(document).on('keydown', function(event) {
     if (event.key === 'Escape') {
-        $('.offcanvas_box_active').removeClass('active');
-        $('.wa-overly').removeClass('active');
+        setOffcanvasState(false);
     }
 });
 
 $('.offcanvas_box_active a').on('click', function() {
-    $('.offcanvas_box_active').removeClass('active'); 
-    $('.wa-overly').removeClass('active'); 
+    setOffcanvasState(false);
 });
 
 

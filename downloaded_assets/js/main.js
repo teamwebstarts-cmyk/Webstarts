@@ -314,17 +314,9 @@ function afterPageLoad() {
 
 
 // header-1-menu
-document.addEventListener('DOMContentLoaded', function () {
-	if($(".ag-header-1-menu").length) {
-		const btn = document.querySelector('.ag-offcanvas-btn-1');
-		const menu = document.querySelector('.ag-header-1-menu');
-		btn.addEventListener('click', function () {
-			btn.classList.toggle('active');
-			menu.classList.toggle('active');
-		});
-	}
-
-});
+// The hamburger button, the desktop nav pill, the offcanvas drawer and the
+// backdrop are all toggled together by setOffcanvasState() in main-common.js.
+// Keeping a second toggle here used to fight that shared state.
 
 
 // about-1-card-animation
