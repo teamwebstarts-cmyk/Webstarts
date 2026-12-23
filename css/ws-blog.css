@@ -752,6 +752,27 @@
     gap: 24px;
     min-width: 0;
 }
+
+/* The global `html, body { overflow-x: hidden !important }` in custom-style.css
+   makes the body a scroll container and disables position: sticky. Switching
+   to `clip` on article pages only keeps overflow protection without breaking
+   sticky, so the sidebar stays bound to .ws-blog-article-layout and stops
+   before Related Articles. */
+body.ws-blog-single {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+}
+
+/* Sticky sidebar: all four cards stay together beside the article and stop
+   at the end of .ws-blog-article-layout. Desktop only — tablets and mobile
+   keep the existing stacked layout. */
+@media (min-width: 992px) {
+    .ws-blog-sidebar {
+        position: sticky;
+        top: 104px;
+        align-self: start;
+    }
+}
 .ws-blog-widget {
     background: #ffffff;
     border: 1px solid #eef0f3;
