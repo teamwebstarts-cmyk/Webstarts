@@ -88,7 +88,7 @@ function thumbsHtml(p) {
     const src = asset(t);
     const d = dimOf(src);
     const dim = d ? ` width="${d.w}" height="${d.h}"` : '';
-    return `<img src="${src}" alt="${esc(p.name)} screenshot ${i + 1}"${dim} decoding="async" loading="lazy" class="ws-thumb${t === p.hero ? ' is-active' : ''}">`;
+    return `<img src="${src}" alt="${esc(p.name)} screenshot ${i + 1}"${dim} decoding="async" loading="lazy" class="ws-thumb${t === p.hero ? ' is-active' : ''}" tabindex="0" role="button">`;
   }).join(eol + '                ');
 }
 
@@ -446,6 +446,27 @@ const FOOTER = `
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
+<script>
+(function () {
+    var main = document.querySelector('.ws-detail-main-img img');
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.ws-detail-thumbs .ws-thumb'));
+    if (!main || !thumbs.length) return;
+    function activate(thumb) {
+        main.src = thumb.currentSrc || thumb.src;
+        main.alt = thumb.alt.replace(/screenshot \\d+/, 'hero screenshot');
+        thumbs.forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
+    }
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () { activate(thumb); });
+        thumb.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                activate(thumb);
+            }
+        });
     });
 })();
 </script>

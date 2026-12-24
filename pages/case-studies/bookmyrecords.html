@@ -178,11 +178,11 @@
                     <img src="../../downloaded_images/optimised/mockup_bookmyrecords.webp?v=6b630804d2" alt="BookMyRecords Analytics hero screenshot" width="1200" height="800" decoding="async" loading="eager" fetchpriority="high">
                 </div>
                 <div class="ws-detail-thumbs">
-                <img src="../../downloaded_images/optimised/mockup_bookmyrecords.webp?v=6b630804d2" alt="BookMyRecords Analytics screenshot 1" width="1200" height="800" decoding="async" loading="lazy" class="ws-thumb is-active">
-                <img src="../../downloaded_images/optimised/bookmyrecords_checkup.webp?v=30c774e3c0" alt="BookMyRecords Analytics screenshot 2" width="1024" height="432" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/bookmyrecords_walkthrough.webp?v=10637ae67b" alt="BookMyRecords Analytics screenshot 3" width="1024" height="587" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/bookmyrecords_services.webp?v=2830faaaf4" alt="BookMyRecords Analytics screenshot 4" width="1024" height="544" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/bookmyrecords_why.webp?v=d6e86a411b" alt="BookMyRecords Analytics screenshot 5" width="1024" height="431" decoding="async" loading="lazy" class="ws-thumb">
+                <img src="../../downloaded_images/optimised/mockup_bookmyrecords.webp?v=6b630804d2" alt="BookMyRecords Analytics screenshot 1" width="1200" height="800" decoding="async" loading="lazy" class="ws-thumb is-active" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/bookmyrecords_checkup.webp?v=30c774e3c0" alt="BookMyRecords Analytics screenshot 2" width="1024" height="432" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/bookmyrecords_walkthrough.webp?v=10637ae67b" alt="BookMyRecords Analytics screenshot 3" width="1024" height="587" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/bookmyrecords_services.webp?v=2830faaaf4" alt="BookMyRecords Analytics screenshot 4" width="1024" height="544" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/bookmyrecords_why.webp?v=d6e86a411b" alt="BookMyRecords Analytics screenshot 5" width="1024" height="431" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
                 </div>
             </div>
 
@@ -338,6 +338,27 @@
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
+<script>
+(function () {
+    var main = document.querySelector('.ws-detail-main-img img');
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.ws-detail-thumbs .ws-thumb'));
+    if (!main || !thumbs.length) return;
+    function activate(thumb) {
+        main.src = thumb.currentSrc || thumb.src;
+        main.alt = thumb.alt.replace(/screenshot \d+/, 'hero screenshot');
+        thumbs.forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
+    }
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () { activate(thumb); });
+        thumb.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                activate(thumb);
+            }
+        });
     });
 })();
 </script>

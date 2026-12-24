@@ -180,11 +180,11 @@
                     <img src="../../downloaded_images/optimised/mockup_lotusyoga.webp?v=c9ab058fa7" alt="Lotus Yoga hero screenshot" width="1200" height="800" decoding="async" loading="eager" fetchpriority="high">
                 </div>
                 <div class="ws-detail-thumbs">
-                <img src="../../downloaded_images/optimised/mockup_lotusyoga.webp?v=c9ab058fa7" alt="Lotus Yoga screenshot 1" width="1200" height="800" decoding="async" loading="lazy" class="ws-thumb is-active">
-                <img src="../../downloaded_images/optimised/lotusyoga_about.webp?v=9a15e0793a" alt="Lotus Yoga screenshot 2" width="1024" height="550" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/lotusyoga_services.webp?v=755c9297d4" alt="Lotus Yoga screenshot 3" width="1024" height="637" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/lotusyoga_workshops.webp?v=e3e1a94386" alt="Lotus Yoga screenshot 4" width="1024" height="514" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/lotusyoga_pricing.webp?v=7f2888b9b2" alt="Lotus Yoga screenshot 5" width="1024" height="561" decoding="async" loading="lazy" class="ws-thumb">
+                <img src="../../downloaded_images/optimised/mockup_lotusyoga.webp?v=c9ab058fa7" alt="Lotus Yoga screenshot 1" width="1200" height="800" decoding="async" loading="lazy" class="ws-thumb is-active" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/lotusyoga_about.webp?v=9a15e0793a" alt="Lotus Yoga screenshot 2" width="1024" height="550" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/lotusyoga_services.webp?v=755c9297d4" alt="Lotus Yoga screenshot 3" width="1024" height="637" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/lotusyoga_workshops.webp?v=e3e1a94386" alt="Lotus Yoga screenshot 4" width="1024" height="514" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/lotusyoga_pricing.webp?v=7f2888b9b2" alt="Lotus Yoga screenshot 5" width="1024" height="561" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
                 </div>
             </div>
 
@@ -340,6 +340,27 @@
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
+<script>
+(function () {
+    var main = document.querySelector('.ws-detail-main-img img');
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.ws-detail-thumbs .ws-thumb'));
+    if (!main || !thumbs.length) return;
+    function activate(thumb) {
+        main.src = thumb.currentSrc || thumb.src;
+        main.alt = thumb.alt.replace(/screenshot \d+/, 'hero screenshot');
+        thumbs.forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
+    }
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () { activate(thumb); });
+        thumb.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                activate(thumb);
+            }
+        });
     });
 })();
 </script>

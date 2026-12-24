@@ -175,9 +175,9 @@
                     <img src="../../downloaded_images/optimised/fyngo_mockup.webp?v=bdf46e5c2b" alt="Fyngo — Find Anything Nearby hero screenshot" width="1200" height="800" decoding="async" loading="eager" fetchpriority="high">
                 </div>
                 <div class="ws-detail-thumbs">
-                <img src="../../downloaded_images/optimised/fyngo_deals.webp?v=5a3ae18a4c" alt="Fyngo — Find Anything Nearby screenshot 1" width="266" height="576" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/fyngo_map.webp?v=ba10e67844" alt="Fyngo — Find Anything Nearby screenshot 2" width="266" height="576" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/fyngo_location.webp?v=d1b5136df1" alt="Fyngo — Find Anything Nearby screenshot 3" width="266" height="576" decoding="async" loading="lazy" class="ws-thumb">
+                <img src="../../downloaded_images/optimised/fyngo_deals.webp?v=5a3ae18a4c" alt="Fyngo — Find Anything Nearby screenshot 1" width="266" height="576" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/fyngo_map.webp?v=ba10e67844" alt="Fyngo — Find Anything Nearby screenshot 2" width="266" height="576" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/fyngo_location.webp?v=d1b5136df1" alt="Fyngo — Find Anything Nearby screenshot 3" width="266" height="576" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
                 </div>
             </div>
 
@@ -333,6 +333,27 @@
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
+<script>
+(function () {
+    var main = document.querySelector('.ws-detail-main-img img');
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.ws-detail-thumbs .ws-thumb'));
+    if (!main || !thumbs.length) return;
+    function activate(thumb) {
+        main.src = thumb.currentSrc || thumb.src;
+        main.alt = thumb.alt.replace(/screenshot \d+/, 'hero screenshot');
+        thumbs.forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
+    }
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () { activate(thumb); });
+        thumb.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                activate(thumb);
+            }
+        });
     });
 })();
 </script>

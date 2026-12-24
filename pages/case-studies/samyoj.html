@@ -178,9 +178,9 @@
                     <img src="../../downloaded_images/optimised/mockup_image_samyoj.webp?v=5af87955da" alt="Samyoj — WhatsApp CRM hero screenshot" width="1200" height="800" decoding="async" loading="eager" fetchpriority="high">
                 </div>
                 <div class="ws-detail-thumbs">
-                <img src="../../downloaded_images/optimised/samyoj_ai_chatbot.webp?v=0990362537" alt="Samyoj — WhatsApp CRM screenshot 1" width="1024" height="413" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/samyoj_broadcasts.webp?v=fcc6f10c1f" alt="Samyoj — WhatsApp CRM screenshot 2" width="1024" height="389" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/samyoj_industry.webp?v=8ff1185afa" alt="Samyoj — WhatsApp CRM screenshot 3" width="1024" height="405" decoding="async" loading="lazy" class="ws-thumb">
+                <img src="../../downloaded_images/optimised/samyoj_ai_chatbot.webp?v=0990362537" alt="Samyoj — WhatsApp CRM screenshot 1" width="1024" height="413" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/samyoj_broadcasts.webp?v=fcc6f10c1f" alt="Samyoj — WhatsApp CRM screenshot 2" width="1024" height="389" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/samyoj_industry.webp?v=8ff1185afa" alt="Samyoj — WhatsApp CRM screenshot 3" width="1024" height="405" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
                 </div>
             </div>
 
@@ -336,6 +336,27 @@
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
+<script>
+(function () {
+    var main = document.querySelector('.ws-detail-main-img img');
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.ws-detail-thumbs .ws-thumb'));
+    if (!main || !thumbs.length) return;
+    function activate(thumb) {
+        main.src = thumb.currentSrc || thumb.src;
+        main.alt = thumb.alt.replace(/screenshot \d+/, 'hero screenshot');
+        thumbs.forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
+    }
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () { activate(thumb); });
+        thumb.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                activate(thumb);
+            }
+        });
     });
 })();
 </script>

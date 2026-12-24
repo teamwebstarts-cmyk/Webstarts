@@ -179,11 +179,11 @@
                     <img src="../../downloaded_images/optimised/mockup_besthospitals.webp?v=5138c3f800" alt="Best Hospitals India hero screenshot" width="1200" height="800" decoding="async" loading="eager" fetchpriority="high">
                 </div>
                 <div class="ws-detail-thumbs">
-                <img src="../../downloaded_images/optimised/mockup_besthospitals.webp?v=5138c3f800" alt="Best Hospitals India screenshot 1" width="1200" height="800" decoding="async" loading="lazy" class="ws-thumb is-active">
-                <img src="../../downloaded_images/optimised/besthospitals_specialty.webp?v=9054b4da13" alt="Best Hospitals India screenshot 2" width="1024" height="456" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/besthospitals_destinations.webp?v=adca493b55" alt="Best Hospitals India screenshot 3" width="1024" height="478" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/besthospitals_doctors.webp?v=60e7368c7a" alt="Best Hospitals India screenshot 4" width="1024" height="522" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/besthospitals_platform.webp?v=cb98b68714" alt="Best Hospitals India screenshot 5" width="1024" height="448" decoding="async" loading="lazy" class="ws-thumb">
+                <img src="../../downloaded_images/optimised/mockup_besthospitals.webp?v=5138c3f800" alt="Best Hospitals India screenshot 1" width="1200" height="800" decoding="async" loading="lazy" class="ws-thumb is-active" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/besthospitals_specialty.webp?v=9054b4da13" alt="Best Hospitals India screenshot 2" width="1024" height="456" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/besthospitals_destinations.webp?v=adca493b55" alt="Best Hospitals India screenshot 3" width="1024" height="478" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/besthospitals_doctors.webp?v=60e7368c7a" alt="Best Hospitals India screenshot 4" width="1024" height="522" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/besthospitals_platform.webp?v=cb98b68714" alt="Best Hospitals India screenshot 5" width="1024" height="448" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
                 </div>
             </div>
 
@@ -339,6 +339,27 @@
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
+<script>
+(function () {
+    var main = document.querySelector('.ws-detail-main-img img');
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.ws-detail-thumbs .ws-thumb'));
+    if (!main || !thumbs.length) return;
+    function activate(thumb) {
+        main.src = thumb.currentSrc || thumb.src;
+        main.alt = thumb.alt.replace(/screenshot \d+/, 'hero screenshot');
+        thumbs.forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
+    }
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () { activate(thumb); });
+        thumb.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                activate(thumb);
+            }
+        });
     });
 })();
 </script>

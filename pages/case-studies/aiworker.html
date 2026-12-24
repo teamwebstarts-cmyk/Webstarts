@@ -173,9 +173,9 @@
                     <img src="../../downloaded_images/optimised/verbotix_mockup_image.webp?v=33bae839f5" alt="Verbotix-GEO AI Agent hero screenshot" width="1200" height="800" decoding="async" loading="eager" fetchpriority="high">
                 </div>
                 <div class="ws-detail-thumbs">
-                <img src="../../downloaded_images/optimised/verbotix_process.webp?v=96dbb6b384" alt="Verbotix-GEO AI Agent screenshot 1" width="1024" height="375" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/verbotix_dashboard.webp?v=75c3bde00c" alt="Verbotix-GEO AI Agent screenshot 2" width="1024" height="428" decoding="async" loading="lazy" class="ws-thumb">
-                <img src="../../downloaded_images/optimised/verbotix_features.webp?v=3e5d6309d8" alt="Verbotix-GEO AI Agent screenshot 3" width="1024" height="442" decoding="async" loading="lazy" class="ws-thumb">
+                <img src="../../downloaded_images/optimised/verbotix_process.webp?v=96dbb6b384" alt="Verbotix-GEO AI Agent screenshot 1" width="1024" height="375" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/verbotix_dashboard.webp?v=75c3bde00c" alt="Verbotix-GEO AI Agent screenshot 2" width="1024" height="428" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
+                <img src="../../downloaded_images/optimised/verbotix_features.webp?v=3e5d6309d8" alt="Verbotix-GEO AI Agent screenshot 3" width="1024" height="442" decoding="async" loading="lazy" class="ws-thumb" tabindex="0" role="button">
                 </div>
             </div>
 
@@ -331,6 +331,27 @@
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
         window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
+<script>
+(function () {
+    var main = document.querySelector('.ws-detail-main-img img');
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.ws-detail-thumbs .ws-thumb'));
+    if (!main || !thumbs.length) return;
+    function activate(thumb) {
+        main.src = thumb.currentSrc || thumb.src;
+        main.alt = thumb.alt.replace(/screenshot \d+/, 'hero screenshot');
+        thumbs.forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
+    }
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () { activate(thumb); });
+        thumb.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                activate(thumb);
+            }
+        });
     });
 })();
 </script>
