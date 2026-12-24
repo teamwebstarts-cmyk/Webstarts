@@ -1,13 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+import { getHtmlFiles } from './html-files.mjs';
 
-const files = [
-  'index.html',
-  'pages/project.html',
-  'pages/project-detail.html',
-  'pages/privacy-policy.html',
-  'pages/terms-of-service.html'
-];
+const files = getHtmlFiles();
 
 const imgRegex = /src=["']([^"']+\.(?:png|jpg|jpeg|webp|svg|mp4))["']/g;
 const hrefRegex = /href=["']([^"']+\.(?:png|jpg|jpeg|webp|svg|css|js))["']/g;
@@ -21,6 +16,7 @@ let checkedLinks = 0;
 for (const file of files) {
   if (!fs.existsSync(file)) {
     console.error(`File missing: ${file}`);
+    process.exitCode = 1;
     continue;
   }
   const content = fs.readFileSync(file, 'utf8');
@@ -76,4 +72,6 @@ if (missingLinks.length > 0) {
 
 if (missingAssets.length === 0 && missingLinks.length === 0) {
   console.log('AUDIT_PASS: All assets and links exist and are valid!');
+} else {
+  process.exitCode = 1;
 }

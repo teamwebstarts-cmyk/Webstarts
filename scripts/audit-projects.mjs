@@ -21,6 +21,7 @@ console.log(`Checked ${checked} image references in project-detail.html.`);
 console.log(`Missing images count: ${missing.length}`);
 if (missing.length > 0) {
   console.log('Missing images:', JSON.stringify(missing, null, 2));
+  process.exitCode = 1;
 } else {
   console.log('PROJECT_DETAIL_AUDIT_PASS: All 100% case study images verified and exist on disk!');
 }

@@ -54,6 +54,7 @@ console.log(`Audited ${checkedUrls} url() references across all stylesheets.`);
 console.log(`Missing url() targets: ${missingUrls.length}`);
 if (missingUrls.length > 0) {
   console.log('Missing URLs:', JSON.stringify(missingUrls.slice(0, 20), null, 2));
+  process.exitCode = 1;
 } else {
   console.log('CSS_URL_AUDIT_PASS: All CSS url() assets exist and resolve perfectly!');
 }

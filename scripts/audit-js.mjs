@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
+import { getHtmlFiles } from './html-files.mjs';
 
 function getFiles(dir, exts = ['.js']) {
   let results = [];
@@ -36,18 +37,13 @@ for (const file of jsFiles) {
 console.log(`Syntax errors found: ${syntaxErrors.length}`);
 if (syntaxErrors.length > 0) {
   console.error('JS Syntax Errors:', syntaxErrors);
+  process.exitCode = 1;
 } else {
   console.log('JS_SYNTAX_AUDIT_PASS: All JS files parsed without any syntax error!');
 }
 
 // Check inline scripts in HTML files
-const htmlFiles = [
-  'index.html',
-  'pages/project.html',
-  'pages/project-detail.html',
-  'pages/privacy-policy.html',
-  'pages/terms-of-service.html'
-];
+const htmlFiles = getHtmlFiles();
 
 let inlineErrors = [];
 const scriptTagRegex = /<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
@@ -74,6 +70,7 @@ for (const htmlFile of htmlFiles) {
 console.log(`Inline script errors found: ${inlineErrors.length}`);
 if (inlineErrors.length > 0) {
   console.error('Inline script errors:', inlineErrors);
+  process.exitCode = 1;
 } else {
   console.log('INLINE_JS_AUDIT_PASS: All inline scripts parse with 100% valid syntax!');
 }

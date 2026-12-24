@@ -1,16 +1,7 @@
 import fs from 'fs';
-import path from 'path';
+import { getHtmlFiles } from './html-files.mjs';
 
-const htmlFiles = [
-  'index.html',
-  'pages/project.html',
-  'pages/project-detail.html',
-  'pages/privacy-policy.html',
-  'pages/terms-of-service.html',
-  ...fs.readdirSync('pages/case-studies')
-    .filter(name => name.endsWith('.html'))
-    .map(name => path.join('pages/case-studies', name))
-];
+const htmlFiles = getHtmlFiles();
 
 let issues = [];
 
@@ -66,6 +57,24 @@ for (const file of htmlFiles) {
   const closeDivs = (content.match(/<\/div>/g) || []).length;
   if (openDivs !== closeDivs) {
     issues.push(`${file}: Div tag mismatch (open: ${openDivs}, close: ${closeDivs})`);
+  }
+
+  const headingStack = [];
+  const headingRegex = /<(\/?)h([1-6])\b[^>]*>/gi;
+  let headingMatch;
+  while ((headingMatch = headingRegex.exec(content)) !== null) {
+    if (headingMatch[1]) {
+      const opened = headingStack.pop();
+      if (opened !== headingMatch[2]) {
+        issues.push(`${file}: Heading tag mismatch (opened h${opened ?? '?'}, closed h${headingMatch[2]})`);
+        break;
+      }
+    } else {
+      headingStack.push(headingMatch[2]);
+    }
+  }
+  if (headingStack.length > 0) {
+    issues.push(`${file}: Unclosed heading tags (${headingStack.map((h) => `h${h}`).join(', ')})`);
   }
 
   // Check for external unwanted domains in scripts

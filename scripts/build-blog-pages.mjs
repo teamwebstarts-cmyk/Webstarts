@@ -459,7 +459,7 @@ ${headerBlock('', 'blog')}
 
 	<section class="ag-breadcrumb-area wa-p-relative wa-fix" data-mask-image="downloaded_images/breadcrumb.png">
 			<div class="ag-breadcrumb-bg-img wa-fix wa-img-cover">
-				<img src="downloaded_images/breadcrumb-img.jpg" alt="WebStarts technology banner background" aria-hidden="true">
+				<img src="downloaded_images/optimised/breadcrumb-img.webp" alt="WebStarts technology banner background" aria-hidden="true">
 			</div>
 			<div class="container ag-container-1">
 				<div class="ag-breadcrumb-wrap">
@@ -707,7 +707,7 @@ ${headerBlock(prefix, 'blog')}
 
 	<section class="ag-breadcrumb-area wa-p-relative wa-fix" data-mask-image="${prefix}downloaded_images/breadcrumb.png">
 			<div class="ag-breadcrumb-bg-img wa-fix wa-img-cover">
-				<img src="${prefix}downloaded_images/breadcrumb-img.jpg" alt="WebStarts blog banner background" aria-hidden="true">
+				<img src="${prefix}downloaded_images/optimised/breadcrumb-img.webp" alt="WebStarts blog banner background" aria-hidden="true">
 			</div>
 			<div class="container ag-container-1">
 				<div class="ag-breadcrumb-wrap">
