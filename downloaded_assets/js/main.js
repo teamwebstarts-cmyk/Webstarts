@@ -742,11 +742,16 @@ if (contactForm && thankYouModal) {
     const submitBtnText = submitBtn ? submitBtn.querySelector('.text') : null;
     const originalText = submitBtnText ? submitBtnText.textContent.trim() : 'Send Message';
 
+    let lastFocusedElement = null;
+
     function openModal() {
+        lastFocusedElement = document.activeElement;
         thankYouModal.style.display = 'flex';
         thankYouModal.classList.add('active');
         thankYouModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        const closeBtn = thankYouModal.querySelector('#close-modal-btn');
+        if (closeBtn) closeBtn.focus();
     }
 
     function closeModal() {
@@ -754,6 +759,9 @@ if (contactForm && thankYouModal) {
         thankYouModal.classList.remove('active');
         thankYouModal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+        }
     }
 
     closeModalElements.forEach(el => {
@@ -761,8 +769,22 @@ if (contactForm && thankYouModal) {
     });
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && thankYouModal.style.display === 'flex') {
+        if (thankYouModal.style.display !== 'flex') return;
+        if (e.key === 'Escape') {
             closeModal();
+            return;
+        }
+        if (e.key !== 'Tab') return;
+        const focusable = Array.from(thankYouModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(el => !el.disabled && el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
         }
     });
 

@@ -53,22 +53,22 @@ lenis.on('scroll', ScrollTrigger.update);
 	mobile menu dropdown function
 */
 jQuery(".mobile-main-navigation li.dropdown").append(
-  '<span class="dropdown-btn" aria-label="Toggle Submenu"><i class="fas fa-angle-right"></i></span>'
+  '<button type="button" class="dropdown-btn" aria-label="Toggle Submenu" aria-expanded="false" style="border:0;padding:0;"><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></i></button>'
 );
 jQuery(".mobile-main-navigation li .dropdown-btn").on("click", function () {
   const $btn = jQuery(this);
   const $dropdownMenu = $btn.parent().find("> .dropdown-menu");
 
   if ($btn.hasClass("active")) {
-    $btn.removeClass("active");
+    $btn.removeClass("active").attr("aria-expanded", "false");
     $dropdownMenu.removeClass("active").slideUp();
   } else {
     const $parentUl = $btn.closest("ul");
-    $parentUl.find(".dropdown-btn.active").removeClass("active");
+    $parentUl.find(".dropdown-btn.active").removeClass("active").attr("aria-expanded", "false");
     $parentUl.find(".dropdown-menu.active").removeClass("active").slideUp();
 
     // Open this one
-    $btn.addClass("active");
+    $btn.addClass("active").attr("aria-expanded", "true");
     $dropdownMenu.addClass("active").slideDown();
   }
 });
