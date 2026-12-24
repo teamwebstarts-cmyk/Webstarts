@@ -370,8 +370,7 @@ function commonHead({ title, description, canonical, ogType, ogImage, ogImageAlt
     <meta name="twitter:image" content="${ogImage}" />
     <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />
     <meta name='robots' content='max-image-preview:large' />
-    <link rel='dns-prefetch' href='https://fonts.googleapis.com' />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="${prefix}downloaded_assets/css/google-fonts.css">
     <link rel='stylesheet' id='bootstrap-css' href='${prefix}downloaded_assets/css/bootstrap.min.css' media='all' />
     <link rel='stylesheet' id='aigora-main-css' href='${prefix}downloaded_assets/css/main.css' media='all' />
     <link rel='stylesheet' id='aigora-theme-custom-style-css' href='${prefix}downloaded_assets/css/custom-style.css' media='all' />
