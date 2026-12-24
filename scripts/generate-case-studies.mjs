@@ -126,6 +126,7 @@ const HEADER = (p, key) => `<!doctype html>
 	<meta name="twitter:image" content="${absUrl(p.hero)}" />
 	<meta name="twitter:image:alt" content="${esc(p.name)} hero screenshot" />
 	<meta name='robots' content='max-image-preview:large' />
+	<meta name="google-site-verification" content="i-zXEoDp-i4CulPtQlCgO8AlvAjIaBdTdEn4ABO9GHA" />
 
 	<script type="application/ld+json">
 {

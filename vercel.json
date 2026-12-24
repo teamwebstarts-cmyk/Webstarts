@@ -1,7 +1,14 @@
 {
   "version": 2,
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/pages/project", "destination": "/pages/project.html" },
+    { "source": "/pages/project-detail", "destination": "/pages/project-detail.html" },
+    { "source": "/pages/privacy-policy", "destination": "/pages/privacy-policy.html" },
+    { "source": "/pages/terms-of-service", "destination": "/pages/terms-of-service.html" },
+    { "source": "/pages/case-studies/:slug", "destination": "/pages/case-studies/:slug.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
