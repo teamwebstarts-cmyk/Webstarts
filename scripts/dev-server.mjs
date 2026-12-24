@@ -4,6 +4,8 @@ import path from 'path';
 import zlib from 'zlib';
 
 const PORT = 5000;
+const HOST = process.env.HOST || '127.0.0.1';
+const ROOT = process.cwd();
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
   '.css': 'text/css; charset=UTF-8',
@@ -26,10 +28,23 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  let reqPath = req.url.split('?')[0].split('#')[0];
+  let reqPath;
+  try {
+    reqPath = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400 Bad Request');
+    return;
+  }
   if (reqPath === '/') reqPath = '/index.html';
 
-  let filePath = path.join(process.cwd(), reqPath);
+  let filePath = path.resolve(ROOT, '.' + reqPath);
+  const rootWithSep = ROOT.endsWith(path.sep) ? ROOT : ROOT + path.sep;
+  if (filePath !== ROOT && !filePath.startsWith(rootWithSep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    res.end('403 Forbidden');
+    return;
+  }
 
   // If path has no extension and "<path>.html" exists, prefer the file.
   // This mirrors Vercel's cleanUrls so /blog, /pages/project and
@@ -76,6 +91,6 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`WebStarts live server running at http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`WebStarts live server running at http://${HOST}:${PORT}`);
 });
