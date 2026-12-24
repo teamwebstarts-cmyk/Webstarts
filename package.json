@@ -12,7 +12,7 @@
     "audit:css": "node scripts/audit-css-urls.mjs",
     "audit:js": "node scripts/audit-js.mjs",
     "audit:usage": "node scripts/audit-reference-usage.mjs",
-    "build:css": "node scripts/build-css.mjs && node scripts/version-assets.mjs",
+    "build:css": "node scripts/build-css.mjs --inject && node scripts/version-assets.mjs",
     "version:assets": "node scripts/version-assets.mjs",
     "optimise:images": "node scripts/optimise-images.mjs",
     "optimise:images:dry-run": "node scripts/optimise-images.mjs --dry-run",
@@ -24,6 +24,6 @@
     "esbuild": "^0.28.2",
     "postcss": "^8.5.35",
     "purgecss": "^9.1.0",
-    "sharp": "^0.33.5"
+    "sharp": "^0.35.6"
   }
 }

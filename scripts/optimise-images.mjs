@@ -31,11 +31,8 @@ const TIER_MAP = {
   'fyngo.webp': 'hero',
   'Founder_aartiJethaniya.png': 'portrait',
   'Founder_anuragMourya.png': 'portrait',
-  'Developer_neha.png': 'portrait',
-  'Intern_surendraManjhi.png': 'portrait',
   'MarketingHead_nainsi.jpeg': 'portrait',
   'TechnicalHead_nirbhay.jpeg': 'portrait',
-  'TechnicalLead_labham.jpeg': 'portrait',
 };
 
 const SKIP_EXTENSIONS = new Set(['.svg', '.mp4', '.ico']);

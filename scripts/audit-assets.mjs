@@ -4,8 +4,8 @@ import { getHtmlFiles } from './html-files.mjs';
 
 const files = getHtmlFiles();
 
-const imgRegex = /src=["']([^"']+\.(?:png|jpg|jpeg|webp|svg|mp4))["']/g;
-const hrefRegex = /href=["']([^"']+\.(?:png|jpg|jpeg|webp|svg|css|js))["']/g;
+const imgRegex = /src=["']([^"']+\.(?:png|jpg|jpeg|webp|svg|mp4)(?:\?[^"']*)?)["']/g;
+const hrefRegex = /href=["']([^"']+\.(?:png|jpg|jpeg|webp|svg|css|js)(?:\?[^"']*)?)["']/g;
 const linkRegex = /href=["']([^"'#][^"']*)["']/g;
 
 let missingAssets = [];
