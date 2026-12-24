@@ -56,7 +56,7 @@ function checkG4() {
   if (sitemap.includes('/llms.txt') || sitemap.includes('/llms-full.txt')) {
     throw new Error('sitemap.xml should not list llms.txt / llms-full.txt as indexable pages');
   }
-  for (const loc of ['https://webstarts.in/', 'https://webstarts.in/pages/project', 'https://webstarts.in/pages/project-detail']) {
+  for (const loc of ['https://webstarts.in/', 'https://webstarts.in/pages/project', 'https://webstarts.in/pages/case-studies/samyojweb']) {
     if (!sitemap.includes(`<loc>${loc}</loc>`)) throw new Error(`sitemap.xml missing canonical URL: ${loc}`);
   }
   console.log('G4_PASS: robots.txt and sitemap.xml verified');

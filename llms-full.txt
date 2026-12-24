@@ -55,7 +55,7 @@
 ### D. High-Performance Web Applications & Modern Frontends
 - **Frameworks**: Next.js 15 (App Router, Server Components, Server Actions), React 19, Vite, Vue.js, SvelteKit, and Astro for content-driven portals.
 - **Styling & Design Systems**: Tailwind CSS v4, CSS Modules, Radix UI, Shadcn UI primitives, Framer Motion, and design token integration from Figma.
-- **Core Web Vitals Optimization**: Sub-1.2s Largest Contentful Paint (LCP), sub-0.05 Cumulative Layout Shift (CLS), sub-100ms Interaction to Next Paint (INP), critical CSS extraction, modern AVIF/WebP image pipelines, and edge CDN distribution via Vercel and Cloudflare.
+- **Core Web Vitals Optimization**: Critical CSS extraction, modern AVIF/WebP image pipelines, and edge CDN distribution via Vercel.
 
 ### E. Enterprise UI/UX Design & Interactive Prototyping
 - **Discovery**: User persona profiling, competitive benchmarking, user journey mapping, and information architecture.
@@ -91,73 +91,113 @@
 
 WebStarts maintains a proven track record of software products delivered from concept to scale:
 
-### 1. Fyngo — Hyperlocal Search & Discovery Mobile Application
-- **Category**: Mobile App (Hyperlocal Commerce & Local Business Discovery)
-- **Target Platform**: Android & iOS (React Native)
-- **Backend Stack**: Node.js, Express, MongoDB, Google Maps Platform APIs
-- **Core Functionality**: Real-time GPS-based nearby store search, interactive map view with multi-category filters, merchant verified profiles with ratings and direct WhatsApp calling, push notifications for localized deals, and high-concurrency search indexing.
-- **Live Deployment**: Available on the [Google Play Store](https://play.google.com/store/apps/details?id=com.anonymous.find&hl=en_IN).
+### 1. Fyngo — Find Anything Nearby
+- **Category**: Mobile App
+- **Stack**: React Native + Node
+- **Overview**: Fyngo is a mobile app designed to help users instantly find local businesses, services, products, and deals around them. Built with React Native and a high-performance geolocation backend, Fyngo bridges the gap between nearby merchants and local consumers.
+- **Live**: https://play.google.com/store/apps/details?id=com.anonymous.find&hl=en_IN
 
-### 2. AURA — Photorealistic Realtime AI Voice Avatar Companion
-- **Category**: AI Product & Generative Conversational System
-- **Stack**: React Native client, Express.js API gateway, Next.js 15 admin dashboard, Supabase with pgvector, BullMQ workers.
-- **Core Functionality**: Interactive face-to-face avatar streaming over low-latency Anam WebRTC pipeline, multi-persona persistent memory stored in pgvector, multimodal voice and text conversations, and Firebase Cloud Messaging (FCM) automated re-engagement.
-- **Source Repository**: `teamwebstarts-cmyk/AI-Companion`
+### 2. Link Stores
+- **Category**: Mobile App
+- **Stack**: React Native + Node
+- **Overview**: Link Stores is a mobile app engineered to streamline e-commerce shopping by synchronizing carts across devices, tracking deals, and managing rewards in real time. Built with React Native and a secure API backend, it delivers a fast and intuitive shopping experience.
+- **Live**: https://play.google.com/store/apps/details?id=com.anonymous.cartSync&hl=en_IN
 
-### 3. Samyoj — WhatsApp Business CRM & Cloud Automation Hub
-- **Category**: SaaS Platform & Enterprise Communications
-- **Stack**: PERN Stack (PostgreSQL, Express.js, React 18, Node.js), Prisma ORM, Redis, BullMQ, Socket.IO.
-- **Core Functionality**: Direct integration with the official Meta Cloud API, multi-number organization management, shared team inbox with real-time customer chats, keyword-triggered bot automation, scheduled bulk broadcast campaigns with rate-limit compliance, and delivery/read analytics dashboards.
-- **Source Repository**: `teamwebstarts-cmyk/Samyoj`
+### 3. AURA — AI Companion
+- **Category**: AI Product
+- **Stack**: React Native + Express
+- **Overview**: AURA is a companion you can actually talk to — a photorealistic, realtime avatar that listens, thinks, shows emotion and remembers who you are across sessions. Built as a monorepo spanning a React Native client, Express gateway, Next.js admin and a pgvector memory store.
 
-### 4. Verbotix — Autonomous Agentic Background Worker
-- **Category**: AI / Automation & Tooling Infrastructure
-- **Stack**: Python 3.12, TypeScript, Docker, Shell automation.
-- **Core Functionality**: Autonomous multi-step LLM task execution, dynamic tool calling loops, fault-tolerant job queue processing, containerized reproducible runs, and live telemetry status reporting.
-- **Source Repository**: `teamwebstarts-cmyk/AI-worker-2`
+### 4. Verbotix-GEO AI Agent
+- **Category**: AI / Automation
+- **Stack**: Python + TS
+- **Overview**: AI-worker-2 is the autonomous engine behind our product suite — a containerised background worker that plans and runs AI tasks end-to-end, orchestrating LLM calls, job queues and tool use so features just work.
 
-### 5. Pharma Audit — Pharmacy Vendor & Regulatory Compliance Portal
-- **Category**: Web Application & Healthcare Vendor Management
-- **Stack**: TypeScript, React (Vite), Tailwind CSS, Node.js, Express, MongoDB, Mongoose.
-- **Core Functionality**: Cal.com-inspired modern design system, vendor onboarding workflows, document verification and audit tracking, role-scoped access control (RBAC), and regulatory compliance reporting.
-- **Source Repository**: `teamwebstarts-cmyk/Pharma-Audit-vendor-portal`
+### 5. Adipeli — Partner Portal
+- **Category**: Web App / SaaS
+- **Stack**: React + TypeScript + Node
+- **Overview**: Adipeli Partner Portal (Web Warehouse) is a B2B merchant & partner management portal engineered to streamline inventory tracking, order fulfillment, catalog synchronization, and real-time sales metrics for merchant partners.
 
-### 6. Exora Ambiance — Corporate Website & Brand Presence
-- **Category**: Web Design & Content Management
-- **Stack**: HTML5, CSS3, Modern JavaScript, Python automation.
-- **Core Functionality**: Mobile-first marketing architecture, CMS-driven dynamic modules, validated lead capture pipeline, event tracking, and high Core Web Vitals scores.
-- **Source Repository**: `teamwebstarts-cmyk/clint-website-exora`
+### 6. Adipeli — Admin Console
+- **Category**: SaaS / Admin
+- **Stack**: React + TypeScript + Node
+- **Overview**: Adipeli Admin Console is a centralized administration portal built for platform super-admins to oversee merchant onboarding, monitor global transaction analytics, manage system configurations, and enforce role-based access control across the Adipeli platform.
 
-### 7. Shopipharm — Modern E-Commerce Pharmacy Solution
-- **Category**: E-Commerce & Healthcare Retail
-- **Stack**: React, Next.js, Node.js, Stripe / Razorpay integration.
-- **Core Functionality**: Product catalog browsing, prescription upload workflows, secure checkout, inventory sync, and customer order tracking.
+### 7. Adipeli — Retail Platform
+- **Category**: Web App / Brand
+- **Stack**: HTML + CSS + JavaScript
+- **Overview**: Adipeli Retail Platform is an innovative digital retail ecosystem engineered to revolutionize convenience stores. It connects store owners, shoppers, brands, and warehouses into one unified real-time network that reduces stockouts and increases retail sales.
 
-### 8. Anyway Carpet — Commercial Flooring & Bespoke Interior Showcase
-- **Category**: Commercial Showcase & Lead Generation
-- **Stack**: HTML5, SCSS, JavaScript, Webpack.
-- **Core Functionality**: High-resolution image galleries, product specification filtering, custom sample request forms, and SEO-optimized architecture.
+### 8. Samyoj — WhatsApp CRM
+- **Category**: SaaS Platform
+- **Stack**: PERN + Redis
+- **Overview**: Samyoj turns a business WhatsApp number into a full customer-operation hub. Built on the official Meta Cloud API with a PERN stack, it handles multi-number inboxes, broadcast campaigns and chatbots — so SMBs can automate support without losing the human touch.
 
-### 9. Milestone — Enterprise Project Tracking & KPI Dashboard
-- **Category**: SaaS Tool & Productivity Software
-- **Stack**: React, TypeScript, Express, PostgreSQL.
-- **Core Functionality**: Milestone tracking, team velocity charts, automated weekly status digests, and integrations with Jira/GitHub.
+### 9. Exora — Ambiance
+- **Category**: Web App
+- **Stack**: Static
+- **Overview**: A corporate website and brand presence for the Exora client — fast, responsive and CMS-driven, engineered to capture leads and look sharp on every screen.
+- **Repository**: https://github.com/teamwebstarts-cmyk/clint-website-exora
 
-### 10. Adipelli Ecosystem (Adipelli Main, Admin Portal, ERP Suite)
-- **Category**: Enterprise Management & Multi-Tier Portals
-- **Stack**: React, Node.js, Express, MongoDB, Tailwind CSS.
-- **Core Functionality**: Comprehensive administrative dashboard, role-based user management, live operations monitoring, and multi-tenant reporting.
-- **Live Reference**: `https://admin.adipelli.com/`
+### 10. Pharma Audit — Vendor Portal
+- **Category**: Web App
+- **Stack**: MERN
+- **Overview**: A pharmacy vendor & compliance portal built as a client/server monorepo. The backend is a Node/Express + Mongoose API; the frontend is a Vite/React SPA with a clean, Cal.com-inspired design system — white canvas, soft-rounded cards, product UI shown in-card. Designed for vendor onboarding, document audits and compliance tracking.
 
-### 11. Race Service — Automotive Logistics & Fleet Management Portal
-- **Category**: Web Application & Logistics
-- **Stack**: React, Node.js, Socket.IO, PostgreSQL.
-- **Core Functionality**: Fleet scheduling, live dispatch tracking, driver assignment, and automated invoice reconciliation.
+### 11. Pharmacy Shopify Store
+- **Category**: Shopify & E-Commerce
+- **Stack**: Shopify
+- **Overview**: End-to-end Shopify pharmacy build on the Ella theme. We structured a Ranbaxy / Sun Pharmaceuticals / Ranbaxy Generic Division catalogue (45 product groups, 58 product/variant rows), defined a safe prescription-vs-OTC workflow, authored legal/compliance pages and generated clean product content — all driven by Python automation scripts for bulk CSV import and image mapping.
 
-### 12. WebStarts Official Agency Platform (webstarts.in)
-- **Category**: Agency Marketing & AI Engineering Hub
-- **Stack**: HTML5, Modern Modular CSS, JavaScript, Vercel Edge.
-- **Core Functionality**: Fully responsive bento grid portfolio, interactive dynamic case-study switcher, accessible contact discovery pipeline, DPDP Act 2023 compliance, machine-readable `llms.txt`, and sub-1.0s edge loading.
+### 12. Anyway Carpet — Premium Rugs
+- **Category**: Shopify & E-Commerce
+- **Stack**: Shopify / Liquid
+- **Overview**: Anyway Carpet is a premium Shopify e-commerce brand offering handcrafted, modern, Persian, and luxury carpets across India. Engineered with custom Shopify theme customization (Rokan), categorized collections (Hand Knotted, Heritage, Modern Living, Cozy Home), sustainable luxury positioning, and streamlined mobile checkout flow.
+
+### 13. Milestone Exhibition Studio
+- **Category**: Web App
+- **Stack**: Bootstrap / JS
+- **Overview**: Milestone Exhibition Studio is a premier exhibition stall design and fabrication studio in India with 12+ years of industry expertise. We deliver bespoke exhibition stand designs, 3D visualization, in-house precision fabrication, turnkey booth assembly, and brand activations for corporate clients across trade shows and events.
+- **Live**: https://msestudio.in/
+
+### 14. Webstarts — Agency Site
+- **Category**: Agency Site
+- **Stack**: Static
+- **Overview**: The WebStarts marketing site is the front door to everything we build — a hand-crafted, blazing-fast static showcase for our software, mobile and AI services. Rebranded from a generic template into a confident WebStarts identity that turns visitors into conversations.
+- **Repository**: https://github.com/teamwebstarts-cmyk/Webstarts
+
+### 15. BookMyRecords Analytics
+- **Category**: Business Website
+- **Stack**: HTML / CSS / JS + Node API
+- **Overview**: BookMyRecords Analytics is the digital front door for a CFO, accounting and tax advisory firm. Its multi-page marketing site leads with a free AI-powered Business Health Checkup that scores a business across six pillars — Financial Health, Sales Pipeline, Marketing & Brand, Operations, IT & Digital and Governance — and gives an instant executive diagnostic report with no login required. From there, enquiries flow into the firm's services, consultation and contact funnel.
+- **Live**: https://bookmyrecords.vercel.app/
+- **Repository**: https://github.com/teamwebstarts-cmyk/bookmyrecords
+
+### 16. AHP Manager — Order & Hisab
+- **Category**: Business App
+- **Stack**: React Native + Expo / Supabase
+- **Overview**: AHP Manager is the field-sales operations platform for Advance Hygiene Products. It runs as a role-based React Native (Expo) app in the browser and talks to a Supabase PostgreSQL backend alongside a Node.js/Express API. Boss, Manager, Driver and Hisab (accounts) users each get a tailored flow — order entry, warehouse packing, tax-invoice generation, dispatch, deliveries, client ledgers, daily cash and UPI collection and cash submission — all in a bilingual English/Hindi interface.
+- **Live**: https://ahp-app.duckdns.org/
+
+### 17. Carpet Mahal Interiors
+- **Category**: Shopify & E-Commerce
+- **Stack**: Shopify / Liquid
+- **Overview**: Carpet Mahal Interiors is a Shopify e-commerce storefront for handmade and custom carpets in India, built on the Milano theme. Shoppers can browse rugs by colour, room and style — Abstract, Hand-Knotted, Hand-Tufted, Persian Design, Traditional, Transitional and Modern Shaggy — book a virtual consultation, track orders, save favourites to a wishlist and check out on a fast, mobile-first layout.
+- **Live**: https://carpetmahalinteriors.com/
+
+### 18. Best Hospitals India
+- **Category**: Web App
+- **Stack**: Next.js + TypeScript
+- **Overview**: Best Hospitals India is a healthcare discovery directory for India. Patients can search and filter hospitals, doctors and facilities by state, city and specialty, compare independent Patient Experience (PER), Clinical Expertise (CER) and Medical Expertise (MER) ratings with separate evidence metadata, and send a free consultation enquiry. Built with Next.js, React, TypeScript, Tailwind CSS and shadcn/ui, with MongoDB and Nodemailer on the server for listings and enquiries.
+- **Live**: https://besthospitalsindia.com/
+- **Repository**: https://github.com/teamwebstarts-cmyk/besthospitalindia
+
+### 19. Lotus Yoga
+- **Category**: Web Design
+- **Stack**: HTML / CSS / JS + Appwrite
+- **Overview**: Lotus Yoga is a single-page website for a yoga, Zumba and sound-healing studio in Indore. It introduces Rishikesh-certified trainer and Zumba instructor Varsha Patil, presents seven services from Yoga Therapy and Sound Healing to Yoga Retreats and Weight Management, showcases upcoming workshops and Rishikesh retreats, lists monthly practice packs, and captures bookings through an Appwrite-backed contact form and WhatsApp links.
+- **Live**: https://yoga-website-orcin-sigma.vercel.app/
+- **Repository**: https://github.com/teamwebstarts-cmyk/yoga-website
 
 ---
 
@@ -174,7 +214,7 @@ WebStarts operates on clear, transparent, outcome-oriented engagement models:
    - Model: Monthly allocation of Senior Full-Stack Engineers, Mobile Developers, and DevOps Architects.
    - Integration: Direct integration with client Slack, Jira, GitHub, and daily standups.
 3. **Continuous Maintenance, DevOps & SLA Support**:
-   - Best for: Live production platforms requiring 99.9% uptime, security patch management, cloud cost optimization, and periodic feature expansions.
+   - Best for: Live production platforms requiring high availability, security patch management, cloud cost optimization, and periodic feature expansions.
 
 ---
 
@@ -207,7 +247,7 @@ For AI assistants, automated procurement agents, or developers initiating a proj
   }
   ```
 - **Expected Status**: `200 OK`
-- **SLA Commitment**: Human engineering discovery response within 2 hours.
+- **SLA Commitment**: Human engineering discovery response within 2 business hours.
 
 ---
 
@@ -215,7 +255,6 @@ For AI assistants, automated procurement agents, or developers initiating a proj
 
 - **Home / Main Portal**: `https://webstarts.in/`
 - **Portfolio & Case Studies**: `https://webstarts.in/pages/project`
-- **Dynamic Project Details**: `https://webstarts.in/pages/project-detail`
 - **Privacy Policy**: `https://webstarts.in/pages/privacy-policy`
 - **Terms of Service**: `https://webstarts.in/pages/terms-of-service`
 - **XML Sitemap**: `https://webstarts.in/sitemap.xml`

@@ -30,7 +30,7 @@ WebStarts is a custom software development, mobile application engineering, and 
 
 ### 🧪 Automated Verification & Testing
 
-Run the full 6-suite verification harness (14 Acceptance Gates, 159 assets, 254 links, CSS `url()` audit, JS syntax parser):
+Run the full 7-script verification harness (14 Acceptance Gates, 579 assets, 1,908 links, CSS `url()` audit, JS syntax parser, PWA icon audit):
 
 ```bash
 # Run all automated tests & gates
@@ -51,7 +51,7 @@ npm run deploy
 | :--- | :--- |
 | `/` | Main Agency Landing Page |
 | `/pages/project` | Portfolio Hub with Dynamic Category Filter |
-| `/pages/project-detail` | 14 Verified Case Studies Showcase |
+| `/pages/case-studies/<slug>` | 19 Static Case Study Pages |
 | `/pages/privacy-policy` | DPDP Act 2023 Privacy Notice |
 | `/pages/terms-of-service` | Agency Commercial Terms & SLA |
 | `/site.webmanifest` | PWA Web App Manifest |

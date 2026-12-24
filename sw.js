@@ -3,12 +3,18 @@
  * HTML navigations use stale-while-revalidate so repeat loads are instant
  * while fresh deploys propagate in the background.
  */
-const CACHE_NAME = 'ws-static-v3';
-const HTML_CACHE = 'ws-html-v3';
+const CACHE_NAME = 'ws-static-v4';
+const HTML_CACHE = 'ws-html-v4';
 const VERSIONED_PREFIXES = ['/downloaded_assets/', '/downloaded_images/', '/css/', '/fonts/'];
+const CORE_PAGES = ['/', '/index.html', '/blog', '/pages/project', '/pages/privacy-policy', '/pages/terms-of-service'];
 
-self.addEventListener('install', () => {
-  self.skipWaiting();
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(HTML_CACHE)
+      .then((cache) => Promise.allSettled(CORE_PAGES.map((url) => cache.add(url))))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -54,5 +60,10 @@ self.addEventListener('fetch', (event) => {
   event.waitUntil(network.then(async result => {
     if (result?.copy) await (await cache).put(req, result.copy);
   }).catch(() => {}));
-  event.respondWith(cached.then(hit => hit || network.then(result => result.response)));
+  event.respondWith(
+    cached.then(hit => hit || network.then(result => result.response))
+      .catch(() => navigation
+        ? caches.match('/index.html').then(hit => hit || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } }))
+        : new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } }))
+  );
 });
