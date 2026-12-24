@@ -1,0 +1,366 @@
+/* ==========================================================================
+   WebStarts Blog — structured article data (single source of truth)
+   --------------------------------------------------------------------------
+   Article metadata lives here. The article body HTML lives in
+   content/blog/<slug>.html (one file per article) and is read by
+   scripts/build-blog-pages.mjs to generate the public pages:
+     - blog.html               (listing)
+     - blog/<slug>.html        (individual article)
+
+   Each article object:
+     id, slug, title, seoTitle, metaDescription, category, categoryKey,
+     primaryKeyword, secondaryKeywords[], searchIntent, excerpt,
+     featuredImage, imageAlt, author, publishedAt, updatedAt,
+     readingTime, featured, contentFile, relatedArticles[]
+
+   To add a new article:
+   1. Create content/blog/<slug>.html with the article body.
+   2. Append an object to WS_BLOG_ARTICLES below (set featured: true to pin it
+      to the listing's featured slot — only one article should be featured).
+   3. Add its slug to relatedArticles of closely related posts.
+   4. Add the URL to sitemap.xml and run:
+      node scripts/build-blog-pages.mjs
+
+   NOTE: No search volumes, difficulty scores, rankings, testimonials, client
+   names or official WebStarts prices are invented here. Pricing guidance is
+   written as market factors and clearly labelled estimates only.
+   ========================================================================== */
+(function (global) {
+    'use strict';
+
+    var WS_BLOG_CATEGORIES = [
+        { key: 'all', label: 'All Articles', icon: 'ph-squares-four' },
+        { key: 'web-development', label: 'Web Development', icon: 'ph-code' },
+        { key: 'digital-marketing', label: 'Digital Marketing', icon: 'ph-chart-line-up' },
+        { key: 'seo', label: 'SEO', icon: 'ph-magnifying-glass' },
+        { key: 'technology', label: 'Technology', icon: 'ph-cpu' },
+        { key: 'business-growth', label: 'Business Growth', icon: 'ph-trend-up' }
+    ];
+
+    var WS_BLOG_ARTICLES = [
+        {
+            id: 'website-vs-web-application',
+            slug: 'website-vs-web-application',
+            title: 'Website vs Web Application: What Does Your Business Actually Need?',
+            seoTitle: 'Website vs Web Application: Key Differences | WebStarts',
+            metaDescription: 'Understand the difference between a website and a web application, explore examples, features, costs, and how to choose the right solution for your business.',
+            category: 'Web Development',
+            categoryKey: 'web-development',
+            categories: ['web-development'],
+            primaryKeyword: 'website vs web application',
+            secondaryKeywords: [
+                'difference between website and web application',
+                'web application examples',
+                'business website vs web app',
+                'when to build a web application'
+            ],
+            searchIntent: 'Informational / comparison',
+            excerpt: 'A website presents information, while a web application lets users perform tasks and interact with data. Here is how to tell which one your business needs.',
+            featuredImage: 'downloaded_images/grid_website.png',
+            imageAlt: 'Comparison between a business website and an interactive web application dashboard',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-22',
+            updatedAt: '2026-12-22',
+            readingTime: 9,
+            featured: true,
+            contentFile: 'content/blog/website-vs-web-application.html',
+            relatedArticles: ['website-development-cost-india', 'custom-software-vs-off-the-shelf', 'saas-product-development-guide']
+            ,
+            faqs: [
+                { q: 'Is a web application the same as a website?', a: 'No. A website is mainly for sharing information, while a web application is built for interaction and tasks such as logging in, booking or managing data. Many businesses use both together.' },
+                { q: 'Can a website be converted into a web application?', a: 'In many cases the content and brand from an existing website can be reused, but the interactive features need new backend logic, a database and secure user accounts. It is usually a new build rather than a simple switch.' },
+                { q: 'Do web applications require a database?', a: 'Most do, because they store user accounts, records, orders or content. Simple interactive tools can sometimes work with lightweight storage, but a database is standard for anything that needs persistent data.' },
+                { q: 'Can a web application work on mobile devices?', a: 'Yes. A responsive web application works in mobile browsers. If you need offline access, push notifications or app-store distribution, a dedicated mobile app may make more sense.' }
+            ]
+        },
+        {
+            id: 'website-development-cost-india',
+            slug: 'website-development-cost-india',
+            title: 'Website Development Cost in India (2026): A Complete Business Guide',
+            seoTitle: 'Website Development Cost in India (2026) | WebStarts',
+            metaDescription: 'A practical guide to website development cost in India for 2026, covering the factors that shape pricing for business websites, custom builds and e-commerce stores.',
+            category: 'Web Development',
+            categoryKey: 'web-development',
+            categories: ['web-development', 'business-growth'],
+            primaryKeyword: 'website development cost in India',
+            secondaryKeywords: [
+                'website design cost in India',
+                'business website development cost',
+                'ecommerce website cost',
+                'custom website development cost',
+                'website development pricing factors'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'What actually determines website development cost in India? This guide breaks down pricing factors for business sites, custom builds and online stores without making up fake quotes.',
+            featuredImage: 'downloaded_images/webstart_mockup.png',
+            imageAlt: 'WebStarts website mockup showing a modern business homepage design',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-18',
+            updatedAt: '2026-12-18',
+            readingTime: 10,
+            featured: false,
+            contentFile: 'content/blog/website-development-cost-india.html',
+            relatedArticles: ['website-vs-web-application', 'ecommerce-website-development-guide', 'ui-ux-design-principles']
+            ,
+            faqs: [
+                { q: 'How much does a basic business website cost in India?', a: 'A basic business website is usually the lowest-cost option, but the exact figure depends on the number of pages, design customisation and features. Ask for a written scope so you can compare quotes fairly.' },
+                { q: 'Why is a custom website more expensive than a template?', a: 'A custom website is designed and built around your specific brand, content and workflow. That extra design and development time is what increases the cost compared with reusing a ready-made template.' },
+                { q: 'What ongoing costs should I budget for?', a: 'Plan for domain renewal, hosting, security and software updates, backups and occasional content changes. Some teams also offer maintenance retainers for regular improvements.' },
+                { q: 'Does website cost include SEO?', a: 'Basic technical SEO is often included, such as titles, meta descriptions, clean URLs and mobile responsiveness. Full content SEO, keyword research and ongoing SEO campaigns are usually separate services.' }
+            ]
+        },
+        {
+            id: 'custom-software-vs-off-the-shelf',
+            slug: 'custom-software-vs-off-the-shelf',
+            title: 'Custom Software vs Off-the-Shelf Software: Which Is Right for Your Business?',
+            seoTitle: 'Custom Software vs Off-the-Shelf Software | WebStarts',
+            metaDescription: 'Compare custom software vs off-the-shelf software on cost, flexibility, scalability and maintenance to decide which option suits your business.',
+            category: 'Technology',
+            categoryKey: 'technology',
+            categories: ['technology', 'business-growth'],
+            primaryKeyword: 'custom software vs off-the-shelf software',
+            secondaryKeywords: [
+                'custom business software',
+                'bespoke software solutions',
+                'ready-made software vs custom software',
+                'benefits of custom software'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'Ready-made tools are faster and cheaper upfront, while custom software fits your workflow exactly. Here is how to weigh the trade-offs for your business.',
+            featuredImage: 'downloaded_images/web_dev_clean_ui.png',
+            imageAlt: 'Developer workspace comparing custom software code with a ready-made software interface',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-16',
+            updatedAt: '2026-12-16',
+            readingTime: 10,
+            featured: false,
+            contentFile: 'content/blog/custom-software-vs-off-the-shelf.html',
+            relatedArticles: ['website-vs-web-application', 'saas-product-development-guide', 'ai-automation-small-businesses']
+            ,
+            faqs: [
+                { q: 'Is custom software more expensive than off-the-shelf?', a: 'The upfront cost is usually higher because it is built specifically for you. However, off-the-shelf software carries recurring per-user fees, and custom software can be more cost-effective over time if it replaces several tools or avoids costly workarounds.' },
+                { q: 'How long does it take to build custom software?', a: 'Timeline depends on scope. A focused internal tool can be ready in a few weeks, while a larger platform takes several months. A phased approach is common so you get value early.' },
+                { q: 'Can custom software integrate with my existing tools?', a: 'Yes. A key advantage of custom software is that it can connect with the systems you already use through APIs, database sync or file exchange.' },
+                { q: 'Who maintains custom software after launch?', a: 'Either your in-house team or your development partner. Plan for maintenance, security updates, backups and a support agreement before launch.' }
+            ]
+        },
+        {
+            id: 'ai-automation-small-businesses',
+            slug: 'ai-automation-small-businesses',
+            title: 'How AI Automation Can Help Small Businesses Save Time and Grow',
+            seoTitle: 'AI Automation for Small Businesses | WebStarts',
+            metaDescription: 'Learn how AI automation for small businesses reduces repetitive work, improves customer response and frees teams to focus on growth.',
+            category: 'Technology',
+            categoryKey: 'technology',
+            categories: ['technology', 'business-growth'],
+            primaryKeyword: 'AI automation for small businesses',
+            secondaryKeywords: [
+                'business process automation',
+                'AI chatbot for small business',
+                'AI tools for business operations',
+                'workflow automation for businesses'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'From answering customer questions to automating follow-ups, AI automation can give small teams the leverage of a much larger operation.',
+            featuredImage: 'downloaded_images/grid_ai_automation.png',
+            imageAlt: 'AI workflow automation dashboard on a laptop showing connected business processes',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-12',
+            updatedAt: '2026-12-12',
+            readingTime: 9,
+            featured: false,
+            contentFile: 'content/blog/ai-automation-small-businesses.html',
+            relatedArticles: ['custom-software-vs-off-the-shelf', 'saas-product-development-guide', 'ui-ux-design-principles']
+            ,
+            faqs: [
+                { q: 'Do I need technical skills to use AI automation?', a: 'No. Most businesses adopt AI automation through tools built or configured by a developer. You describe the workflow and the outcomes you want; the technical setup happens behind the scenes.' },
+                { q: 'Are AI chatbots expensive for small businesses?', a: 'Costs vary with scope. A focused chatbot that answers common questions costs far less than a full custom platform. Start with a limited use case and expand based on results.' },
+                { q: 'Is it safe to automate customer communication?', a: 'Yes, when done thoughtfully. Keep a human review step for sensitive matters, be transparent about automated messages and protect customer data in line with privacy rules.' },
+                { q: 'Which process should we automate first?', a: 'Choose a task that is repetitive, rule-based and time-consuming, such as appointment reminders or FAQ responses. Low-risk, frequent tasks usually give the quickest and clearest return.' }
+            ]
+        },
+        {
+            id: 'mobile-app-development-cost-india',
+            slug: 'mobile-app-development-cost-india',
+            title: 'Mobile App Development Cost in India: Features, Factors and Planning',
+            seoTitle: 'Mobile App Development Cost in India | WebStarts',
+            metaDescription: 'Understand mobile app development cost in India by exploring the features, platforms and planning choices that shape app development budgets.',
+            category: 'Technology',
+            categoryKey: 'technology',
+            categories: ['technology'],
+            primaryKeyword: 'mobile app development cost in India',
+            secondaryKeywords: [
+                'Android app development cost',
+                'iOS app development cost',
+                'mobile application development pricing',
+                'cross-platform app development'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'App cost depends on features, platforms and design depth. Here is a practical look at what drives mobile app development cost in India.',
+            featuredImage: 'downloaded_images/grid_mobile.png',
+            imageAlt: 'Mobile app interface displayed on a smartphone showing a project dashboard',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-10',
+            updatedAt: '2026-12-10',
+            readingTime: 10,
+            featured: false,
+            contentFile: 'content/blog/mobile-app-development-cost-india.html',
+            relatedArticles: ['custom-software-vs-off-the-shelf', 'saas-product-development-guide', 'website-vs-web-application']
+            ,
+            faqs: [
+                { q: 'How much does it cost to develop a simple mobile app in India?', a: 'A simple app with a few core features is at the lower end of the market range. Exact cost depends on platforms, features and design. Request a scoped estimate so you can compare options.' },
+                { q: 'Should I build for Android first or both platforms?', a: 'If your audience is mainly on Android, launching there first can be a sensible, cost-conscious step. For businesses targeting a broader audience, cross-platform development lets you cover both stores with one codebase.' },
+                { q: 'How long does mobile app development take?', a: 'A focused first version can take a few weeks to a few months depending on complexity. Features, backend work and testing all influence the timeline.' },
+                { q: 'What happens after the app is launched?', a: 'Apps need ongoing updates for new OS versions, bug fixes, security patches and feature improvements. Plan for a maintenance budget from the start.' }
+            ]
+        },
+        {
+            id: 'ecommerce-website-development-guide',
+            slug: 'ecommerce-website-development-guide',
+            title: 'E-commerce Website Development: Essential Features Every Online Store Needs',
+            seoTitle: 'E-commerce Website Development Guide | WebStarts',
+            metaDescription: 'Discover the essential features for e-commerce website development in India, from product management and payments to security and SEO.',
+            category: 'Web Development',
+            categoryKey: 'web-development',
+            categories: ['web-development', 'digital-marketing', 'seo'],
+            primaryKeyword: 'ecommerce website development in India',
+            secondaryKeywords: [
+                'ecommerce website development',
+                'online store development',
+                'ecommerce website features',
+                'payment gateway integration',
+                'ecommerce website design'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'A successful online store needs more than a product list. Here are the essential features every e-commerce website should have for launch.',
+            featuredImage: 'downloaded_images/grid_ecommerce.png',
+            imageAlt: 'Online store analytics dashboard showing sales trends and product performance',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-08',
+            updatedAt: '2026-12-08',
+            readingTime: 10,
+            featured: false,
+            contentFile: 'content/blog/ecommerce-website-development-guide.html',
+            relatedArticles: ['website-development-cost-india', 'ui-ux-design-principles', 'website-vs-web-application']
+            ,
+            faqs: [
+                { q: 'What features does every online store need?', a: 'At minimum: product pages, cart and checkout, secure payment integration, inventory and order management, mobile responsiveness and basic SEO. Shipping notifications and search filters greatly improve the experience.' },
+                { q: 'Which payment gateways are popular in India?', a: 'Popular options support UPI, cards, net banking and wallets. The right choice depends on your business needs, transaction fees and settlement terms.' },
+                { q: 'Should I use Shopify or build a custom store?', a: 'Shopify is fast to launch for standard store needs. A custom build makes sense when you have unique workflows, a complex catalogue or specific integrations that managed platforms handle poorly.' },
+                { q: 'How do I make my store mobile-friendly?', a: 'Use responsive design, optimise images, keep checkout simple and test on real phones. Most customers will shop from mobile devices, so mobile performance should be a priority.' }
+            ]
+        },
+        {
+            id: 'saas-product-development-guide',
+            slug: 'saas-product-development-guide',
+            title: 'SaaS Product Development: From Idea to a Scalable MVP',
+            seoTitle: 'SaaS Product Development: Idea to Scalable MVP | WebStarts',
+            metaDescription: 'A practical guide to SaaS product development, including how to define an MVP, choose architecture and plan for scale.',
+            category: 'Business Growth',
+            categoryKey: 'business-growth',
+            categories: ['business-growth', 'technology'],
+            primaryKeyword: 'SaaS product development',
+            secondaryKeywords: [
+                'SaaS MVP development',
+                'SaaS application development',
+                'SaaS product development process',
+                'scalable SaaS architecture'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'From validating the idea to launching a scalable MVP, this guide explains the SaaS product development journey in practical steps.',
+            featuredImage: 'downloaded_images/saas_product_clean_ui.png',
+            imageAlt: 'Analytics dashboard for a SaaS product showing revenue, active users and growth metrics',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-05',
+            updatedAt: '2026-12-05',
+            readingTime: 11,
+            featured: false,
+            contentFile: 'content/blog/saas-product-development-guide.html',
+            relatedArticles: ['custom-software-vs-off-the-shelf', 'website-vs-web-application', 'ai-automation-small-businesses']
+            ,
+            faqs: [
+                { q: 'What is an MVP in SaaS?', a: 'An MVP is the smallest version of your product that solves the core problem for early users. It focuses on one main workflow and avoids features that do not help validate the idea.' },
+                { q: 'How long does it take to build a SaaS MVP?', a: 'Timeline depends on scope. A focused MVP can be ready in a few weeks to a few months. Building a smaller first version helps you launch sooner and learn faster.' },
+                { q: 'Do I need a technical co-founder to build SaaS?', a: 'Not necessarily. Many founders work with a development partner for early versions while handling product and business decisions themselves.' },
+                { q: 'What makes a SaaS architecture scalable?', a: 'Multi-tenancy, secure authentication, well-structured databases, clean APIs, cloud hosting and subscription billing form a solid foundation that can grow with usage.' }
+            ]
+        },
+        {
+            id: 'ui-ux-design-principles',
+            slug: 'ui-ux-design-principles',
+            title: '10 UI/UX Design Principles for a Better Website Experience',
+            seoTitle: '10 UI/UX Design Principles for Better Websites | WebStarts',
+            metaDescription: 'Improve your website with these 10 UI/UX design principles covering usability, accessibility, clarity, responsive design and user experience.',
+            category: 'Web Development',
+            categoryKey: 'web-development',
+            categories: ['web-development', 'digital-marketing'],
+            primaryKeyword: 'UI UX design principles',
+            secondaryKeywords: [
+                'user experience design',
+                'website usability',
+                'UI design best practices',
+                'responsive website design',
+                'website user experience'
+            ],
+            searchIntent: 'Informational',
+            excerpt: 'Good design is not just how a website looks. These ten UI/UX design principles help you build experiences that feel clear, useful and trustworthy.',
+            featuredImage: 'downloaded_images/grid_uiux.png',
+            imageAlt: 'Designer sketching website wireframes alongside a tablet showing a UI layout',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-02',
+            updatedAt: '2026-12-02',
+            readingTime: 10,
+            featured: false,
+            contentFile: 'content/blog/ui-ux-design-principles.html',
+            relatedArticles: ['website-vs-web-application', 'website-development-cost-india', 'ecommerce-website-development-guide']
+            ,
+            faqs: [
+                { q: 'What is the difference between UI and UX?', a: 'User interface (UI) design focuses on the visual and interactive elements of a product, while user experience (UX) design focuses on how people feel and how easily they can complete tasks across the whole experience.' },
+                { q: 'How can I test website usability?', a: 'Ask a small group of real users to complete common tasks on your website while you observe. Look for confusion, hesitation and errors, then fix the biggest issues first.' },
+                { q: 'Why is responsive website design important?', a: 'Most visitors use mobile devices, and a responsive layout ensures the site is readable and usable on any screen. It also supports better search visibility.' },
+                { q: 'How many design principles should I apply at once?', a: 'Start with the ones that fix the most obvious problems: clarity, navigation, readability and mobile responsiveness. Improve the rest gradually through testing.' }
+            ]
+        }
+    ];
+
+    function findArticleBySlug(slug) {
+        if (!slug) return null;
+        for (var i = 0; i < WS_BLOG_ARTICLES.length; i++) {
+            if (WS_BLOG_ARTICLES[i].slug === slug) return WS_BLOG_ARTICLES[i];
+        }
+        return null;
+    }
+
+    function findFeatured() {
+        for (var i = 0; i < WS_BLOG_ARTICLES.length; i++) {
+            if (WS_BLOG_ARTICLES[i].featured) return WS_BLOG_ARTICLES[i];
+        }
+        return WS_BLOG_ARTICLES[0];
+    }
+
+    function getCategory(key) {
+        for (var i = 0; i < WS_BLOG_CATEGORIES.length; i++) {
+            if (WS_BLOG_CATEGORIES[i].key === key) return WS_BLOG_CATEGORIES[i];
+        }
+        return WS_BLOG_CATEGORIES[0];
+    }
+
+    function categoryCount(key) {
+        if (key === 'all') return WS_BLOG_ARTICLES.length;
+        var count = 0;
+        for (var i = 0; i < WS_BLOG_ARTICLES.length; i++) {
+            var cats = WS_BLOG_ARTICLES[i].categories || [WS_BLOG_ARTICLES[i].categoryKey];
+            if (cats.indexOf(key) !== -1) count++;
+        }
+        return count;
+    }
+
+    global.WS_BLOG = {
+        categories: WS_BLOG_CATEGORIES,
+        articles: WS_BLOG_ARTICLES,
+        findBySlug: findArticleBySlug,
+        findFeatured: findFeatured,
+        getCategory: getCategory,
+        categoryCount: categoryCount
+    };
+})(typeof window !== 'undefined' ? window : this);
