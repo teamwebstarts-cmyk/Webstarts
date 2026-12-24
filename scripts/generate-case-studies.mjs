@@ -34,16 +34,46 @@ const { WS_ORDER, WS_PROJECTS } = sandbox;
 console.log('projects:', WS_ORDER.length);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const cleanAsset = (p) => String(p).split('?')[0].split('#')[0];
 const asset = (p) => p.replace(/^(\.\.\/)+/, '../../'); // ../downloaded_images/... -> ../../downloaded_images/...
-const absUrl = (p) => 'https://webstarts.in/' + asset(p).replace(/^(\.\.\/)+/, '');
+const absUrl = (p) => 'https://webstarts.in/' + asset(cleanAsset(p)).replace(/^(\.\.\/)+/, '');
 const eol = '\n';
 
-// dims for width/height on hero + thumbs
-let dims = {};
-try { dims = JSON.parse(fs.readFileSync('C:/Users/lenovo/.gemini/antigravity/brain/c6013dd4-7429-4871-9a27-943b9a9f2461/scratch/image-dims.json', 'utf8')); } catch { }
+// dims for width/height on hero + thumbs, read from the repo images
 const dimsByBase = {};
-for (const [k, v] of Object.entries(dims)) { dimsByBase[k] = v; dimsByBase[path.basename(v.file)] = v; }
-const dimOf = (p) => dimsByBase[path.basename(p)] || null;
+let sharp = null;
+try { sharp = (await import('sharp')).default; } catch { }
+if (sharp) {
+  const imagePaths = new Map();
+  for (const key of WS_ORDER) {
+    const p = WS_PROJECTS[key];
+    for (const rel of [p.hero, ...(p.thumbs || [])]) {
+      if (!rel) continue;
+      const clean = cleanAsset(rel);
+      imagePaths.set(path.basename(clean), path.resolve(ROOT, 'pages', clean));
+    }
+  }
+  for (const [base, abs] of imagePaths) {
+    try {
+      const meta = await sharp(abs).metadata();
+      if (meta.width && meta.height) dimsByBase[base] = { w: meta.width, h: meta.height };
+    } catch { }
+  }
+}
+const dimOf = (p) => dimsByBase[path.basename(cleanAsset(p))] || null;
+
+function metaDescription(p) {
+  const subtitle = String(p.subtitle || '').trim().replace(/[.]+$/, '');
+  const overview = String(p.overview || '').trim();
+  const full = `${subtitle}. ${overview}`.replace(/\s+/g, ' ');
+  if (full.length <= 160) return full;
+  const firstSentence = overview.match(/^.*?[.!?](?=\s|$)/);
+  if (firstSentence) {
+    const candidate = `${subtitle}. ${firstSentence[0]}`.replace(/\s+/g, ' ');
+    if (candidate.length <= 160) return candidate;
+  }
+  return `${subtitle} — WebStarts case study.`;
+}
 
 function heroImg(p, eager) {
   const src = asset(p.hero);
@@ -70,7 +100,7 @@ function linksHtml(p) {
   if (p.live) {
     const isPlay = p.live.includes('play.google.com');
     const label = p.liveLabel || (isPlay ? 'View on Play Store' : 'Live Site');
-    const icon = isPlay ? 'fab fa-google-play' : 'ph ph-arrow-square-out';
+    const icon = isPlay ? 'ph ph-google-play-logo' : 'ph ph-arrow-square-out';
     out.push(`<a href="${esc(p.live)}" target="_blank" rel="noopener" class="ws-detail-cta ws-detail-cta-ghost"><i class="${icon}"></i> ${esc(label)} <span class="arrow">&rarr;</span></a>`);
   }
   return out.join(eol + '                    ');
@@ -93,7 +123,7 @@ const HEADER = (p, key) => `<!doctype html>
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="${esc(p.subtitle)} ${esc(p.overview).slice(0, 155 - p.subtitle.length - 1)}." />
+	<meta name="description" content="${esc(metaDescription(p))}" />
 	<meta name="keywords" content="${esc(p.name)} case study, ${esc(p.category)}, ${esc(p.stack)}, WebStarts case study, custom software Indore" />
 	<meta name="geo.region" content="IN-MP" />
 	<meta name="geo.placename" content="Indore" />
@@ -160,7 +190,6 @@ const HEADER = (p, key) => `<!doctype html>
 
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Tomorrow:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" id="webstarts-bundle-css" href="../../downloaded_assets/css/bundle-subpage.min.css" media="all" />
-	<script id="jquery-core-js" src="../../downloaded_assets/js/jquery.min.js" defer></script>
 	<meta name="generator" content="WebStarts Static Site" />
 	<link rel="canonical" href="https://webstarts.in/pages/case-studies/${key}" />
 <script defer src="../../downloaded_assets/js/navigation.js"></script></head>
@@ -176,7 +205,7 @@ const HEADER = (p, key) => `<!doctype html>
         <div class="ag-header-1-wrap">
             <div class="ag-header-1-main">
                 <div class="ag-header-1-logo">
-                    <a href="../../index.html"><img class="logo_site-size" src="../../downloaded_images/optimised/webstarts-logo.webp" alt="WebStarts logo" width="600" height="200" decoding="async" loading="eager"></a>
+                    <a href="../../index.html"><img class="logo_site-size" src="../../downloaded_images/optimised/webstarts-logo-header.webp" alt="WebStarts logo" width="320" height="107" decoding="async" loading="eager"></a>
                 </div>
                 <button type="button" aria-label="Toggle Navigation Menu" class="ag-offcanvas-btn-1 offcanvas_toggle">
                     <i class="ph ph-list"></i><i class="ph ph-x"></i>
@@ -193,6 +222,7 @@ const HEADER = (p, key) => `<!doctype html>
                         <li class="menu-item"><a href="../../index.html#about">About Us</a></li>
                         <li class="menu-item"><a href="../../index.html#services">Services</a></li>
                         <li class="menu-item current-menu-item"><a href="../project.html">Portfolio</a></li>
+                        <li class="menu-item"><a href="../../blog.html">Blog</a></li>
                         <li class="menu-item"><a href="../../index.html#contact">Contact Us</a></li>
                     </ul>
                 </nav>
@@ -313,6 +343,7 @@ const FOOTER = `
                         <li><a href="../../index.html#about">About Us</a></li>
                         <li><a href="../../index.html#services">Services</a></li>
                         <li><a href="../project.html">Our Portfolio</a></li>
+                        <li><a href="../../blog.html">Blog</a></li>
                         <li><a href="../../index.html#team">Our Team</a></li>
                         <li><a href="../../index.html#contact">Contact Us</a></li>
                     </ul>
@@ -392,16 +423,32 @@ const FOOTER = `
 </footer>
 </div>
 
-<script id="bootstrap-bundle-js" src="../../downloaded_assets/js/bootstrap.bundle.min.js" defer></script>
-<script id="SplitText-js" src="../../downloaded_assets/js/SplitText.min.js" defer></script>
-<script id="MotionPathPlugin-js" src="../../downloaded_assets/js/MotionPathPlugin.min.js" defer></script>
-<script id="gsap-js" src="../../downloaded_assets/js/gsap.min.js" defer></script>
-<script id="CustomEase-js" src="../../downloaded_assets/js/CustomEase.min.js" defer></script>
-<script id="lenis-js" src="../../downloaded_assets/js/lenis.min.js" defer></script>
-<script id="ScrollTrigger-js" src="../../downloaded_assets/js/ScrollTrigger.min.js" defer></script>
-<script id="wow-js" src="../../downloaded_assets/js/wow.js" defer></script>
-<script id="main-common-js" src="../../downloaded_assets/js/main-common.js" defer></script>
-<script id="script-js" src="../../downloaded_assets/js/main.js" defer></script>
+<script id="ws-idle-js">
+/* All runtime JS loads on first user interaction (scroll/click/key) so first paint stays fast. */
+(function () {
+    var seq = [["jquery-core-js","../../downloaded_assets/js/jquery.min.js"],["bootstrap-bundle-js","../../downloaded_assets/js/bootstrap.bundle.min.js"],["SplitText-js","../../downloaded_assets/js/SplitText.min.js"],["MotionPathPlugin-js","../../downloaded_assets/js/MotionPathPlugin.min.js"],["gsap-js","../../downloaded_assets/js/gsap.min.js"],["CustomEase-js","../../downloaded_assets/js/CustomEase.min.js"],["lenis-js","../../downloaded_assets/js/lenis.min.js"],["wow-js","../../downloaded_assets/js/wow.js"],["ScrollTrigger-js","../../downloaded_assets/js/ScrollTrigger.min.js"],["main-common-js","../../downloaded_assets/js/main-common.js"],["script-js","../../downloaded_assets/js/main.js"]];
+    var started = false;
+    function loadAll() {
+        if (started) return;
+        started = true;
+        var i = 0;
+        (function next() {
+            if (i >= seq.length) return;
+            var el = document.createElement("script");
+            el.id = seq[i][0];
+            el.src = seq[i][1];
+            el.async = false;
+            el.onload = next;
+            el.onerror = next;
+            (document.body || document.head).appendChild(el);
+            i++;
+        })();
+    }
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+        window.addEventListener(ev, loadAll, { once: true, passive: true });
+    });
+})();
+</script>
 </body>
 
 </html>
