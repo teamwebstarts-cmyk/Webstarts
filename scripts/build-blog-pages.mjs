@@ -307,7 +307,6 @@ function footerBlock(prefix) {
 
 function scriptsBlock(prefix) {
     return `<script id="bootstrap-bundle-js" src="${prefix}downloaded_assets/js/bootstrap.bundle.min.js"></script>
-<script id="swiper-bundle-js" src="${prefix}downloaded_assets/js/swiper-bundle.min.js"></script>
 <script id="gsap-js" src="${prefix}downloaded_assets/js/gsap.min.js"></script>
 <script id="SplitText-js" src="${prefix}downloaded_assets/js/SplitText.min.js"></script>
 <script id="MotionPathPlugin-js" src="${prefix}downloaded_assets/js/MotionPathPlugin.min.js"></script>
@@ -375,13 +374,11 @@ function commonHead({ title, description, canonical, ogType, ogImage, ogImageAlt
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel='stylesheet' id='bootstrap-css' href='${prefix}downloaded_assets/css/bootstrap.min.css' media='all' />
     <link rel='stylesheet' id='aigora-main-css' href='${prefix}downloaded_assets/css/main.css' media='all' />
-    <link rel='stylesheet' id='aigora-style-css' href='${prefix}downloaded_assets/css/style.css' media='all' />
     <link rel='stylesheet' id='aigora-theme-custom-style-css' href='${prefix}downloaded_assets/css/custom-style.css' media='all' />
     <link rel="stylesheet" href="${prefix}css/ws-blog.css">
     <link rel="stylesheet" href="${prefix}style.css">
     <link rel='stylesheet' id='font-awesome-5-all-css' href='${prefix}downloaded_assets/css/all.min.css' media='all' />
     <script id="jquery-core-js" src="${prefix}downloaded_assets/js/jquery.min.js"></script>
-    <script id="jquery-migrate-js" src="${prefix}downloaded_assets/js/jquery-migrate.min.js"></script>
     <meta name="generator" content="WebStarts Static Site" />
     <link rel="canonical" href="${canonical}" />
 ${extraHead}
