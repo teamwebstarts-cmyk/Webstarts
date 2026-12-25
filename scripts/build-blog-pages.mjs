@@ -560,7 +560,7 @@ ${scriptsBlock('')}
         var query = (searchInput && searchInput.value || '').trim().toLowerCase();
         var visible = 0;
         cards.forEach(function (card) {
-            var cardCats = (card.getAttribute('data-category') || '').split(/\s+/);
+            var cardCats = (card.getAttribute('data-category') || '').split(/\\s+/);
             var catOk = activeCategory === 'all' || cardCats.indexOf(activeCategory) !== -1;
             var searchText = (card.getAttribute('data-search') || card.textContent || '').toLowerCase();
             var queryOk = !query || searchText.indexOf(query) !== -1;
