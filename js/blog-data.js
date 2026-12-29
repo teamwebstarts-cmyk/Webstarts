@@ -39,6 +39,181 @@
 
     var WS_BLOG_ARTICLES = [
         {
+            id: 'web-development-company-indore',
+            slug: 'web-development-company-indore',
+            title: 'How to Choose the Right Web Development Company in Indore',
+            seoTitle: 'How to Choose a Web Development Company in Indore | WebStarts',
+            metaDescription: 'Learn how to choose the right web development company in Indore. Compare portfolios, pricing, technical expertise, communication, support and common mistakes to avoid.',
+            category: 'Business Growth',
+            categoryKey: 'business-growth',
+            categories: ['business-growth', 'web-development'],
+            primaryKeyword: 'Web Development Company in Indore',
+            secondaryKeywords: [
+                'web development agency in Indore',
+                'website development company Indore',
+                'how to choose a web development company',
+                'web design company in Indore'
+            ],
+            searchIntent: 'Commercial investigation',
+            excerpt: 'Choosing a web development partner is a long-term decision. Here are the factors that matter, from portfolio quality and pricing to communication and after-launch support.',
+            featuredImage: 'downloaded_images/blog-web-development-company-indore.jpg',
+            imageAlt: 'Web development team reviewing a responsive website design on desktop and laptop screens',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-24',
+            updatedAt: '2026-12-24',
+            readingTime: 9,
+            featured: false,
+            contentFile: 'content/blog/web-development-company-indore.html',
+            relatedArticles: ['website-development-cost-india', 'website-maintenance-guide', 'website-vs-web-application'],
+            faqs: [
+                { q: 'How do I choose a web development company in Indore?', a: 'Review live websites in their portfolio, ask about their technical approach, compare written scopes and pricing, check how they communicate during projects and confirm what support they offer after launch.' },
+                { q: 'Should I choose a local Indore agency or a remote team?', a: 'Both can deliver good work. A local team makes in-person meetings easier and understands the local market, but judge every partner on portfolio, process, communication and support rather than location alone.' },
+                { q: 'What should a web development proposal include?', a: 'A clear scope covering pages, features, design revisions, content, testing, launch, training and ongoing maintenance, along with a timeline and payment schedule.' },
+                { q: 'How much does a website cost in Indore?', a: 'Cost depends on scope, design depth, features and support. Ask for a written breakdown of deliverables rather than comparing only the total price.' },
+                { q: 'Who should own the domain, hosting and code?', a: 'Your business should own the domain, hosting accounts and website code. Make sure this is agreed in writing before the project starts.' }
+            ]
+        },
+        {
+            id: 'website-maintenance-guide',
+            slug: 'website-maintenance-guide',
+            title: 'Website Maintenance: A Complete Guide for Businesses',
+            seoTitle: 'Website Maintenance Services: A Complete Business Guide | WebStarts',
+            metaDescription: 'Understand website maintenance services, including updates, security, backups, performance optimisation, bug fixing and why businesses need ongoing website support.',
+            category: 'Technology',
+            categoryKey: 'technology',
+            categories: ['technology', 'business-growth'],
+            primaryKeyword: 'Website Maintenance Services',
+            secondaryKeywords: [
+                'website maintenance guide',
+                'website support services',
+                'website security updates',
+                'website backup and maintenance'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'A website needs regular care to stay secure, fast and accurate. This guide explains what website maintenance services cover and how to choose the right support plan.',
+            featuredImage: 'downloaded_images/blog-website-maintenance.jpg',
+            imageAlt: 'Website maintenance dashboard showing security shield, performance monitoring and code updates',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-23',
+            updatedAt: '2026-12-23',
+            readingTime: 9,
+            featured: false,
+            contentFile: 'content/blog/website-maintenance-guide.html',
+            relatedArticles: ['web-development-company-indore', 'website-development-cost-india', 'local-seo-small-businesses'],
+            faqs: [
+                { q: 'What do website maintenance services include?', a: 'Typical services include software and plugin updates, security monitoring, backups, performance optimisation, bug fixes, content updates, SEO health checks and monthly reporting.' },
+                { q: 'How often should a website be maintained?', a: 'Most sites benefit from daily backups and monitoring, weekly updates, and monthly reviews. Online stores and custom applications usually need more frequent attention than a simple brochure website.' },
+                { q: 'Is website maintenance really necessary?', a: 'Yes. Software becomes outdated, security threats change and browsers update constantly. Regular maintenance prevents small issues from turning into costly downtime or security problems.' },
+                { q: 'Can I maintain my website myself?', a: 'You can if you have the technical skills and time. For most businesses, a professional plan is more reliable and frees up time for core work.' },
+                { q: 'What should I check before signing a maintenance plan?', a: 'Confirm what is included, how backups are stored, how security issues are handled, response times, reporting and who owns the domain, hosting and admin accounts.' }
+            ]
+        },
+        {
+            id: 'ecommerce-website-cost-india',
+            slug: 'ecommerce-website-cost-india',
+            title: 'How Much Does an E-commerce Website Cost in India?',
+            seoTitle: 'E-commerce Website Cost in India: Complete Budget Guide | WebStarts',
+            metaDescription: 'Understand e-commerce website cost in India, including design, development, payment gateway integration, hosting, security, maintenance and the factors that affect your budget.',
+            category: 'Web Development',
+            categoryKey: 'web-development',
+            categories: ['web-development', 'business-growth'],
+            primaryKeyword: 'E-commerce Website Cost in India',
+            secondaryKeywords: [
+                'ecommerce website development cost',
+                'online store development cost',
+                'ecommerce website cost',
+                'payment gateway integration cost'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'What determines the cost of an online store in India? This guide breaks down store types, key cost areas and the factors that shape your e-commerce budget.',
+            featuredImage: 'downloaded_images/blog-ecommerce-website-cost-india.jpg',
+            imageAlt: 'Online pharmacy e-commerce storefront displayed on a laptop showing products, categories and checkout options',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-21',
+            updatedAt: '2026-12-21',
+            readingTime: 10,
+            featured: false,
+            contentFile: 'content/blog/ecommerce-website-cost-india.html',
+            relatedArticles: ['ecommerce-website-development-guide', 'website-development-cost-india', 'website-maintenance-guide'],
+            faqs: [
+                { q: 'How much does an e-commerce website cost in India?', a: 'Cost depends on the type of store, number of products, custom features, integrations and ongoing support. Ask for a written scope that separates launch costs from running costs.' },
+                { q: 'What are the main types of e-commerce websites?', a: 'Common types include small catalogue stores, multi-category retail stores, B2B or wholesale stores, subscription or D2C brand stores and multi-vendor marketplaces. Each has different requirements and effort.' },
+                { q: 'Should I use Shopify or build a custom store?', a: 'Managed platforms like Shopify are faster and cheaper to launch for standard retail needs. A custom store makes sense when you have unique workflows, complex catalogues or deep integrations.' },
+                { q: 'What ongoing costs should I budget for?', a: 'Plan for hosting or platform subscriptions, payment gateway transaction fees, maintenance, app extensions and marketing. These are separate from the one-time build cost.' },
+                { q: 'How can I reduce e-commerce development cost?', a: 'Launch with a focused product range, use proven payment and shipping integrations, start with a clean design system and phase advanced features such as loyalty programs.' }
+            ]
+        },
+        {
+            id: 'mvp-development-for-startups',
+            slug: 'mvp-development-for-startups',
+            title: 'Why Every Startup Needs an MVP Before Building a Full Product',
+            seoTitle: 'MVP Development for Startups: Why It Matters | WebStarts',
+            metaDescription: 'Learn why MVP development for startups reduces risk and validates demand. Explore MVP stages, benefits, cost considerations and how to scale from MVP to full product.',
+            category: 'Technology',
+            categoryKey: 'technology',
+            categories: ['technology', 'business-growth'],
+            primaryKeyword: 'MVP Development for Startups',
+            secondaryKeywords: [
+                'minimum viable product',
+                'MVP development process',
+                'startup MVP cost',
+                'how to validate a startup idea'
+            ],
+            searchIntent: 'Informational / commercial investigation',
+            excerpt: 'Building a full product before testing the idea is expensive. Here is how an MVP helps startups validate demand, learn faster and spend wisely.',
+            featuredImage: 'downloaded_images/blog-mvp-development-startups.jpg',
+            imageAlt: 'Startup product team collaborating around analytics dashboards and mobile app screens',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-20',
+            updatedAt: '2026-12-20',
+            readingTime: 9,
+            featured: false,
+            contentFile: 'content/blog/mvp-development-for-startups.html',
+            relatedArticles: ['saas-product-development-guide', 'website-vs-web-application', 'custom-software-vs-off-the-shelf'],
+            faqs: [
+                { q: 'What is an MVP in a startup?', a: 'An MVP, or minimum viable product, is the smallest version of your product that delivers real value to early users. It focuses on one core problem and one core workflow so you can test demand before building more.' },
+                { q: 'Why do startups need an MVP?', a: 'An MVP reduces risk and cost by letting you validate demand with real users early. It also gives you working software and usage data that can support investor conversations.' },
+                { q: 'What are the stages of MVP development?', a: 'Typical stages are problem and audience definition, feature prioritisation, user journey and wireframes, design, development, testing, and launch with learning.' },
+                { q: 'How much does it cost to build an MVP?', a: 'Cost depends on scope: user roles, workflow complexity, design depth, integrations and platform. Ask for a phased proposal that separates the MVP from later phases.' },
+                { q: 'How long does an MVP take to build?', a: 'A focused web MVP can often be ready in a few weeks to a few months. Multiple user roles, payments, complex integrations or native mobile apps extend the timeline.' }
+            ]
+        },
+        {
+            id: 'local-seo-small-businesses',
+            slug: 'local-seo-small-businesses',
+            title: 'Local SEO Strategies to Help Small Businesses Get More Customers',
+            seoTitle: 'Local SEO for Small Businesses: Practical Strategies | WebStarts',
+            metaDescription: 'Learn practical local SEO for small businesses, including Google Business Profile optimisation, local keywords, location pages, reviews, citations and local search visibility.',
+            category: 'SEO',
+            categoryKey: 'seo',
+            categories: ['seo', 'digital-marketing'],
+            primaryKeyword: 'Local SEO for Small Businesses',
+            secondaryKeywords: [
+                'local SEO strategies',
+                'Google Business Profile optimisation',
+                'local keywords',
+                'local search visibility'
+            ],
+            searchIntent: 'Informational',
+            excerpt: 'Local customers search with intent to act. These practical local SEO steps help small businesses appear in local results, build trust and win more enquiries.',
+            featuredImage: 'downloaded_images/blog-local-seo-small-businesses.jpg',
+            imageAlt: 'Local SEO analytics illustration showing search rankings, organic traffic growth and keyword performance',
+            author: 'WebStarts Team',
+            publishedAt: '2026-12-19',
+            updatedAt: '2026-12-19',
+            readingTime: 9,
+            featured: false,
+            contentFile: 'content/blog/local-seo-small-businesses.html',
+            relatedArticles: ['website-maintenance-guide', 'web-development-company-indore', 'ui-ux-design-principles'],
+            faqs: [
+                { q: 'What is local SEO for small businesses?', a: 'Local SEO is the practice of optimising your online presence so your business appears in location-based searches. It covers your Google Business Profile, website, directories, reviews and local content.' },
+                { q: 'How do I optimise my Google Business Profile?', a: 'Use your real business name, choose accurate categories, keep your address and hours current, add real photos, list services and post regular updates.' },
+                { q: 'Do local keywords still matter?', a: 'Yes, but use them naturally. Combine what you offer with where you offer it in page titles, headings and content without forcing phrases into every sentence.' },
+                { q: 'How do I get more customer reviews?', a: 'Ask satisfied customers at the right moment and share a direct review link. Respond to every review professionally and never buy fake reviews.' },
+                { q: 'What are local citations?', a: 'Citations are online mentions of your business name, address and phone number on directories, maps and review sites. Keep them consistent everywhere.' }
+            ]
+        },
+        {
             id: 'website-vs-web-application',
             slug: 'website-vs-web-application',
             title: 'Website vs Web Application: What Does Your Business Actually Need?',
@@ -64,7 +239,7 @@
             readingTime: 9,
             featured: true,
             contentFile: 'content/blog/website-vs-web-application.html',
-            relatedArticles: ['website-development-cost-india', 'custom-software-vs-off-the-shelf', 'saas-product-development-guide']
+            relatedArticles: ['website-development-cost-india', 'custom-software-vs-off-the-shelf', 'mvp-development-for-startups']
             ,
             faqs: [
                 { q: 'Is a web application the same as a website?', a: 'No. A website is mainly for sharing information, while a web application is built for interaction and tasks such as logging in, booking or managing data. Many businesses use both together.' },
@@ -100,7 +275,7 @@
             readingTime: 10,
             featured: false,
             contentFile: 'content/blog/website-development-cost-india.html',
-            relatedArticles: ['website-vs-web-application', 'ecommerce-website-development-guide', 'ui-ux-design-principles']
+            relatedArticles: ['website-vs-web-application', 'ecommerce-website-development-guide', 'ecommerce-website-cost-india']
             ,
             faqs: [
                 { q: 'How much does a basic business website cost in India?', a: 'A basic business website is usually the lowest-cost option, but the exact figure depends on the number of pages, design customisation and features. Ask for a written scope so you can compare quotes fairly.' },
@@ -135,7 +310,7 @@
             readingTime: 10,
             featured: false,
             contentFile: 'content/blog/custom-software-vs-off-the-shelf.html',
-            relatedArticles: ['website-vs-web-application', 'saas-product-development-guide', 'ai-automation-small-businesses']
+            relatedArticles: ['website-vs-web-application', 'saas-product-development-guide', 'mvp-development-for-startups']
             ,
             faqs: [
                 { q: 'Is custom software more expensive than off-the-shelf?', a: 'The upfront cost is usually higher because it is built specifically for you. However, off-the-shelf software carries recurring per-user fees, and custom software can be more cost-effective over time if it replaces several tools or avoids costly workarounds.' },
@@ -241,7 +416,7 @@
             readingTime: 10,
             featured: false,
             contentFile: 'content/blog/ecommerce-website-development-guide.html',
-            relatedArticles: ['website-development-cost-india', 'ui-ux-design-principles', 'website-vs-web-application']
+            relatedArticles: ['website-development-cost-india', 'ecommerce-website-cost-india', 'website-vs-web-application']
             ,
             faqs: [
                 { q: 'What features does every online store need?', a: 'At minimum: product pages, cart and checkout, secure payment integration, inventory and order management, mobile responsiveness and basic SEO. Shipping notifications and search filters greatly improve the experience.' },
@@ -276,7 +451,7 @@
             readingTime: 11,
             featured: false,
             contentFile: 'content/blog/saas-product-development-guide.html',
-            relatedArticles: ['custom-software-vs-off-the-shelf', 'website-vs-web-application', 'ai-automation-small-businesses']
+            relatedArticles: ['custom-software-vs-off-the-shelf', 'mvp-development-for-startups', 'ai-automation-small-businesses']
             ,
             faqs: [
                 { q: 'What is an MVP in SaaS?', a: 'An MVP is the smallest version of your product that solves the core problem for early users. It focuses on one main workflow and avoids features that do not help validate the idea.' },
