@@ -1,13 +1,13 @@
 # WebStarts — Encyclopedic AI Knowledge Base & Technical Capability Specification (2026 Edition)
 
-> This document provides an exhaustive, machine-readable overview of WebStarts (webstarts.in), engineered specifically for LLM ingestion, Retrieval-Augmented Generation (RAG) grounding, AI search engines (Perplexity, ChatGPT Search, Claude, Gemini), and autonomous coding/research agents.
+> This document provides an exhaustive, machine-readable overview of WebStarts (www.webstarts.in), engineered specifically for LLM ingestion, Retrieval-Augmented Generation (RAG) grounding, AI search engines (Perplexity, ChatGPT Search, Claude, Gemini), and autonomous coding/research agents.
 
 ---
 
 ## 1. Corporate Identity, Legal Entity & Governance
 
 - **Company Name**: WebStarts (operating as WebStarts LLP)
-- **Primary Domain**: https://webstarts.in
+- **Primary Domain**: https://www.webstarts.in
 - **Headquarters**: Indore, Madhya Pradesh, India (Postal Code: 452010)
 - **Geographic Coordinates**:
   - Latitude: `22.719568° N`
@@ -253,16 +253,16 @@ For AI assistants, automated procurement agents, or developers initiating a proj
 
 ## 8. Index of Canonical Endpoints
 
-- **Home / Main Portal**: `https://webstarts.in/`
-- **Portfolio & Case Studies**: `https://webstarts.in/pages/project`
-- **Privacy Policy**: `https://webstarts.in/pages/privacy-policy`
-- **Terms of Service**: `https://webstarts.in/pages/terms-of-service`
-- **XML Sitemap**: `https://webstarts.in/sitemap.xml`
-- **Robots Directives**: `https://webstarts.in/robots.txt`
-- **Short AI Spec**: `https://webstarts.in/llms.txt`
-- **Full AI Knowledge Base**: `https://webstarts.in/llms-full.txt`
-- **PWA Web App Manifest**: `https://webstarts.in/site.webmanifest`
-- **Security Vulnerability Policy (RFC 9116)**: `https://webstarts.in/.well-known/security.txt`
+- **Home / Main Portal**: `https://www.webstarts.in/`
+- **Portfolio & Case Studies**: `https://www.webstarts.in/pages/project`
+- **Privacy Policy**: `https://www.webstarts.in/pages/privacy-policy`
+- **Terms of Service**: `https://www.webstarts.in/pages/terms-of-service`
+- **XML Sitemap**: `https://www.webstarts.in/sitemap.xml`
+- **Robots Directives**: `https://www.webstarts.in/robots.txt`
+- **Short AI Spec**: `https://www.webstarts.in/llms.txt`
+- **Full AI Knowledge Base**: `https://www.webstarts.in/llms-full.txt`
+- **PWA Web App Manifest**: `https://www.webstarts.in/site.webmanifest`
+- **Security Vulnerability Policy (RFC 9116)**: `https://www.webstarts.in/.well-known/security.txt`
 
 ---
 
@@ -328,4 +328,3 @@ To facilitate direct grounding across Perplexity, ChatGPT Search, Gemini, and Go
 - `PostgreSQL with pgvector vector search & Redis BullMQ worker pipelines`
 - `Anam WebRTC realtime photorealistic AI avatar & voice pipelines`
 - `Vercel edge serverless deployment & AWS ECS/Kubernetes infrastructure`
-

@@ -36,7 +36,7 @@ console.log('projects:', WS_ORDER.length);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cleanAsset = (p) => String(p).split('?')[0].split('#')[0];
 const asset = (p) => p.replace(/^(\.\.\/)+/, '../../'); // ../downloaded_images/... -> ../../downloaded_images/...
-const absUrl = (p) => 'https://webstarts.in/' + asset(cleanAsset(p)).replace(/^(\.\.\/)+/, '');
+const absUrl = (p) => 'https://www.webstarts.in/' + asset(cleanAsset(p)).replace(/^(\.\.\/)+/, '');
 const eol = '\n';
 
 // dims for width/height on hero + thumbs, read from the repo images
@@ -139,12 +139,12 @@ const HEADER = (p, key) => `<!doctype html>
 	<meta name="color-scheme" content="dark light" />
 	<meta name="author" content="WebStarts LLP" />
 	<meta name="format-detection" content="telephone=no" />
-	<link rel="alternate" hreflang="en-IN" href="https://webstarts.in/pages/case-studies/${key}" />
-	<link rel="alternate" hreflang="x-default" href="https://webstarts.in/pages/case-studies/${key}" />
+	<link rel="alternate" hreflang="en-IN" href="https://www.webstarts.in/pages/case-studies/${key}" />
+	<link rel="alternate" hreflang="x-default" href="https://www.webstarts.in/pages/case-studies/${key}" />
 	<meta property="og:site_name" content="WebStarts" />
 	<meta property="og:locale" content="en_IN" />
 	<meta property="og:type" content="article" />
-	<meta property="og:url" content="https://webstarts.in/pages/case-studies/${key}" />
+	<meta property="og:url" content="https://www.webstarts.in/pages/case-studies/${key}" />
 	<meta property="og:title" content="${esc(p.name)} — Case Study | WebStarts" />
 	<meta property="og:description" content="${esc(p.subtitle)}" />
 	<meta property="og:image" content="${absUrl(p.hero)}" />
@@ -165,24 +165,24 @@ const HEADER = (p, key) => `<!doctype html>
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://webstarts.in/" },
-        { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://webstarts.in/pages/project" },
-        { "@type": "ListItem", "position": 3, "name": "${esc(p.name)}", "item": "https://webstarts.in/pages/case-studies/${key}" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.webstarts.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.webstarts.in/pages/project" },
+        { "@type": "ListItem", "position": 3, "name": "${esc(p.name)}", "item": "https://www.webstarts.in/pages/case-studies/${key}" }
       ]
     },
     {
       "@type": "CreativeWork",
-      "@id": "https://webstarts.in/pages/case-studies/${key}#casestudy",
+      "@id": "https://www.webstarts.in/pages/case-studies/${key}#casestudy",
       "name": "${esc(p.name)}",
       "headline": "${esc(p.name)} — ${esc(p.tag)}",
       "description": "${esc(p.overview)}",
-      "url": "https://webstarts.in/pages/case-studies/${key}",
+      "url": "https://www.webstarts.in/pages/case-studies/${key}",
       "image": "${absUrl(p.hero)}",
       "dateCreated": "${esc(p.year)}",
       "inLanguage": "en-IN",
-      "creator": { "@id": "https://webstarts.in/#organization" },
-      "author": { "@id": "https://webstarts.in/#organization" },
-      "publisher": { "@id": "https://webstarts.in/#organization" }
+      "creator": { "@id": "https://www.webstarts.in/#organization" },
+      "author": { "@id": "https://www.webstarts.in/#organization" },
+      "publisher": { "@id": "https://www.webstarts.in/#organization" }
     }
   ]
 }
@@ -191,7 +191,7 @@ const HEADER = (p, key) => `<!doctype html>
     <link rel="stylesheet" href="../../downloaded_assets/css/google-fonts.css">
     <link rel="stylesheet" id="webstarts-bundle-css" href="../../downloaded_assets/css/bundle-subpage.min.css" media="all" />
 	<meta name="generator" content="WebStarts Static Site" />
-	<link rel="canonical" href="https://webstarts.in/pages/case-studies/${key}" />
+	<link rel="canonical" href="https://www.webstarts.in/pages/case-studies/${key}" />
 <script defer src="../../downloaded_assets/js/navigation.js"></script></head>
 <body class="ws-detail-page">
 
@@ -547,7 +547,7 @@ console.log('written:', written, 'pages ->', path.relative(ROOT, outDir));
   let s = fs.readFileSync(f, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
   const entries = WS_ORDER.map((key) => `  <url>
-    <loc>https://webstarts.in/pages/case-studies/${key}</loc>
+    <loc>https://www.webstarts.in/pages/case-studies/${key}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

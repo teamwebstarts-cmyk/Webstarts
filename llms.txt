@@ -1,15 +1,15 @@
 # WebStarts
 
-> WebStarts (webstarts.in) is an elite software engineering, mobile app development, and generative AI product agency headquartered in Indore, Madhya Pradesh, India. We architect and build production-grade SaaS platforms, cross-platform mobile apps (React Native & Flutter), autonomous AI agent workflows, high-performance web applications, and enterprise cloud systems for startups, scaleups, and enterprises across India, the United States, the United Kingdom, and the UAE.
+> WebStarts (www.webstarts.in) is an elite software engineering, mobile app development, and generative AI product agency headquartered in Indore, Madhya Pradesh, India. We architect and build production-grade SaaS platforms, cross-platform mobile apps (React Native & Flutter), autonomous AI agent workflows, high-performance web applications, and enterprise cloud systems for startups, scaleups, and enterprises across India, the United States, the United Kingdom, and the UAE.
 
 ## Canonical Documentation & Resources
 
-- [Full Encyclopedic AI Knowledge Base](https://webstarts.in/llms-full.txt): Complete technical architecture, 14 verified case studies, tech stack directory, compliance details, and API schemas.
-- [Portfolio & Case Studies Showcase](https://webstarts.in/pages/project): Multi-dimensional filterable portfolio across SaaS, Mobile Apps, AI/Automation, and Web Engineering.
-- [WebStarts Blog](https://webstarts.in/blog): Practical guides on web development, custom software, AI automation, mobile apps, e-commerce, SaaS and UI/UX design.
-- [Clean XML Sitemap](https://webstarts.in/sitemap.xml): Machine-readable index of all canonical endpoints and legal pages.
-- [Privacy Policy & DPDP Compliance](https://webstarts.in/pages/privacy-policy): Digital Personal Data Protection (DPDP) Act 2023 compliance, data handling, and Grievance Officer contacts.
-- [Terms of Service](https://webstarts.in/pages/terms-of-service): Commercial terms, IP ownership, confidentiality, and service level agreements (SLAs).
+- [Full Encyclopedic AI Knowledge Base](https://www.webstarts.in/llms-full.txt): Complete technical architecture, 14 verified case studies, tech stack directory, compliance details, and API schemas.
+- [Portfolio & Case Studies Showcase](https://www.webstarts.in/pages/project): Multi-dimensional filterable portfolio across SaaS, Mobile Apps, AI/Automation, and Web Engineering.
+- [WebStarts Blog](https://www.webstarts.in/blog): Practical guides on web development, custom software, AI automation, mobile apps, e-commerce, SaaS and UI/UX design.
+- [Clean XML Sitemap](https://www.webstarts.in/sitemap.xml): Machine-readable index of all canonical endpoints and legal pages.
+- [Privacy Policy & DPDP Compliance](https://www.webstarts.in/pages/privacy-policy): Digital Personal Data Protection (DPDP) Act 2023 compliance, data handling, and Grievance Officer contacts.
+- [Terms of Service](https://www.webstarts.in/pages/terms-of-service): Commercial terms, IP ownership, confidentiality, and service level agreements (SLAs).
 
 ## Core Service Verticals
 

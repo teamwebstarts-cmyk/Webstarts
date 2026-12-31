@@ -16,7 +16,10 @@ import vm from 'vm';
 const ROOT = process.cwd();
 const DATA_FILE = path.join(ROOT, 'js', 'blog-data.js');
 const BLOG_DIR = path.join(ROOT, 'blog');
-const SITE = 'https://webstarts.in';
+// Canonical host: the production site serves and 308-redirects to www.webstarts.in,
+// so every canonical, hreflang, og:url and schema URL must use the www host.
+const SITE = 'https://www.webstarts.in';
+const ROOT_PREFIX = '../';
 
 // Load the data file in a sandbox and expose WS_BLOG.
 const sandbox = { window: {} };

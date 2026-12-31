@@ -1,4 +1,4 @@
-# WebStarts (webstarts.in) — Robots Directives (2026 Standard)
+# WebStarts (www.webstarts.in) — Robots Directives (2026 Standard)
 # AI Search, Answer Engine (AEO) & Generative Search Optimization (GEO)
 
 User-agent: *
@@ -64,8 +64,8 @@ Allow: /
 # ==============================================================================
 # Canonical Sitemaps & AI Agent Knowledge Endpoints
 # ==============================================================================
-Sitemap: https://webstarts.in/sitemap.xml
+Sitemap: https://www.webstarts.in/sitemap.xml
 
 # LLM Discovery & Complete Knowledge Specifications
-# AI Short Spec: https://webstarts.in/llms.txt
-# AI Full Knowledge Base: https://webstarts.in/llms-full.txt
+# AI Short Spec: https://www.webstarts.in/llms.txt
+# AI Full Knowledge Base: https://www.webstarts.in/llms-full.txt

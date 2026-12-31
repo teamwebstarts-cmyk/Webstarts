@@ -56,7 +56,7 @@ function checkG4() {
   if (sitemap.includes('/llms.txt') || sitemap.includes('/llms-full.txt')) {
     throw new Error('sitemap.xml should not list llms.txt / llms-full.txt as indexable pages');
   }
-  for (const loc of ['https://webstarts.in/', 'https://webstarts.in/pages/project', 'https://webstarts.in/pages/case-studies/samyojweb']) {
+  for (const loc of ['https://www.webstarts.in/', 'https://www.webstarts.in/pages/project', 'https://www.webstarts.in/pages/case-studies/samyojweb']) {
     if (!sitemap.includes(`<loc>${loc}</loc>`)) throw new Error(`sitemap.xml missing canonical URL: ${loc}`);
   }
   console.log('G4_PASS: robots.txt and sitemap.xml verified');
@@ -150,13 +150,13 @@ function checkG12() {
 
 function checkG13() {
   const index = fs.readFileSync('index.html', 'utf8');
-  if (!index.includes('https://webstarts.in/#person-aarti') || !index.includes('https://webstarts.in/#person-anurag')) {
+  if (!index.includes('https://www.webstarts.in/#person-aarti') || !index.includes('https://www.webstarts.in/#person-anurag')) {
     throw new Error('index.html schema missing founder Person entities');
   }
-  if (!index.includes('https://webstarts.in/#person-nainsi') || !index.includes('https://webstarts.in/#person-nirbhay')) {
+  if (!index.includes('https://www.webstarts.in/#person-nainsi') || !index.includes('https://www.webstarts.in/#person-nirbhay')) {
     throw new Error('index.html schema missing core employee Person entities');
   }
-  if (!index.includes('https://webstarts.in/#person-shivam') || !index.includes('https://webstarts.in/#person-shrija')) {
+  if (!index.includes('https://www.webstarts.in/#person-shivam') || !index.includes('https://www.webstarts.in/#person-shrija')) {
     throw new Error('index.html schema missing team Person entities (Shivam Dave, Shrija Tripathi)');
   }
   if (!fs.existsSync('downloaded_images/og-webstarts-1200x630.jpg')) {

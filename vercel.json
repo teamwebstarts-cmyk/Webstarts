@@ -7,7 +7,19 @@
     { "source": "/pages/project-detail", "destination": "/pages/project-detail.html" },
     { "source": "/pages/privacy-policy", "destination": "/pages/privacy-policy.html" },
     { "source": "/pages/terms-of-service", "destination": "/pages/terms-of-service.html" },
-    { "source": "/pages/case-studies/:slug", "destination": "/pages/case-studies/:slug.html" }
+    { "source": "/pages/case-studies/:slug", "destination": "/pages/case-studies/:slug.html" },
+    { "source": "/blog", "destination": "/blog.html" },
+    { "source": "/blog/:slug", "destination": "/blog/:slug.html" }
+  ],
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/blog.html", "destination": "/blog", "permanent": true },
+    { "source": "/pages/project.html", "destination": "/pages/project", "permanent": true },
+    { "source": "/pages/project-detail.html", "destination": "/pages/project-detail", "permanent": true },
+    { "source": "/pages/privacy-policy.html", "destination": "/pages/privacy-policy", "permanent": true },
+    { "source": "/pages/terms-of-service.html", "destination": "/pages/terms-of-service", "permanent": true },
+    { "source": "/pages/case-studies/:slug.html", "destination": "/pages/case-studies/:slug", "permanent": true },
+    { "source": "/blog/:slug.html", "destination": "/blog/:slug", "permanent": true }
   ],
   "headers": [
     {
