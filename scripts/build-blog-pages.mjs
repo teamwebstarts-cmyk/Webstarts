@@ -329,7 +329,7 @@ window.setTimeout(function () {
 </script>`;
 }
 
-function commonHead({ title, description, canonical, ogType, ogImage, ogImageAlt, extraHead, prefix }) {
+function commonHead({ title, description, canonical, ogType, ogImage, ogImageAlt, extraHead, prefix, extraStylesheet }) {
     return `<!doctype html>
 <html lang="en-IN">
 
@@ -379,7 +379,7 @@ function commonHead({ title, description, canonical, ogType, ogImage, ogImageAlt
     <link rel='stylesheet' id='aigora-theme-custom-style-css' href='${prefix}downloaded_assets/css/custom-style.css' media='all' />
     <link rel="stylesheet" href="${prefix}css/ws-blog.css">
     <link rel="stylesheet" href="${prefix}style.css">
-    <link rel='stylesheet' id='font-awesome-5-all-css' href='${prefix}downloaded_assets/css/all.min.css' media='all' />
+${extraStylesheet ? `    <link rel="stylesheet" href="${prefix}${extraStylesheet}">\n` : ''}    <link rel='stylesheet' id='font-awesome-5-all-css' href='${prefix}downloaded_assets/css/all.min.css' media='all' />
     <script id="jquery-core-js" src="${prefix}downloaded_assets/js/jquery.min.js"></script>
     <meta name="generator" content="WebStarts Static Site" />
     <link rel="canonical" href="${canonical}" />
@@ -745,11 +745,11 @@ ${headerBlock(prefix, 'blog')}
 					<div class="ws-blog-prose">
 ${articleBody}
 
-<div class="ws-blog-faq">
+${article.showInlineFaq === false ? '' : `<div class="ws-blog-faq">
 	<h2>Frequently Asked Questions</h2>
 ${faqHtml}
 </div>
-					</div>
+`}					</div>
 
 					<div class="ws-blog-article-foot">
 						<a class="ws-blog-back" href="${prefix}blog.html"><i class="ph ph-arrow-left"></i> Back to Blog</a>
@@ -863,7 +863,8 @@ ${scriptsBlock(prefix)}
         ogImage: `${SITE}/${article.featuredImage.replace(/^\/+/, '')}`,
         ogImageAlt: article.imageAlt,
         extraHead: jsonLd(schema),
-        prefix
+        prefix,
+        extraStylesheet: article.extraStylesheet
     })}
 
 ${body}`;
