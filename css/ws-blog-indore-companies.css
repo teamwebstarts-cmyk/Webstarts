@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Article-specific styles: /blog/web-development-seo-companies-indore
+   Scoped exclusively to .ws-blog-indore-* classes and the .ws-blog-article-main
+   container of this one article, so no other page is affected.
+   Tokens reuse the existing WebStarts blog palette: #E94625, #242426,
+   #F7F8FA surfaces, #EEF0F3 borders, Sora via --ag-font-1.
+   ========================================================================== */
+
+/* Table of contents */
+.ws-blog-indore-toc {
+    margin: 0 0 30px;
+    padding: 20px 22px 18px;
+    border-radius: 14px;
+    background: #f7f8fa;
+    border: 1px solid #eef0f3;
+}
+.ws-blog-indore-toc-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--ag-font-1, 'Sora', sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: #17181c;
+    margin: 0 0 12px;
+}
+.ws-blog-indore-toc-title i {
+    color: #E94625;
+    font-size: 17px;
+}
+.ws-blog-indore-toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: indore-toc;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 18px;
+}
+.ws-blog-indore-toc li {
+    counter-increment: indore-toc;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+.ws-blog-indore-toc li::before {
+    content: counter(indore-toc) ". ";
+    flex: 0 0 auto;
+    color: #E94625;
+    font-weight: 700;
+}
+.ws-blog-indore-toc a {
+    display: inline;
+    font-family: var(--ag-font-1, 'Sora', sans-serif);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #3b3d45;
+    text-decoration: none;
+}
+.ws-blog-indore-toc a:hover,
+.ws-blog-indore-toc a:focus-visible {
+    color: #E94625;
+    text-decoration: underline;
+    text-decoration-color: rgba(233, 70, 37, 0.4);
+    text-underline-offset: 3px;
+}
+
+/* Anchor targets: keep headings clear of the sticky site header */
+.ws-blog-prose h2[id] {
+    scroll-margin-top: 110px;
+}
+
+/* Company profile cards (text-based, no external logos or photos) */
+.ws-blog-company {
+    margin: 22px 0;
+    padding: 22px 24px 18px;
+    border-radius: 14px;
+    background: #fafbfc;
+    border: 1px solid #eef0f3;
+}
+.ws-blog-company h3 {
+    margin-top: 0;
+}
+.ws-blog-company p {
+    font-size: 15px;
+}
+.ws-blog-company p:last-child {
+    margin-bottom: 0;
+}
+
+/* Keep comparison tables readable on narrow screens: scroll horizontally
+   inside the existing .ws-blog-table-wrap instead of breaking words. */
+.ws-blog-indore-table table {
+    min-width: 620px;
+}
+
+/* Accessible FAQ accordion (native details/summary) */
+.ws-blog-indore-faq {
+    margin: 8px 0 26px;
+}
+.ws-blog-indore-faq details {
+    margin-bottom: 12px;
+    border: 1px solid #eef0f3;
+    border-radius: 12px;
+    background: #fafbfc;
+    overflow: hidden;
+}
+.ws-blog-indore-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--ag-font-1, 'Sora', sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #17181c;
+}
+.ws-blog-indore-faq summary::-webkit-details-marker {
+    display: none;
+}
+.ws-blog-indore-faq summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    color: #E94625;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+.ws-blog-indore-faq details[open] summary::after {
+    content: "\2212";
+}
+.ws-blog-indore-faq summary:hover {
+    color: #E94625;
+}
+.ws-blog-indore-faq summary:focus-visible {
+    outline: 2px solid #fd3f00;
+    outline-offset: -2px;
+}
+.ws-blog-indore-faq details p {
+    margin: 0;
+    padding: 0 18px 16px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #55565b;
+}
+
+@media (max-width: 767px) {
+    .ws-blog-indore-toc {
+        padding: 16px 16px 14px;
+    }
+    .ws-blog-indore-toc ol {
+        grid-template-columns: 1fr;
+    }
+    .ws-blog-company {
+        padding: 18px 16px 14px;
+    }
+    .ws-blog-indore-faq summary {
+        font-size: 15px;
+        padding: 14px 15px;
+    }
+    .ws-blog-indore-faq details p {
+        padding: 0 15px 14px;
+    }
+}
