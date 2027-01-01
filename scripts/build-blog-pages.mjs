@@ -310,6 +310,7 @@ function footerBlock(prefix) {
 
 function scriptsBlock(prefix) {
     return `<script id="bootstrap-bundle-js" src="${prefix}downloaded_assets/js/bootstrap.bundle.min.js"></script>
+<script defer id="navigation-js" src="${prefix}downloaded_assets/js/navigation.js?v=b68eab0af8"></script>
 <script id="gsap-js" src="${prefix}downloaded_assets/js/gsap.min.js"></script>
 <script id="SplitText-js" src="${prefix}downloaded_assets/js/SplitText.min.js"></script>
 <script id="MotionPathPlugin-js" src="${prefix}downloaded_assets/js/MotionPathPlugin.min.js"></script>
