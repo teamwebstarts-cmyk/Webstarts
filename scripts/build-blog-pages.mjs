@@ -320,7 +320,8 @@ function scriptsBlock(prefix) {
 <script id="wow-js" src="${prefix}downloaded_assets/js/wow.js"></script>
 <script id="main-common-js" src="${prefix}downloaded_assets/js/main-common.js"></script>
 <script id="script-js" src="${prefix}downloaded_assets/js/main.js"></script>
-<script id="phosphor-icon-js" src="${prefix}downloaded_assets/js/phosphor-icon.js"></script>
+<link rel="stylesheet" href="${prefix}downloaded_assets/fonts/phosphor/regular/style.css">
+<link rel="stylesheet" href="${prefix}downloaded_assets/fonts/phosphor/fill/style.css">
 <script>
 /* Safety: force-hide preloader if main.js fails to fire 'load' */
 window.setTimeout(function () {
